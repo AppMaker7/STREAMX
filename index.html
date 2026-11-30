@@ -8,7 +8,8 @@
 <div class="app">
 <aside class="rail">
  <div class="logo">S<span>X</span></div>
- <button class="rail-btn active" data-view="live" title="Live TV">▤<small>TV</small></button>
+ <button class="rail-btn active" data-view="home" title="Home">⌂<small>HOME</small></button>
+ <button class="rail-btn" data-view="live" title="Live TV">▤<small>TV</small></button>
  <button class="rail-btn" data-view="anime" title="Anime">✦<small>ANIME</small></button>
  <button class="rail-btn" data-view="movies" title="Movies">▣<small>MOVIES</small></button>
  <button class="rail-btn" data-view="shows" title="Series">▥<small>SERIES</small></button>
@@ -18,7 +19,24 @@
 <main class="main">
  <header class="topbar"><div><div class="kicker">STREAMX MEDIA CENTER</div><h1 id="view-title">LIVE TELEVISION</h1></div><div class="top-right"><span class="connection" id="source-status">NO PLAYLIST</span><button id="search-button" class="search-button">⌕ <span>SEARCH</span></button></div></header>
  <section id="search-wrap" class="search-wrap hidden"><input id="search-input" type="search" placeholder="Search channels and titles"></section>
- <section id="live-view" class="view">
+ <section id="home-view" class="view">
+  <div class="home-hero">
+   <div class="home-hero-copy"><span class="kicker">YOUR ENTERTAINMENT, ONE PLACE</span><h2>Everything you watch.<br><span class="accent">All in one stream.</span></h2><p>Jump into live television, discover your library, or pick up where you left off.</p><div class="home-actions"><button class="solid" id="home-live">EXPLORE LIVE TV</button><button class="outline" id="home-continue">▶ CONTINUE WATCHING</button></div></div>
+   <div class="home-hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-mark">S<span>X</span></div><div class="hero-caption">STREAMX <i>MEDIA CENTER</i></div></div>
+  </div>
+  <div class="home-section-head"><div><span class="kicker">PICK YOUR LANE</span><h2>Browse StreamX</h2></div><span class="home-section-note">YOUR MEDIA HUB</span></div>
+  <div class="home-tiles">
+   <button class="home-tile tile-live" data-home-view="live"><span class="tile-icon">▤</span><b>Live TV</b><small>Channels and your TV guide</small><span class="tile-arrow">↗</span></button>
+   <button class="home-tile tile-movies" data-home-view="movies"><span class="tile-icon">▣</span><b>Movies</b><small>Your movie collection</small><span class="tile-arrow">↗</span></button>
+   <button class="home-tile tile-series" data-home-view="shows"><span class="tile-icon">▥</span><b>Series</b><small>Seasons and episodes</small><span class="tile-arrow">↗</span></button>
+   <button class="home-tile tile-anime" data-home-view="anime"><span class="tile-icon">✦</span><b>Anime</b><small>Explore your anime library</small><span class="tile-arrow">↗</span></button>
+  </div>
+  <div class="home-bottom">
+   <div class="home-resume panel"><div class="panel-head"><div><span class="kicker">BACK INTO IT</span><h2>Continue watching</h2></div><span class="resume-tag">RECENT</span></div><div id="home-resume-content" class="resume-content"><div class="resume-empty"><span>▶</span><div><b>Nothing playing yet</b><small>Choose a channel or title and it will show up here.</small></div></div></div></div>
+   <div class="home-sources panel"><span class="kicker">YOUR SETUP</span><h2>Connected sources</h2><div class="home-source-line"><span class="source-dot"></span><span id="home-source-count">No sources connected</span></div><p>Manage your playlists and provider connections in Settings.</p><button class="outline" id="home-settings">MANAGE SOURCES ↗</button></div>
+  </div>
+ </section>
+ <section id="live-view" class="view hidden">
   <div class="live-layout">
    <div class="guide-panel">
     <div class="panel-head"><div><span class="kicker">YOUR CHANNELS</span><h2>TV Guide</h2></div><button id="import-m3u" class="outline">＋ PLAYLIST</button></div>
