@@ -26,13 +26,10 @@ async function connectXtream(){
   providerCategories={live:val(0),vod:val(1),series:val(2)};
   channels=val(3).map(function(x){return {name:x.name||"Live channel",group:(providerCategories.live.find(function(c){return String(c.category_id)===String(x.category_id)})||{}).category_name||"Live TV",url:providerCreds.server.replace(/\\/$/,"")+"/live/"+encodeURIComponent(username)+"/"+encodeURIComponent(password)+"/"+x.stream_id+"."+(x.container_extension||"m3u8"),logo:x.stream_icon||"",id:String(x.stream_id)}}).filter(function(x){return x.url});
   var movies=addProviderMedia(val(4),"Movie"),series=addProviderMedia(val(5),"Series");
-  var animeWords=/anime|animation|cartoon/i;
-  var animeMovies=movies.filter(function(m){return animeWords.test((m.name+" "+((providerCategories.vod.find(function(c){return String(c.category_id)===m.category_id})||{}).category_name||"")))});
-  var animeSeries=series.filter(function(m){return animeWords.test((m.name+" "+((providerCategories.series.find(function(c){return String(c.category_id)===m.category_id})||{}).category_name||"")))});
+  var animeWords=/anime|animation|cartoon|jujutsu|kaisen|solo leveling/i;
+  function classify(items,cats,kind){return items.map(function(m){var cat=(cats.find(function(c){return String(c.category_id)===m.category_id})||{}).category_name||"";m.kind=animeWords.test(m.name+" "+cat)?"Anime":kind;return m})}
   media=media.filter(function(m){return !m.id||!m.id.startsWith("provider-")});
-  media=media.concat(movies,series,animeMovies.map(function(m){m.kind="Anime";return m}),animeSeries.map(function(m){m.kind="Anime";return m}));
-  // Keep every provider item available; anime-labelled categories are surfaced in Anime.
-  media=media.concat(movies.filter(function(m){return !animeMovies.some(function(a){return a.id===m.id})}).map(function(m){m.kind="Movie";return m}),series.filter(function(m){return !animeSeries.some(function(a){return a.id===m.id})}));
+  media=media.concat(classify(movies,providerCategories.vod,"Movie"),classify(series,providerCategories.series,"Series"));
   $("source-status").textContent="PROVIDER CONNECTED";$("source-status").classList.add("ready");
   $("xtream-status").textContent="Connected · "+channels.length+" live · "+movies.length+" movies · "+series.length+" series";
   $("xtream-disconnect").classList.remove("hidden");
