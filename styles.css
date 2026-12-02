@@ -13,3 +13,6 @@
 
 /* Simple Drive episode list */
 .episode-panel{margin-top:8px}.episode-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.episode-head h2{margin-top:5px}.episode-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.episode-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--text);text-decoration:none;font-size:10px;font-weight:800}.episode-link span:last-child{color:var(--accent);font-size:8px}.episode-link:hover{border-color:var(--accent)}@media(max-width:720px){.episode-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Embedded Google Drive episode viewer */
+.drive-viewer{margin-top:8px}.drive-frame-wrap{width:100%;aspect-ratio:16/9;min-height:240px;background:#030506;border:1px solid var(--line);border-radius:8px;overflow:hidden}.drive-frame-wrap iframe{display:block;width:100%;height:100%;min-height:240px;border:0;background:#030506}.drive-help{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 2px}.drive-help a{color:var(--accent);font-weight:800;text-decoration:none}.drive-help a:hover{text-decoration:underline}.episode-link{width:100%;cursor:pointer;text-align:left;font-family:inherit}
