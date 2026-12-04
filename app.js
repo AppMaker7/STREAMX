@@ -95,7 +95,7 @@ function renderOnePieceSeason(index){
  summary.appendChild(count);summary.appendChild(arc);summary.appendChild(note);list.appendChild(summary);
  var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB · Each episode opens its AnimeWatch page. Select DUB (AniQore1 or AniQore2) there; do not select SUB.";list.appendChild(dubStatus);
  var links=document.createElement("div");links.className="onepiece-episode-grid";
- for(var n=first;n<=last;n++){
+ for(let n=first;n<=last;n++){
   var ep=document.createElement("button");ep.type="button";ep.className="episode-link";
   var label=document.createElement("span");label.textContent="EPISODE "+String(n).padStart(4,"0");
   var action=document.createElement("span");action.textContent="OPEN DUB PAGE ▶";
@@ -107,15 +107,10 @@ function renderOnePieceSeason(index){
 }
 
 function openOnePieceEpisode(number){
- var panel=$("episode-panel"),viewer=$("drive-viewer"),frame=$("drive-frame"),title=$("drive-viewer-title"),fallback=$("drive-open-fallback");
  var url="https://animes.watch/watch/one-piece-episode-"+number;
- panel.classList.add("hidden");viewer.classList.remove("hidden");viewer.classList.remove("solo-crop");
- title.textContent="ONE PIECE · EPISODE "+String(number).padStart(4,"0");
- fallback.href=url;fallback.textContent="OPEN ON ANIMEWATCH ↗";
- frame.src="about:blank";frame.src=url;
- var help=viewer.querySelector(".drive-help");
- help.firstChild.textContent="AnimeWatch page embedded below. Choose a DUB server on the page. If embedding is blocked by the source, use the fallback link. ";
- window.scrollTo(0,0);
+ var opened=window.open(url,"_blank");
+ if(!opened){window.location.href=url;return}
+ notify("Opened One Piece episode "+number+" on AnimeWatch. Choose a DUB server there; return to this tab for StreamX.")
 }
 
 function openOnePieceGuide(){
