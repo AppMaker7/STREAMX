@@ -95,12 +95,13 @@ function renderOnePieceSeason(index){
  summary.appendChild(count);summary.appendChild(arc);summary.appendChild(note);list.appendChild(summary);
  var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB · Each episode opens its AnimeWatch page. Select DUB (AniQore1 or AniQore2) there; do not select SUB.";list.appendChild(dubStatus);
  var links=document.createElement("div");links.className="onepiece-episode-grid";
- for(let n=first;n<=last;n++){
-  var ep=document.createElement("button");ep.type="button";ep.className="episode-link";
+ for(var n=first;n<=last;n++){
+  var ep=document.createElement("a");ep.className="episode-link";
+  ep.href="https://animes.watch/watch/one-piece-episode-"+n;
+  ep.target="_blank";ep.rel="noopener noreferrer";
   var label=document.createElement("span");label.textContent="EPISODE "+String(n).padStart(4,"0");
-  var action=document.createElement("span");action.textContent="OPEN DUB PAGE ▶";
+  var action=document.createElement("span");action.textContent="OPEN DUB PAGE ↗";
   ep.appendChild(label);ep.appendChild(action);
-  ep.addEventListener("click",function(){openOnePieceEpisode(n)});
   links.appendChild(ep);
  }
  list.appendChild(links);
