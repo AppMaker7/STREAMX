@@ -87,13 +87,21 @@ function renderOnePieceSeason(index){
  panel.querySelector(".kicker").textContent="ONE PIECE · ENGLISH DUB GUIDE";
  panel.querySelector("h2").textContent=s.name;
  list.innerHTML="";
+ var first=s.start,last=s.end||1180;
  var summary=document.createElement("div");summary.className="onepiece-season-summary";
  var arc=document.createElement("p");arc.className="onepiece-arcs";arc.textContent=s.arcs;
- var count=document.createElement("b");count.textContent=s.end?"STORY EPISODES "+s.start+"–"+s.end:"STORY EPISODES "+s.start+" ONWARD";
- var note=document.createElement("small");note.textContent="Story grouping only — dub availability for this full range has not been verified.";
+ var count=document.createElement("b");count.textContent="EPISODES "+first+"–"+last;
+ var note=document.createElement("small");note.textContent="Episode pages are listed individually. Open a page and choose one of its DUB servers; StreamX does not assume every server is available.";
  summary.appendChild(count);summary.appendChild(arc);summary.appendChild(note);list.appendChild(summary);
- var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB ONLY · StreamX links only to the Episode 1 page you confirmed is dubbed. Choose an English Dub option on AnimeWatch; sub-only versions are not listed here.";list.appendChild(dubStatus);
- var source=document.createElement("a");source.className="solid onepiece-source-link";source.href="https://animes.watch/watch/one-piece-episode-1";source.target="_blank";source.rel="noopener noreferrer";source.textContent="OPEN CONFIRMED ENGLISH DUB · EPISODE 1 ↗";list.appendChild(source);
+ var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB · Each episode opens its AnimeWatch page. Select DUB (AniQore1 or AniQore2) there; do not select SUB.";list.appendChild(dubStatus);
+ var links=document.createElement("div");links.className="onepiece-episode-grid";
+ for(var n=first;n<=last;n++){
+  var ep=document.createElement("a");ep.className="episode-link";ep.href="https://animes.watch/watch/one-piece-episode-"+n;ep.target="_blank";ep.rel="noopener noreferrer";
+  var label=document.createElement("span");label.textContent="EPISODE "+String(n).padStart(4,"0");
+  var action=document.createElement("span");action.textContent="DUB OPTIONS ↗";
+  ep.appendChild(label);ep.appendChild(action);links.appendChild(ep);
+ }
+ list.appendChild(links);
 }
 function openOnePieceGuide(){
  var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),feature=$("one-piece-feature");
