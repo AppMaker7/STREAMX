@@ -42,3 +42,5 @@
 .onepiece-season-summary small{font-size:9px;color:var(--muted)}
 .onepiece-source-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px}
 @media(max-width:720px){.onepiece-season-switcher{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.one-piece-feature{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 22px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,#141d1b,#101519 72%)}.one-piece-feature h3{font:700 25px "Space Grotesk";letter-spacing:1px;margin:7px 0}.one-piece-feature p{color:var(--muted);font-size:12px;line-height:1.6;margin:0;max-width:540px}.one-piece-feature .solid{white-space:nowrap}@media(max-width:650px){.one-piece-feature{align-items:flex-start;flex-direction:column}.one-piece-feature .solid{width:100%}}
