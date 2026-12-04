@@ -19,3 +19,6 @@
 
 /* Curated anime sources and provider labels */
 .anime-source-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;margin:0 0 18px;background:#101b1b;border:1px solid #28564c;border-radius:8px}.anime-source-copy{max-width:720px}.anime-source-copy h3{font:600 17px "Space Grotesk";margin:6px 0}.anime-source-copy p{font-size:10px;line-height:1.6;color:var(--muted);margin:0}.anime-source-links{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}.anime-source-links a{text-decoration:none;white-space:nowrap}.rating{display:inline-block;color:#c6d2da;background:#26313a;border-radius:3px;padding:4px 6px;margin:8px 0 0 5px;font-size:8px;font-weight:800;letter-spacing:.4px}@media(max-width:720px){.anime-source-panel{align-items:flex-start;flex-direction:column}.anime-source-links{width:100%}}
+
+/* Solo Leveling season selector */
+.season-switcher{display:flex;gap:9px;margin:0 0 14px}.season-button{padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);font:800 10px inherit;cursor:pointer}.season-button.active{border-color:var(--accent);color:var(--accent);background:rgba(255,214,0,.07)}
