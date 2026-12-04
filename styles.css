@@ -41,3 +41,13 @@
 .one-piece-feature{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 22px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,#141d1b,#101519 72%)}.one-piece-feature h3{font:700 25px "Space Grotesk";letter-spacing:1px;margin:7px 0}.one-piece-feature p{color:var(--muted);font-size:12px;line-height:1.6;margin:0;max-width:540px}.one-piece-feature .solid{white-space:nowrap}@media(max-width:650px){.one-piece-feature{align-items:flex-start;flex-direction:column}.one-piece-feature .solid{width:100%}}
 
 .onepiece-dub-status{padding:12px 14px;border:1px solid #356c5e;border-radius:6px;background:#10231f;color:#c6e9df;font-size:11px;line-height:1.6;margin:12px 0 4px}.onepiece-source-link{max-width:100%;white-space:normal;text-align:center}
+
+/* Bleach guide */
+.bleach-guide-intro,.bleach-tybw{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:7px;margin-bottom:12px}
+.bleach-guide-intro p,.bleach-tybw p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 13px}
+.bleach-watch{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.bleach-arc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.bleach-arc-row{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.bleach-arc-row b{font-size:11px}.bleach-arc-row span{font-size:9px;color:var(--accent);white-space:nowrap}.bleach-arc-row small{font-size:8px;color:var(--muted);letter-spacing:.8px}
+.bleach-tybw b{font:700 12px 'Space Grotesk';color:var(--accent)}.bleach-tybw a{font-size:10px;color:var(--accent);font-weight:800;text-decoration:none}
+@media(max-width:720px){.bleach-arc-list{grid-template-columns:1fr}.bleach-arc-row{grid-template-columns:1fr auto}}
