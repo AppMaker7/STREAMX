@@ -67,22 +67,22 @@ function renderMedia(query){var grid=$("poster-grid");var episodePanel=$("episod
 function openJjkEpisodes(){var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),list=$("episode-list");viewer.classList.add("hidden");grid.classList.add("hidden");panel.classList.remove("hidden");list.innerHTML="";jjkEpisodes.forEach(function(ep){var b=document.createElement("button");b.type="button";b.className="episode-link";var label=document.createElement("span");label.textContent="EPISODE "+String(ep.number).padStart(2,"0");var arrow=document.createElement("span");arrow.textContent="WATCH ▶";b.appendChild(label);b.appendChild(arrow);b.addEventListener("click",function(){openDriveEpisode(ep)});list.appendChild(b)})}
 
 var bleachSeasons=[
-{name:"The Substitute",range:"1–20",type:"MAIN STORY"},
-{name:"Soul Society: The Entry",range:"21–41",type:"MAIN STORY"},
-{name:"Soul Society: The Rescue",range:"42–63",type:"MAIN STORY"},
+{name:"The Substitute",range:"1–20",type:"MAIN + MIXED"},
+{name:"Soul Society: The Entry",range:"21–41",type:"MAIN + MIXED"},
+{name:"Soul Society: The Rescue",range:"42–63",type:"MAIN + MIXED"},
 {name:"The Bount",range:"64–91",type:"FILLER"},
 {name:"The Assault",range:"92–109",type:"FILLER"},
-{name:"The Arrancar",range:"110–131",type:"MAIN STORY"},
-{name:"Hueco Mundo Sneak Entry",range:"132–151",type:"MIXED"},
+{name:"The Arrancar",range:"110–131",type:"MAIN + FILLER"},
+{name:"Hueco Mundo Sneak Entry",range:"132–151",type:"MAIN + FILLER"},
 {name:"The Fierce Fight",range:"152–167",type:"MAIN STORY"},
 {name:"The New Captain Shūsuke Amagai",range:"168–189",type:"FILLER"},
-{name:"Arrancar vs. Shinigami",range:"190–205",type:"MIXED"},
-{name:"The Past",range:"206–212",type:"MAIN STORY"},
-{name:"Battle in Karakura",range:"213–229",type:"MIXED"},
+{name:"Arrancar vs. Shinigami",range:"190–205",type:"MAIN + FILLER"},
+{name:"The Past",range:"206–212",type:"MAIN + MIXED"},
+{name:"Battle in Karakura",range:"213–229",type:"MAIN + FILLER"},
 {name:"Zanpakutō: The Alternate Tale",range:"230–265",type:"FILLER"},
-{name:"The Fall of the Espada",range:"266–316",type:"MIXED"},
+{name:"The Fall of the Espada",range:"266–316",type:"MAIN + FILLER"},
 {name:"Gotei 13 Invading Army",range:"317–342",type:"FILLER"},
-{name:"The Lost Agent",range:"343–366",type:"MAIN STORY"}
+{name:"The Lost Agent",range:"343–366",type:"MAIN + MIXED"}
 ];
 function openBleachGuide(){
  var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),list=$("episode-list");
