@@ -22,3 +22,6 @@
 
 /* Solo Leveling season selector */
 .season-switcher{display:flex;gap:9px;margin:0 0 14px}.season-button{padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}.season-button.active{border-color:var(--accent);color:var(--accent);background:rgba(255,214,0,.07)}
+
+/* Integrated third-party source frame */
+.drive-frame-wrap{min-height:clamp(420px,72vh,820px);aspect-ratio:auto;background:#080a0d}.drive-frame-wrap iframe{min-height:clamp(420px,72vh,820px)}
