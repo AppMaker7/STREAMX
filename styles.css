@@ -27,11 +27,6 @@
 .drive-frame-wrap{min-height:clamp(420px,72vh,820px);aspect-ratio:auto;background:#080a0d}.drive-frame-wrap iframe{min-height:clamp(420px,72vh,820px)}
 
 
-/* Solo Leveling page crop: shift the embedded page viewport down to the likely player area. */
-.drive-viewer.solo-crop .drive-frame-wrap{position:relative;height:clamp(320px,56vw,720px);min-height:320px;aspect-ratio:auto;overflow:hidden;background:#000}
-.drive-viewer.solo-crop .drive-frame-wrap iframe{position:absolute;left:0;top:-410px;width:100%;height:calc(100% + 410px);min-height:0;border:0}
-@media(max-width:720px){.drive-viewer.solo-crop .drive-frame-wrap{height:clamp(300px,68vw,520px)}.drive-viewer.solo-crop .drive-frame-wrap iframe{top:-390px;height:calc(100% + 390px)}}
-
 /* One Piece season-style episode guide */
 .onepiece-season-switcher{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:0 0 16px}
 .onepiece-season-switcher .season-button{padding:10px 6px}
