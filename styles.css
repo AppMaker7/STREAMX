@@ -51,3 +51,42 @@
 .bleach-arc-row b{font-size:11px}.bleach-arc-row span{font-size:9px;color:var(--accent);white-space:nowrap}.bleach-arc-row small{font-size:8px;color:var(--muted);letter-spacing:.8px}
 .bleach-tybw b{font:700 12px 'Space Grotesk';color:var(--accent)}.bleach-tybw a{font-size:10px;color:var(--accent);font-weight:800;text-decoration:none}
 @media(max-width:720px){.bleach-arc-list{grid-template-columns:1fr}.bleach-arc-row{grid-template-columns:1fr auto}}
+
+
+/* STREAMX monochrome identity */
+:root{--bg:#050505;--surface:#101010;--surface2:#191919;--line:#303030;--text:#f5f5f5;--muted:#a0a0a0;--accent:#ffffff;--accent2:#cfcfcf}
+body{background:#050505;color:#f5f5f5}
+.rail{background:#090909}
+.logo span,.accent,.kicker,.channel-logo,.empty-icon,.tile-icon,.tile-arrow,.resume-play,.episode-link span:last-child,.onepiece-season-summary b,.bleach-arc-row span,.bleach-tybw b,.bleach-tybw a{color:#fff}
+.rail-btn:hover,.rail-btn.active{background:#242424;color:#fff}
+.channel-row:hover,.channel-row:focus,.channel-row.selected{background:#202020}
+.channel-logo,.empty-icon,.play-mark,.resume-empty>span{background:#242424;color:#fff}
+.outline{color:#fff;border-color:#666}
+.solid{background:#fff;color:#050505}
+.solid:hover{background:#dedede}
+.guide-tabs button.selected{background:#303030;color:#fff}
+.player-placeholder{background:radial-gradient(ellipse,#252525,#050505 70%)}
+.play-mark{border-color:#aaa}
+.live-pill{color:#eee;border-color:#666}
+.poster:hover,.poster:focus,.home-tile:hover,.episode-link:hover{border-color:#fff}
+.poster-art,.poster-art.purple,.poster-art.blue,.poster-art.gold,.poster-art.red{filter:grayscale(1);background:linear-gradient(140deg,#555,#111)}
+.poster-art:before{border-color:#ffffff30;box-shadow:0 0 0 22px #ffffff09,0 0 0 44px #ffffff06}
+.dub{color:#fff;background:#292929}
+.rating{color:#eee;background:#303030}
+.home-hero{border-color:#383838;background:radial-gradient(ellipse at 85% 50%,#303030 0%,#191919 36%,#101010 74%)}
+.home-hero-copy p{color:#c0c0c0}
+.hero-orbit{border-color:#ffffff22}.orbit-two{border-color:#ffffff33}
+.hero-mark{color:#fff;text-shadow:0 0 45px #ffffff22}.hero-mark span{color:#bdbdbd}
+.hero-caption{color:#ddd}.hero-caption i{color:#999}
+.home-tile,.tile-movies,.tile-series,.tile-anime{background:linear-gradient(140deg,#292929,#111)}
+.resume-tag{color:#fff;border-color:#555}
+.resume-art{background:linear-gradient(140deg,#555,#191919)}
+.home-source-line:has(+p) .source-dot{background:#ddd}
+.anime-source-panel,.one-piece-feature,.onepiece-dub-status{background:#171717;border-color:#444}
+.season-button.active{border-color:#fff;color:#fff;background:#292929}
+.onepiece-season-summary,.bleach-guide-intro,.bleach-tybw,.bleach-arc-row{background:#151515;border-color:#383838}
+.xtream-block input,.playlist-manager input{background:#090909;border-color:#444}
+.source-row{background:#111;border-color:#383838}
+.connection.ready:before{background:#fff}
+.toast{background:#eee;color:#080808}
+button:focus-visible,input:focus-visible{outline-color:#fff}
