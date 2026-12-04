@@ -96,13 +96,28 @@ function renderOnePieceSeason(index){
  var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB · Each episode opens its AnimeWatch page. Select DUB (AniQore1 or AniQore2) there; do not select SUB.";list.appendChild(dubStatus);
  var links=document.createElement("div");links.className="onepiece-episode-grid";
  for(var n=first;n<=last;n++){
-  var ep=document.createElement("a");ep.className="episode-link";ep.href="https://animes.watch/watch/one-piece-episode-"+n;ep.target="_blank";ep.rel="noopener noreferrer";
+  var ep=document.createElement("button");ep.type="button";ep.className="episode-link";
   var label=document.createElement("span");label.textContent="EPISODE "+String(n).padStart(4,"0");
-  var action=document.createElement("span");action.textContent="DUB OPTIONS ↗";
-  ep.appendChild(label);ep.appendChild(action);links.appendChild(ep);
+  var action=document.createElement("span");action.textContent="OPEN DUB PAGE ▶";
+  ep.appendChild(label);ep.appendChild(action);
+  ep.addEventListener("click",function(){openOnePieceEpisode(n)});
+  links.appendChild(ep);
  }
  list.appendChild(links);
 }
+
+function openOnePieceEpisode(number){
+ var panel=$("episode-panel"),viewer=$("drive-viewer"),frame=$("drive-frame"),title=$("drive-viewer-title"),fallback=$("drive-open-fallback");
+ var url="https://animes.watch/watch/one-piece-episode-"+number;
+ panel.classList.add("hidden");viewer.classList.remove("hidden");viewer.classList.remove("solo-crop");
+ title.textContent="ONE PIECE · EPISODE "+String(number).padStart(4,"0");
+ fallback.href=url;fallback.textContent="OPEN ON ANIMEWATCH ↗";
+ frame.src="about:blank";frame.src=url;
+ var help=viewer.querySelector(".drive-help");
+ help.firstChild.textContent="AnimeWatch page embedded below. Choose a DUB server on the page. If embedding is blocked by the source, use the fallback link. ";
+ window.scrollTo(0,0);
+}
+
 function openOnePieceGuide(){
  var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),feature=$("one-piece-feature");
  if(feature)feature.classList.add("hidden");
