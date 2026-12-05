@@ -7,6 +7,7 @@
   var channels = [], playlistSources = [], selectedChannel = null, selectedChannelCategory = 'all';
   var currentMedia = null, mediaHls = null, liveHls = null, partyChannel = null, partyActive = false, syncingParty = false;
   var sessionStreams = Object.create(null), toastTimer = null, lastProgressWrite = 0;
+  var PLAYLIST_STORAGE_KEY='streamx-playlist-library-v1';
   var epgChannels = [], epgPrograms = [], epgSourceUrl = '';
   var sportsActive = 'NFL', sportsCache = Object.create(null), fantasyAlertTimer = null;
   var fantasyArtCache = Object.create(null);
@@ -462,9 +463,11 @@
     return result;
   }
   function importPlaylistFile(){$('playlist-file').click();}
+  function savePlaylistLibrary(){try{localStorage.setItem(PLAYLIST_STORAGE_KEY,JSON.stringify(playlistSources.map(function(s){return {id:s.id,name:s.name,url:s.url||'',text:s.text||''};})));}catch(e){notify('Playlist could not be saved. The playlist may be too large for browser storage.');}}
+  function restorePlaylistLibrary(){try{var saved=JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY)||'[]');if(!Array.isArray(saved))return;saved.forEach(function(s){if(!s||!s.text)return;var entries=parseM3U(s.text,s.id||uid('source'),s.name||'Saved playlist');if(!entries.length)return;var source={id:s.id||entries[0].sourceId,name:s.name||'Saved playlist',url:s.url||'',count:entries.length,text:s.text};playlistSources.push(source);channels=channels.concat(entries);});}catch(e){notify('A saved playlist could not be restored. Re-import it in Settings.');}}
   function addPlaylistSource(name,url,text){
     var id=uid('source'),entries=parseM3U(text,id,name);if(!entries.length)throw new Error('No channel entries were found in that M3U file.');
-    playlistSources.push({id:id,name:name,url:url,count:entries.length});channels=channels.concat(entries);renderChannels();renderSourceManager();renderHome();notify('Loaded '+entries.length+' channels from '+name+'.');
+    playlistSources.push({id:id,name:name,url:url,count:entries.length,text:text});channels=channels.concat(entries);savePlaylistLibrary();renderChannels();renderSourceManager();renderHome();notify('Loaded '+entries.length+' channels from '+name+'.');
   }
   async function loadPlaylistUrl(url){
     if(!/^https?:\/\//i.test(url)){notify('Enter a valid http or https playlist URL.');return;}
@@ -476,7 +479,7 @@
     playlistSources.forEach(function(source){
       var pill=document.createElement('div');pill.className='source-pill';var label=document.createElement('span');label.textContent=source.name+' · '+source.count+' channels';
       var remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE';remove.addEventListener('click',function(){
-        channels=channels.filter(function(c){return c.sourceId!==source.id;});playlistSources=playlistSources.filter(function(s){return s.id!==source.id;});
+        channels=channels.filter(function(c){return c.sourceId!==source.id;});playlistSources=playlistSources.filter(function(s){return s.id!==source.id;});savePlaylistLibrary();
         if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}if($('stat-sources'))$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();
       });
       pill.appendChild(label);pill.appendChild(remove);el.appendChild(pill);
@@ -554,11 +557,12 @@
     if(!isFinite(video.duration)||video.duration<=0||!isFinite(video.currentTime))return;
     if(!force&&Date.now()-lastProgressWrite<8000)return;lastProgressWrite=Date.now();
     var p=profile(),progress=Math.min(1,video.currentTime/video.duration),existing=p.history.find(function(h){return h.id===currentMedia.id&&h.episode===currentMedia.episode;});
-    var entry={id:currentMedia.id,name:currentMedia.name,type:currentMedia.type,episode:currentMedia.episode,position:video.currentTime,duration:video.duration,progress:progress,updated:Date.now(),poster:(getItem(currentMedia.id)||{}).poster||''};
+    var entry={id:currentMedia.id,name:currentMedia.name,type:currentMedia.type,episode:currentMedia.episode,url:currentMedia.url,position:video.currentTime,duration:video.duration,progress:progress,updated:Date.now(),poster:(getItem(currentMedia.id)||{}).poster||''};
     if(existing)Object.assign(existing,entry);else p.history.unshift(entry);p.history.sort(function(a,b){return(b.updated||0)-(a.updated||0);});p.history=p.history.slice(0,30);saveState();if(activeView==='home')renderHome();
   }
   function resumeHistory(id){
     var entry=profile().history.find(function(h){return h.id===id;});if(!entry)return;var item=getItem(id);
+    if(entry.url){playMedia(item||{id:entry.id,title:entry.name,type:entry.type,poster:entry.poster},entry.url,entry.episode);return;}
     if(item&&(item.streamUrl||sessionStreams[id])){playMedia(item,item.streamUrl||sessionStreams[id],entry.episode);return;}
     if(item){closeModals();openDetail(id);notify('Open the official provider page or reconnect your source to continue.');return;}
     notify('That source is no longer available in this browser session. Reimport your playlist or add the title again.');
@@ -664,6 +668,6 @@
   window.addEventListener('pagehide',flushPlaybackOnExit);
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
-  function renderInit(){renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
+  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
   applyPreferences();renderInit();loadCatalogArtwork();
 })();
