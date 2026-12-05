@@ -1,89 +1,201 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
-<title>STREAMX</title><link rel="stylesheet" href="styles.css?v=20261204-posterart1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="STREAMX — your personal media hub.">
+  <title>STREAMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261204-mega1">
 </head>
 <body>
-<div class="app">
-<aside class="rail">
- <div class="logo">S<span>X</span></div>
- <button class="rail-btn active" data-view="home" title="Home">⌂<small>HOME</small></button>
- <button class="rail-btn" data-view="live" title="Live TV">▤<small>TV</small></button>
- <button class="rail-btn" data-view="anime" title="Anime">✦<small>ANIME</small></button>
- <button class="rail-btn" data-view="movies" title="Movies">▣<small>MOVIES</small></button>
- <button class="rail-btn" data-view="shows" title="Series">▥<small>SERIES</small></button>
- <button class="rail-btn" data-view="favorites" title="Favorites">♡<small>SAVED</small></button>
- <div class="rail-spacer"></div><button class="rail-btn" data-view="settings" title="Settings">⚙<small>SETUP</small></button>
-</aside>
-<main class="main">
- <header class="topbar"><div><div class="kicker">STREAMX MEDIA CENTER</div><h1 id="view-title">LIVE TELEVISION</h1></div><div class="top-right"><span class="connection" id="source-status">NO PLAYLIST</span><button id="search-button" class="search-button">⌕ <span>SEARCH</span></button></div></header>
- <section id="search-wrap" class="search-wrap hidden"><input id="search-input" type="search" placeholder="Search channels and titles"></section>
- <section id="home-view" class="view">
-  <div class="home-hero">
-   <div class="home-hero-copy"><span class="kicker">YOUR ENTERTAINMENT, ONE PLACE</span><h2>Everything you watch.<br><span class="accent">All in one stream.</span></h2><p>Jump into live television, discover your library, or pick up where you left off.</p><div class="home-actions"><button class="solid" id="home-live">EXPLORE LIVE TV</button><button class="outline" id="home-continue">▶ CONTINUE WATCHING</button></div></div>
-   <div class="home-hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-mark">S<span>X</span></div><div class="hero-caption">STREAMX <i>MEDIA CENTER</i></div></div>
-  </div>
-  <div class="home-section-head"><div><span class="kicker">PICK YOUR LANE</span><h2>Browse StreamX</h2></div><span class="home-section-note">YOUR MEDIA HUB</span></div>
-  <div class="home-tiles">
-   <button class="home-tile tile-live" data-home-view="live"><span class="tile-icon">▤</span><b>Live TV</b><small>Channels and your TV guide</small><span class="tile-arrow">↗</span></button>
-   <button class="home-tile tile-movies" data-home-view="movies"><span class="tile-icon">▣</span><b>Movies</b><small>Your movie collection</small><span class="tile-arrow">↗</span></button>
-   <button class="home-tile tile-series" data-home-view="shows"><span class="tile-icon">▥</span><b>Series</b><small>Seasons and episodes</small><span class="tile-arrow">↗</span></button>
-   <button class="home-tile tile-anime" data-home-view="anime"><span class="tile-icon">✦</span><b>Anime</b><small>Explore your anime library</small><span class="tile-arrow">↗</span></button>
-  </div>
-  <div class="home-bottom">
-   <div class="home-resume panel"><div class="panel-head"><div><span class="kicker">BACK INTO IT</span><h2>Continue watching</h2></div><span class="resume-tag">RECENT</span></div><div id="home-resume-content" class="resume-content"><div class="resume-empty"><span>▶</span><div><b>Nothing playing yet</b><small>Choose a channel or title and it will show up here.</small></div></div></div></div>
-   <div class="home-sources panel"><span class="kicker">YOUR SETUP</span><h2>Connected sources</h2><div class="home-source-line"><span class="source-dot"></span><span id="home-source-count">No sources connected</span></div><p>Manage your playlists and provider connections in Settings.</p><button class="outline" id="home-settings">MANAGE SOURCES ↗</button></div>
-  </div>
- </section>
- <section id="live-view" class="view hidden">
-  <div class="live-layout">
-   <div class="guide-panel">
-    <div class="panel-head"><div><span class="kicker">YOUR CHANNELS</span><h2>TV Guide</h2></div><button id="import-m3u" class="outline">＋ PLAYLIST</button></div>
-    <div class="guide-tabs" id="category-tabs"><button class="selected" data-category="All">ALL</button></div>
-    <div class="guide-list" id="channel-list"><div class="empty-guide"><div class="empty-icon">▤</div><h3>Your guide is empty</h3><p>Import an authorized M3U playlist to load your channels.</p><button class="solid" id="empty-import">IMPORT PLAYLIST</button></div></div>
-   </div>
-   <div class="player-panel">
-    <div class="player-frame"><video id="video-player" controls playsinline></video><div class="player-placeholder" id="player-placeholder"><div class="play-mark">▶</div><b>STREAMX PLAYER</b><span>Choose a channel to start watching</span></div></div>
-    <div class="now-playing"><div><span class="kicker">NOW SELECTED</span><h2 id="now-title">Nothing playing</h2><p id="now-subtitle">Your selected channel will appear here.</p></div><span class="live-pill">● LIVE</span></div>
-    <div class="player-note">Playback depends on your provider's stream format and your device browser.</div>
-   </div>
-  </div>
- </section>
- <section id="library-view" class="view hidden">
-  <div class="library-head"><div><span class="kicker" id="library-kicker">ENGLISH DUB COLLECTION</span><h2 id="library-title">Anime</h2><p id="library-desc">Your shows, organized in one place.</p></div><button class="outline" id="add-media">＋ ADD SOURCE</button></div>
-  <section id="anime-source-panel" class="anime-source-panel hidden"><div class="anime-source-copy"><span class="kicker">CURATED · ENGLISH DUB</span><h3>Official anime sources</h3><p>These titles are listed as English dubbed in Hoopla’s official catalog. Ratings vary by title and library; check the content details before playing. No catalog can guarantee every episode is free of nudity.</p></div><div class="anime-source-links"><a class="outline" href="https://tubitv.com/category/anime" target="_blank" rel="noopener noreferrer">TUBI ANIME CATALOG ↗</a><a class="outline" href="https://www.hoopladigital.com/collection/english-dubbed-anime/119480" target="_blank" rel="noopener noreferrer">HOOPLA ENGLISH DUB ↗</a></div></section>
-  <section id="one-piece-feature" class="one-piece-feature hidden"><div><span class="kicker">FEATURED ANIME GUIDE</span><h3>ONE PIECE</h3><p>English dub only. Browse 13 story-arc groups; only confirmed dubbed source links are shown.</p></div><button type="button" class="solid" id="open-one-piece-guide">OPEN EPISODE GUIDE ↗</button></section>
-  <div class="poster-grid" id="poster-grid"></div>
-  <section id="episode-panel" class="episode-panel hidden"><div class="episode-head"><div><span class="kicker">JUJUTSU KAISEN · SEASON 1</span><h2>Episodes</h2></div><button class="outline" id="episode-back">← ANIME</button></div><div id="episode-list" class="episode-list"></div></section><section id="drive-viewer" class="drive-viewer hidden"><div class="episode-head"><div><span class="kicker">STREAMX PLAYER</span><h2 id="drive-viewer-title">Episode 01</h2></div><button class="outline" id="viewer-back">← EPISODES</button></div><div class="drive-frame-wrap"><iframe id="drive-frame" title="Episode video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="drive-help">If the source does not load, the website may block embedding. <a id="drive-open-fallback" href="#" target="_blank" rel="noopener noreferrer">Open source page ↗</a></p></section>
- </section>
- <section id="settings-view" class="view hidden">
-  <div class="settings-layout">
-   <div class="setting-block"><span class="kicker">PLAYBACK SOURCES</span><h2>Connect your media</h2><p>Import a playlist from a provider you are authorized to use. STREAMX does not supply channels or copyrighted streams.</p><button class="solid" id="settings-import">IMPORT M3U / M3U8</button><p class="hint">M3U files are read locally in this browser. Playlist URLs can be added in a later server-backed setup; don't paste private account credentials into public pages.</p></div>
-   <div class="setting-block playlist-manager">
-<span class="kicker">MULTI-SOURCE LIBRARY</span><h2>Playlist manager</h2>
-<p>Add multiple M3U/M3U8 playlists. Channels from each source are merged into one TV guide, and you can remove each source separately.</p>
-<label for="playlist-name">SOURCE NAME (OPTIONAL)</label><input id="playlist-name" type="text" placeholder="e.g. Sports playlist">
-<label for="playlist-url">PLAYLIST URL</label><input id="playlist-url" type="url" placeholder="https://example.com/playlist.m3u">
-<button class="solid" id="playlist-add-url">ADD PLAYLIST</button>
-<div class="preset-heading">PUBLIC / COMMUNITY PLAYLISTS</div><div class="preset-list">
-<button class="outline" data-playlist-preset="Pluto TV (community M3U)" data-url="https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/plutotv_us.m3u">PLUTO TV</button>
-<button class="outline" data-playlist-preset="Samsung TV Plus (community M3U)" data-url="https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_us.m3u">SAMSUNG TV PLUS</button>
-<button class="outline" data-playlist-preset="Plex Live TV (community M3U)" data-url="https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_us.m3u">PLEX LIVE TV</button>
-<button class="outline" data-playlist-preset="Roku Channel (community M3U)" data-url="https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/roku_all.m3u">ROKU CHANNEL</button>
-<button class="outline" data-playlist-preset="IPTV-org USA (community M3U)" data-url="https://iptv-org.github.io/iptv/countries/us.m3u">IPTV-ORG USA</button>
-<button class="outline" data-playlist-preset="Free-TV USA (community M3U)" data-url="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8">FREE-TV USA</button></div>
-<div class="source-heading">ADDED SOURCES</div><div id="source-list" class="source-list"><p class="hint">No M3U sources added yet.</p></div>
-<p class="hint">Third-party/community playlist links are not official apps or guarantees of redistribution rights. Only load sources you are allowed to use. URL imports can fail when a host blocks browser access (CORS).</p>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <button class="brand" data-view="home" aria-label="STREAMX home"><span class="brand-mark">S<span>X</span></span><span class="brand-name">STREAM<span>X</span></span></button>
+    <div class="nav-label">DISCOVER</div>
+    <nav class="main-nav">
+      <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span></button>
+      <button class="nav-item" data-view="anime"><span class="nav-icon">✦</span><span>Anime</span></button>
+      <button class="nav-item" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
+      <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>Series</span></button>
+      <button class="nav-item" data-view="mylist"><span class="nav-icon">♡</span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
+      <button class="nav-item" data-view="live"><span class="nav-icon">◉</span><span>Live TV</span></button>
+      <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span><span>Calendar</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="nav-label">YOUR SPACE</div>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      <button class="profile-switch" id="profile-switch"><span class="avatar" id="sidebar-avatar">S</span><span class="profile-switch-text"><b id="sidebar-profile-name">Main Profile</b><small>Manage profiles</small></span><span class="chevron">⌄</span></button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="mobile-brand">STREAM<span>X</span></div>
+      <div class="page-heading"><span class="eyebrow">YOUR PERSONAL MEDIA SPACE</span><h1 id="page-title">Home</h1></div>
+      <div class="top-actions">
+        <label class="global-search" for="global-search-input"><span>⌕</span><input id="global-search-input" type="search" placeholder="Search titles, genres…" autocomplete="off"><kbd>/</kbd></label>
+        <button class="icon-button" id="open-profile" aria-label="Open profiles"><span class="avatar avatar-small" id="top-avatar">S</span></button>
+      </div>
+    </header>
+
+    <section class="view active" id="home-view" aria-labelledby="page-title">
+      <div class="hero" id="home-hero">
+        <img class="hero-image" id="hero-image" src="https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/3a205e2da3a7e216114a882cb034a8c2.png" alt="" fetchpriority="high">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-meta"><span class="live-dot"></span><span>STREAMX FEATURED</span><span class="meta-divider"></span><span id="hero-kind">ANIME SERIES</span></div>
+          <h2 id="hero-title">JUJUTSU KAISEN</h2>
+          <p id="hero-description">Discover your next favorite. Build your library, connect your own sources, and keep watching.</p>
+          <div class="hero-buttons"><button class="btn btn-light" id="hero-details">VIEW TITLE <span>↗</span></button><button class="btn btn-ghost" id="hero-add">＋ MY LIST</button></div>
+        </div>
+        <div class="hero-index"><span>FEATURED</span><b>01</b><i></i><small>04</small></div>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">IN YOUR LIST</span><b id="stat-list">0</b></div>
+        <div class="stat-card"><span class="stat-icon">▶</span><span class="stat-label">RECENTLY WATCHED</span><b id="stat-watched">0</b></div>
+        <div class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">SOURCES CONNECTED</span><b id="stat-sources">0</b></div>
+        <div class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">PROFILE</span><b class="stat-profile" id="stat-profile">MAIN</b></div>
+      </div>
+
+      <section class="content-section">
+        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue watching</h2></div><button class="text-button" data-view="mylist">VIEW MY LIST ↗</button></div>
+        <div class="continue-row" id="continue-row"><div class="empty-state compact"><span class="empty-symbol">▶</span><b>Nothing here yet</b><small>Play something from an authorized source and your progress will appear here.</small></div></div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading"><div><span class="eyebrow">POPULAR IN YOUR LIBRARY</span><h2>STREAMX Top 10</h2></div><span class="section-note">CURATED STARTER PICKS · NOT LIVE VIEWER DATA</span></div>
+        <div class="ranked-row" id="top-ten-row"></div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading"><div><span class="eyebrow">MADE TO MATCH YOUR TASTE</span><h2>Recommended for you</h2></div><button class="text-button" data-view="discover">DISCOVER ALL ↗</button></div>
+        <div class="poster-row" id="recommended-row"></div>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><div><span class="eyebrow">YOUR WORLDS</span><h2>Explore STREAMX</h2></div></div>
+        <div class="browse-tiles">
+          <button class="browse-tile tile-anime" data-view="anime"><span>✦</span><b>Anime</b><small>Series, seasons and episodes</small><i>↗</i></button>
+          <button class="browse-tile tile-movies" data-view="movies"><span>▣</span><b>Movies</b><small>Films for your next movie night</small><i>↗</i></button>
+          <button class="browse-tile tile-live" data-view="live"><span>◉</span><b>Live TV</b><small>Your own channel playlists</small><i>↗</i></button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="discover-view">
+      <div class="page-intro"><div><span class="eyebrow">FIND YOUR NEXT FAVORITE</span><h2>Explore the library</h2><p>Search titles, narrow by genre, and open a title for its seasons, episodes, and official viewing options.</p></div></div>
+      <div class="filter-bar">
+        <label class="filter-search" for="discover-search"><span>⌕</span><input id="discover-search" type="search" placeholder="Search everything…"></label>
+        <select id="type-filter" aria-label="Filter by type"><option value="all">All types</option><option value="Anime">Anime</option><option value="Movie">Movies</option><option value="Series">Series</option></select>
+        <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
+        <select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select>
+        <button class="btn btn-outline btn-small" id="clear-filters">CLEAR</button>
+      </div>
+      <div class="results-line"><span id="results-count">0 titles</span><span>SELECT A TITLE FOR DETAILS</span></div>
+      <div class="poster-grid" id="discover-grid"></div>
+    </section>
+
+    <section class="view" id="anime-view">
+      <div class="category-hero anime-category"><div><span class="eyebrow">ANIMATION, EVERY MOOD</span><h2>Anime universe</h2><p>Discover series, browse seasons, and keep your watch history together.</p></div><span class="category-mark">アニメ</span></div>
+      <div class="chip-row" id="anime-chips"><button class="chip selected" data-genre="all">ALL ANIME</button></div>
+      <div class="section-heading standalone"><div><span class="eyebrow">FEATURED COLLECTION</span><h2>Anime to explore</h2></div></div>
+      <div class="poster-grid" id="anime-grid"></div>
+    </section>
+
+    <section class="view" id="movies-view">
+      <div class="category-hero movie-category"><div><span class="eyebrow">MOVIE NIGHT STARTS HERE</span><h2>Movies</h2><p>Build a watchlist of the films you want to see next.</p></div><span class="category-mark">FILM</span></div>
+      <div class="poster-grid" id="movies-grid"></div>
+    </section>
+
+    <section class="view" id="series-view">
+      <div class="category-hero series-category"><div><span class="eyebrow">ONE MORE EPISODE</span><h2>Series</h2><p>Keep your shows, seasons, and episode progress organized.</p></div><span class="category-mark">S01</span></div>
+      <div class="poster-grid" id="series-grid"></div>
+    </section>
+
+    <section class="view" id="mylist-view">
+      <div class="page-intro"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2><p>Your saved titles and personal collections stay with this browser profile.</p></div><button class="btn btn-outline" id="new-collection">＋ NEW COLLECTION</button></div>
+      <div class="collection-tabs" id="collection-tabs"><button class="collection-tab selected" data-collection="all">ALL SAVED</button></div>
+      <div class="poster-grid" id="mylist-grid"></div>
+      <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small><button class="btn btn-light" data-view="discover">EXPLORE TITLES</button></div>
+    </section>
+
+    <section class="view" id="live-view">
+      <div class="page-intro"><div><span class="eyebrow">YOUR AUTHORIZED CHANNELS</span><h2>Live TV</h2><p>Import an M3U/M3U8 playlist you are authorized to use. STREAMX does not provide channels or paid subscriptions.</p></div><button class="btn btn-light" id="live-import">＋ IMPORT PLAYLIST</button></div>
+      <div class="live-layout">
+        <div class="channel-panel">
+          <div class="panel-title"><div><span class="eyebrow">CHANNEL GUIDE</span><h3 id="channel-total">0 channels</h3></div><button class="icon-button" id="channel-refresh" aria-label="Refresh channel list">↻</button></div>
+          <input class="channel-search" id="channel-search" type="search" placeholder="Find a channel…" aria-label="Find a channel">
+          <div class="channel-categories" id="channel-categories"><button class="chip selected" data-channel-category="all">ALL</button></div>
+          <div class="channel-list" id="channel-list"><div class="empty-state"><span class="empty-symbol">◉</span><b>No channels connected</b><small>Import an authorized M3U playlist to build your guide.</small><button class="btn btn-light" id="empty-live-import">IMPORT M3U</button></div></div>
+        </div>
+        <div class="live-player-panel">
+          <div class="video-stage">
+            <video id="live-video" controls playsinline preload="metadata" aria-label="Live TV player"></video>
+            <div class="video-empty" id="video-empty"><span class="play-orb">▶</span><b>STREAMX PLAYER</b><small>Select a channel to start watching</small></div>
+          </div>
+          <div class="player-details"><div><span class="eyebrow">NOW SELECTED</span><h3 id="playing-title">Nothing playing</h3><p id="playing-meta">Your selected channel will appear here.</p></div><span class="live-label"><i></i> LIVE</span></div>
+          <div class="player-tools"><label>SUBTITLES <select id="subtitle-select" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="audio-select" aria-label="Audio track" disabled><option>Default</option></select></label><button class="text-button" id="fullscreen-live">FULLSCREEN ↗</button></div>
+          <div class="epg-note" id="epg-note">Program guide information appears when your playlist includes supported EPG metadata.</div>
+        </div>
+      </div>
+      <div class="sources-strip"><div><span class="eyebrow">SOURCE MANAGER</span><h3>Your playlists</h3></div><div id="source-manager" class="source-manager"><span>No playlists imported yet.</span></div></div>
+    </section>
+
+    <section class="view" id="calendar-view">
+      <div class="page-intro"><div><span class="eyebrow">PLAN WHAT'S NEXT</span><h2>Release calendar</h2><p>Keep track of titles and release dates you add to your personal calendar.</p></div><button class="btn btn-light" id="add-release">＋ ADD DATE</button></div>
+      <div class="calendar-layout"><div class="calendar-card"><div class="calendar-head"><button class="icon-button" id="calendar-prev" aria-label="Previous month">‹</button><h3 id="calendar-month"></h3><button class="icon-button" id="calendar-next" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendar-grid"></div></div><div class="release-panel"><span class="eyebrow">YOUR REMINDERS</span><h3>Upcoming</h3><div id="release-list"><div class="empty-state compact"><b>No reminders yet</b><small>Add a title and date to build your calendar.</small></div></div></div></div>
+    </section>
+
+    <section class="view" id="settings-view">
+      <div class="page-intro"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2><p>Manage profiles, personal content, playback sources, and device preferences.</p></div></div>
+      <div class="settings-grid">
+        <div class="settings-card"><span class="eyebrow">PROFILES</span><h3>Who's watching?</h3><p>Create separate profiles with their own lists and viewing history.</p><div id="settings-profiles" class="settings-profile-list"></div><button class="btn btn-outline" id="add-profile">＋ ADD PROFILE</button></div>
+        <div class="settings-card"><span class="eyebrow">PLAYBACK SOURCES</span><h3>Connect your media</h3><p>Load a local M3U/M3U8 file or a playlist URL from a provider you are authorized to use. Playlist data stays in this page session.</p><div class="file-actions"><button class="btn btn-light" id="settings-import">IMPORT M3U / M3U8</button><label class="source-url-label" for="playlist-url">PLAYLIST URL</label><input id="playlist-url" type="url" placeholder="https://provider.example/playlist.m3u"><button class="btn btn-outline" id="add-playlist-url">LOAD URL</button></div><p class="fine-print">Some servers block browser access (CORS). Do not paste private login credentials into public pages.</p></div>
+        <div class="settings-card"><span class="eyebrow">YOUR CATALOG</span><h3>Personal titles</h3><p>Add titles to your profile, including a stream URL you are authorized to use. Custom titles are stored only in this browser.</p><button class="btn btn-outline" id="add-custom-title">＋ ADD A TITLE</button><button class="btn btn-outline" id="export-data">EXPORT PROFILE DATA</button></div>
+        <div class="settings-card"><span class="eyebrow">DEVICE & ACCESSIBILITY</span><h3>Playback preferences</h3><div class="setting-row"><div><b>Reduce motion</b><small>Use calmer transitions throughout STREAMX.</small></div><input type="checkbox" id="reduce-motion"></div><div class="setting-row"><div><b>Large controls</b><small>Increase touch target sizes for TV and remote navigation.</small></div><input type="checkbox" id="large-controls"></div><p class="fine-print">STREAMX is a browser app. Video formats, captions, and audio tracks depend on your playlist and device browser.</p></div>
+        <div class="settings-card full-width"><span class="eyebrow">WHAT'S LOCAL</span><h3>Your data and this build</h3><p>Profiles, lists, calendar reminders, and watch history are stored in this browser. They do not automatically sync to another device. This static version has no account server, payment system, cross-device watch party service, or offline downloads.</p><button class="btn btn-outline" id="clear-profile-data">CLEAR THIS PROFILE'S DATA</button></div>
+      </div>
+    </section>
+
+    <footer class="app-footer"><span class="footer-brand">STREAM<span>X</span></span><span>YOUR PERSONAL MEDIA SPACE</span><span>USE SOURCES YOU'RE AUTHORIZED TO ACCESS</span></footer>
+  </main>
 </div>
-<div class="setting-block xtream-block"><span class="kicker">IPTV PROVIDER</span><h2>Xtream Codes login</h2><p>Connect a provider account you are authorized to use. Credentials stay in memory for this browser session and are not saved to GitHub or local storage.</p><label for="xtream-server">SERVER URL</label><input id="xtream-server" type="url" value="https://cf.menssu.online" placeholder="https://provider.example"><label for="xtream-user">USERNAME</label><input id="xtream-user" type="text" autocomplete="username" placeholder="Provider username"><label for="xtream-pass">PASSWORD</label><input id="xtream-pass" type="password" autocomplete="current-password" placeholder="Provider password"><div class="xtream-actions"><button class="solid" id="xtream-connect">CONNECT</button><button class="outline hidden" id="xtream-disconnect">DISCONNECT</button></div><p id="xtream-status" class="hint" aria-live="polite">Not connected.</p></div>\n   <div class="setting-block"><span class="kicker">DEVICE</span><h2>TV compatibility</h2><p>This is a browser-based prototype. Older Samsung TV browsers may not support every video format or modern web feature.</p><p class="hint">If a stream does not play, its format may not be supported by the TV browser. STREAMX cannot convert protected or unsupported streams.</p></div>
+
+<div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="detail-dialog">
+    <button class="modal-close" data-close-modal aria-label="Close details">×</button>
+    <div class="detail-backdrop"><img id="detail-image" src="" alt=""><div class="detail-gradient"></div></div>
+    <div class="detail-body">
+      <div class="detail-kicker" id="detail-kicker">STREAMX FEATURED</div><h2 id="detail-title">Title</h2>
+      <div class="detail-tags" id="detail-tags"></div>
+      <p class="detail-description" id="detail-description"></p>
+      <div class="detail-actions"><button class="btn btn-light" id="detail-watch">OPEN OFFICIAL PAGE ↗</button><button class="btn btn-outline" id="detail-save">＋ ADD TO MY LIST</button><button class="btn btn-outline" id="detail-trailer">FIND TRAILER ↗</button></div>
+      <div class="detail-collection-row"><label class="eyebrow" for="detail-collection">SAVE TO COLLECTION</label><select id="detail-collection" aria-label="Add title to collection"><option value="">Choose collection…</option></select></div>
+      <div class="detail-season-area" id="detail-season-area"></div>
+    </div>
   </div>
- </section>
- <footer><span>STREAM<span class="accent">X</span></span><span>PERSONAL MEDIA PLAYER · USE AUTHORIZED SOURCES</span></footer>
-</main>
 </div>
-<input id="playlist-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
-<input id="media-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
-<div id="toast" class="toast" role="status"></div>
-<script src="app.js?v=20261205-crunchyroll-art1"></script>
-</body></html>
+
+<div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+  <div class="small-dialog"><button class="modal-close" data-close-modal aria-label="Close profiles">×</button><span class="eyebrow">PERSONAL PROFILES</span><h2 id="profile-modal-title">Who's watching?</h2><div id="profile-choices" class="profile-choices"></div><div class="dialog-form"><label for="profile-name-input">NEW PROFILE NAME</label><input id="profile-name-input" maxlength="20" placeholder="Name"><button class="btn btn-light" id="create-profile">CREATE PROFILE</button></div></div>
+</div>
+
+<div class="modal-backdrop hidden" id="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+  <div class="small-dialog"><button class="modal-close" data-close-modal aria-label="Close form">×</button><span class="eyebrow">STREAMX PERSONAL SPACE</span><h2 id="form-title">Add item</h2><form id="dynamic-form" class="dialog-form"></form></div>
+</div>
+
+<div class="modal-backdrop hidden" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+  <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">STREAMX PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected authorized source will play here.</small></div></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across STREAMX tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
+</div>
+
+<input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+<script src="app.js?v=20261204-mega1" defer></script>
+</body>
+</html>

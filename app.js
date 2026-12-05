@@ -1,217 +1,467 @@
-(function(){
-"use strict";
-var channels=[],playlistChannels=[],providerChannels=[],playlistSources=[],category="All",selected=null,provider=null,providerCreds=null,providerCategories={live:[],vod:[],series:[]},media=[{id:"jjk",name:"Jujutsu Kaisen",poster:"https://animeanime.jp/imgs/zoom/400458.jpg",kind:"Anime",year:"2020",initial:"呪",tone:"red",desc:"Available through your connected authorized provider."},{id:"solo",name:"Solo Leveling",poster:"https://m.media-amazon.com/images/M/MV5BM2M4YzdkMTEtMjUyYy00ZWY0LWI5ODQtNGRkZWQ1MzU5MWM2XkEyXkFqcGc%40._V1_.jpg",kind:"Anime",year:"2024",initial:"SL",tone:"purple",audio:"ENGLISH DUB",rating:"Odysee · Episode 1",providerUrl:"https://odysee.com/@AnimatonKing:4/getvid-(2):d%20upside%201",sourceName:"Odysee",desc:"English-dub Episode 1. Opens the supplied Odysee upload."},,{id:"one-piece",name:"One Piece",poster:"https://images.justwatch.com/poster/146937912/s718/one-piece.%7Bformat%7D",kind:"Anime",year:"1999–",initial:"OP",tone:"gold",audio:"ENGLISH DUB ONLY",rating:"Dub source",sourceName:"AnimeWatch",desc:"Season-style episode guide. Choose English dub on the source page where available."}, {id:"bleach",name:"Bleach",poster:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/3a205e2da3a7e216114a882cb034a8c2.png",kind:"Anime",year:"2004–2026",initial:"BLEACH",tone:"blue",audio:"DUB GUIDE",rating:"EPISODE GUIDE",sourceName:"StreamX",desc:"Original series and Thousand-Year Blood War arc guide. Playback requires a source you are authorized to use."}]
-var soloEpisodes=[
-{number:1,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-1-english-dub.html",source:"Third-party page"},
-{number:2,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-2-english.html",source:"Third-party page"},
-{number:3,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-3-english-dub.html",source:"Third-party page"},
-{number:4,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-4-english-dub.html",source:"Third-party page"},
-{number:5,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-5-english-dub.html",source:"Third-party page"},
-{number:6,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-6-english.html",source:"Third-party page"},
-{number:7,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-7-english-dub.html",source:"Third-party page"},
-{number:8,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-8-english-dub.html",source:"Third-party page"},
-{number:9,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-9-english-dub.html",source:"Third-party page"},
-{number:10,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-10-english-dub.html",source:"Third-party page"},
-{number:11,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-11-english-dub.html",source:"Third-party page"},
-{number:12,url:"https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-12-english-dub.html",source:"Third-party page"}];var soloSeason2Episodes=[{"number":1,"url":"https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-1-eng.html","source":"Third-party page"},{"number":2,"url":"https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-2-eng-sub.html","source":"Third-party page"},{"number":3,"url":"https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-3-english-subbed.html","source":"Third-party page"},{"number":4,"url":"https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-4-english.html","source":"Third-party page"},{"number":5,"url":"https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-5-eng.html","source":"Third-party page"},{"number":6,"url":"https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-6-english.html","source":"Third-party page"},{"number":7,"url":"https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-7-eng.html","source":"Third-party page"},{"number":8,"url":"https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-8-english-sub.html","source":"Third-party page"},{"number":9,"url":"https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-9-eng-sub.html","source":"Third-party page"},{"number":10,"url":"https://www.sololevelingseason2.com/2025/03/solo-leveling-season-2-episode-10-english.html","source":"Third-party page"},{"number":11,"url":"https://www.sololevelingseason2.com/2025/10/solo-leveling-season-2-episode-11-eng-sub.html","source":"Third-party page"},{"number":12,"url":"https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-12-english.html","source":"Third-party page"},{"number":13,"url":"https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-13-english.html","source":"Third-party page"}];
-var activeView="home",currentUrl="",recentItem=null;try{recentItem=JSON.parse(localStorage.getItem("streamx-continue-watching")||sessionStorage.getItem("streamx-continue-watching")||"null")}catch(e){recentItem=null}
-var mcuMovies=[{id:"mcu-1",name:"Iron Man",kind:"Movie",year:"2008",initial:"01",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:1,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-2",name:"The Incredible Hulk",kind:"Movie",year:"2008",initial:"02",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:2,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-3",name:"Iron Man 2",kind:"Movie",year:"2010",initial:"03",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:3,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-4",name:"Thor",kind:"Movie",year:"2011",initial:"04",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:4,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-5",name:"Captain America: The First Avenger",kind:"Movie",year:"2011",initial:"05",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:5,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-6",name:"The Avengers",kind:"Movie",year:"2012",initial:"06",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:6,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-7",name:"Iron Man 3",kind:"Movie",year:"2013",initial:"07",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:7,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-8",name:"Thor: The Dark World",kind:"Movie",year:"2013",initial:"08",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:8,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-9",name:"Captain America: The Winter Soldier",kind:"Movie",year:"2014",initial:"09",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:9,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-10",name:"Guardians of the Galaxy",kind:"Movie",year:"2014",initial:"10",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:10,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-11",name:"Avengers: Age of Ultron",kind:"Movie",year:"2015",initial:"11",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:11,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-12",name:"Ant-Man",kind:"Movie",year:"2015",initial:"12",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:12,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-13",name:"Captain America: Civil War",kind:"Movie",year:"2016",initial:"13",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:13,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-14",name:"Doctor Strange",kind:"Movie",year:"2016",initial:"14",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:14,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-15",name:"Guardians of the Galaxy Vol. 2",kind:"Movie",year:"2017",initial:"15",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:15,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-16",name:"Spider-Man: Homecoming",kind:"Movie",year:"2017",initial:"16",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:16,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-17",name:"Thor: Ragnarok",kind:"Movie",year:"2017",initial:"17",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:17,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-18",name:"Black Panther",kind:"Movie",year:"2018",initial:"18",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:18,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-19",name:"Avengers: Infinity War",kind:"Movie",year:"2018",initial:"19",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:19,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-20",name:"Ant-Man and the Wasp",kind:"Movie",year:"2018",initial:"20",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:20,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-21",name:"Captain Marvel",kind:"Movie",year:"2019",initial:"21",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:21,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-22",name:"Avengers: Endgame",kind:"Movie",year:"2019",initial:"22",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:22,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-23",name:"Spider-Man: Far From Home",kind:"Movie",year:"2019",initial:"23",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:23,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-24",name:"Black Widow",kind:"Movie",year:"2021",initial:"24",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:24,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-25",name:"Shang-Chi and the Legend of the Ten Rings",kind:"Movie",year:"2021",initial:"25",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:25,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-26",name:"Eternals",kind:"Movie",year:"2021",initial:"26",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:26,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-27",name:"Spider-Man: No Way Home",kind:"Movie",year:"2021",initial:"27",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:27,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-28",name:"Doctor Strange in the Multiverse of Madness",kind:"Movie",year:"2022",initial:"28",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:28,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-29",name:"Thor: Love and Thunder",kind:"Movie",year:"2022",initial:"29",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:29,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-30",name:"Black Panther: Wakanda Forever",kind:"Movie",year:"2022",initial:"30",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:30,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-31",name:"Ant-Man and the Wasp: Quantumania",kind:"Movie",year:"2023",initial:"31",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:31,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-32",name:"Guardians of the Galaxy Vol. 3",kind:"Movie",year:"2023",initial:"32",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:32,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-33",name:"The Marvels",kind:"Movie",year:"2023",initial:"33",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:33,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-34",name:"Deadpool & Wolverine",kind:"Movie",year:"2024",initial:"34",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:34,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-35",name:"Captain America: Brave New World",kind:"Movie",year:"2025",initial:"35",tone:"gold",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:35,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-36",name:"Thunderbolts*",kind:"Movie",year:"2025",initial:"36",tone:"purple",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:36,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-37",name:"The Fantastic Four: First Steps",kind:"Movie",year:"2025",initial:"37",tone:"red",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:37,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."},{id:"mcu-38",name:"Spider-Man: Brand New Day",kind:"Movie",year:"2026",initial:"38",tone:"blue",rating:"SOURCE NEEDED",sourceName:"MCU · RELEASE ORDER",marvelMcu:true,order:38,desc:"MCU theatrical movie in release order. No verified free full-movie stream is currently attached."}];
-media=media.concat(mcuMovies,[{id:"marvel-lego-vexed",name:"LEGO Marvel Spider-Man: Vexed by Venom",kind:"Marvel Extra",year:"2019",initial:"LEGO",tone:"gold",audio:"ANIMATED SPECIAL",rating:"FREE WITH ADS",sourceName:"Pluto TV",providerUrl:"https://pluto.tv/us/movies/6585cbd5b2cbaf0013df6697/",desc:"Official Pluto TV listing; free with ads."}]);
-var jjkEpisodes=[{"number":1,"url":"https://drive.google.com/file/d/1-gzkX3g1uOBO7VIDZrDn3BQXOEWKWQuM/view"},{"number":2,"url":"https://drive.google.com/file/d/1lbd0WDaCAfILZh6KNvp5v7ybj4wCZNv7/view"},{"number":3,"url":"https://drive.google.com/file/d/1Pc1IS4P1XSSK8nHykEmKMI62TRE2u2ME/view"},{"number":4,"url":"https://drive.google.com/file/d/1krlsytMsDMa6oeUJdvd_vrRj8rNN7OYu/view"},{"number":5,"url":"https://drive.google.com/file/d/1nsrF9TYEmwXzmAGSTlRqKD5BsyPcKzyN/view"},{"number":6,"url":"https://drive.google.com/file/d/1NRKr-sqdVuv-Mv1UpwowHOeJykwox_AN/view"},{"number":7,"url":"https://drive.google.com/file/d/1VxzDrXKB-OPibQAHlMZTrI9A2AJZxdXS/view"},{"number":8,"url":"https://drive.google.com/file/d/1RKbzpBoFa-TXaJ0ULmPkNrXropFSM2HB/view"},{"number":9,"url":"https://drive.google.com/file/d/1jdMorrNIUXC4lCnUKmbBblkLuOK2CnPc/view"},{"number":10,"url":"https://drive.google.com/file/d/1_jXKGMXE1iMRqXVMq-xslI1NOYUHG9n8/view"},{"number":11,"url":"https://drive.google.com/file/d/1oAm5hRpWPEW_Xz-jRuGuPWFM8lc-6qU/view"},{"number":12,"url":"https://drive.google.com/file/d/1SO-Irr557UIWxf_otvxJ3DXU5ijDhIlJ/view"},{"number":13,"url":"https://drive.google.com/file/d/1cMHBLHeZIExD7ycKJ2_cKoWDmY5oHupM/view"},{"number":14,"url":"https://drive.google.com/file/d/1eQhWkAF289v_6VI7SZ2agXJE-gr8rWeU/view"},{"number":15,"url":"https://drive.google.com/file/d/1PxEnaR4-pIjRAuU6eqY6h8bTK2j-CPiZ/view"},{"number":16,"url":"https://drive.google.com/file/d/1wtM1epoqmGLA1NEz6p_CowoVwUV-tdd3/view"},{"number":17,"url":"https://drive.google.com/file/d/1mviA7Ss3_WP06Cfi9qm0yLvcBDiMTTf_/view"},{"number":18,"url":"https://drive.google.com/file/d/1LFiA_fR4pJRt5VS7CVkT_KlYoRqnU7E9/view"},{"number":19,"url":"https://drive.google.com/file/d/1TGuJlLasdJ44Q0p23vQKpq4IjvjWkXds/view"},{"number":20,"url":"https://drive.google.com/file/d/1cWzGlGX3fLSGYKIb3w280cv6aHyI7ZHj/view"},{"number":21,"url":"https://drive.google.com/file/d/1TNmN3GcPtG5Nh8agqLLybWdlXWmV4YAI/view"},{"number":22,"url":"https://drive.google.com/file/d/1hGsLPV2HVo30uxZYvIkVoWf5VcvL-Zy6/view"},{"number":23,"url":"https://drive.google.com/file/d/1r0bYF72DZ_jLTIOZUPn0Uk-pxraVoy71/view"}];
-var $=function(id){return document.getElementById(id)};
-function notify(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(function(){t.classList.remove("show")},2600)}
-function parseM3U(raw){var out=[],meta=null;raw.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;if(line.indexOf("#EXTINF:")===0){var name=line.split(",").slice(1).join(",").trim()||"Untitled";var attr=function(key){var m=line.match(new RegExp(key+"=\"([^\"]*)\""));return m?m[1]:""};meta={name:name,group:attr("group-title")||"Other",logo:attr("tvg-logo"),id:attr("tvg-id")}}else if(line[0]!=="#"&&meta){out.push({name:meta.name,group:meta.group,url:line,logo:meta.logo,id:meta.id});meta=null}});return out}
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var STORAGE_KEY = 'streamx-mega-state-v1';
+  var activeView = 'home', activeDetail = null, activeSeason = 0, activeCollection = 'all';
+  var currentMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  var channels = [], playlistSources = [], selectedChannel = null, selectedChannelCategory = 'all';
+  var currentMedia = null, mediaHls = null, liveHls = null, partyChannel = null, partyActive = false, syncingParty = false;
+  var sessionStreams = Object.create(null), toastTimer = null, lastProgressWrite = 0;
 
-function refreshAllChannels(){channels=playlistChannels.concat(providerChannels);category="All";renderCategories();renderChannels($(" search-input".trim()).value);updateSourceStatus()}
-function updateSourceStatus(){var count=playlistSources.length+(providerCreds?1:0);$(" source-status".trim()).textContent=count?count+" SOURCE"+(count===1?"":"S"):"NO PLAYLIST";$(" source-status".trim()).classList.toggle("ready",count>0)}
-function renderSources(){var box=$(" source-list".trim());if(!box)return;box.innerHTML="";if(!playlistSources.length){box.innerHTML='<p class="hint">No M3U sources added yet.</p>';return}playlistSources.forEach(function(source){var row=document.createElement("div");row.className="source-row";var info=document.createElement("div");info.className="source-info";var title=document.createElement("b");title.textContent=source.name;var meta=document.createElement("small");meta.textContent=source.channels.length+" channels · "+source.url;info.appendChild(title);info.appendChild(meta);var remove=document.createElement("button");remove.className="outline source-remove";remove.textContent="REMOVE";remove.addEventListener("click",function(){playlistSources=playlistSources.filter(function(s){return s.id!==source.id});rebuildPlaylistChannels();renderSources();refreshAllChannels();notify("Playlist removed.")});row.appendChild(info);row.appendChild(remove);box.appendChild(row)})}
-function rebuildPlaylistChannels(){playlistChannels=[];playlistSources.forEach(function(source){source.channels.forEach(function(c){playlistChannels.push(c)})})}
-function addPlaylistSource(name,url,entries){if(!entries.length)throw new Error("No playable entries were found in that playlist.");if(url&&playlistSources.some(function(s){return s.url===url}))throw new Error("That playlist is already added.");var id="src-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);var tagged=entries.map(function(c){return Object.assign({},c,{sourceId:id,sourceName:name,group:c.group||"Other"})});playlistSources.push({id:id,name:name,url:url||"Local file",channels:tagged});rebuildPlaylistChannels();renderSources();refreshAllChannels();notify(entries.length+" channels added from "+name)}
-async function loadPlaylistUrl(url,name){url=url.trim();if(!(url.indexOf("http://")===0||url.indexOf("https://")===0))throw new Error("Use a full http:// or https:// playlist URL.");var response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("Playlist returned HTTP "+response.status);var entries=parseM3U(await response.text());if(!entries.length)throw new Error("No M3U channels found. Check that the URL points directly to a playlist.");addPlaylistSource(name||"Playlist "+(playlistSources.length+1),url,entries)}
+  var catalog = [
+    {id:'jjk',title:'JUJUTSU KAISEN',type:'Anime',year:2020,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Yuji Itadori is drawn into the hidden world of curses after a dangerous encounter changes his life. A dark, high-energy supernatural action series.',poster:'https://animeanime.jp/imgs/zoom/400458.jpg',official:'https://www.crunchyroll.com/series/GRDV0019R/jujutsu-kaisen',popularity:100,seasons:[{name:'Season 1',episodes:['Ryomen Sukuna','For Myself','Girl of Steel','Curse Womb Must Die','Curse Womb Must Die -II-','After Rain','Assault','Boredom']},{name:'Season 2',episodes:['Hidden Inventory','Premature Death','Shibuya Incident']},{name:'Season 3',episodes:['The Culling Game']}]},
+    {id:'solo',title:'SOLO LEVELING',type:'Anime',year:2024,genres:['Action','Adventure','Fantasy'],rating:'TV-MA',description:'In a world where hunters face dangerous monsters, Sung Jinwoo discovers a mysterious system that lets him grow stronger after every challenge.',poster:'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/PONY6DXMCVC5XLSGGCGIHN3OUU.jpg',official:'https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling',popularity:98,seasons:[{name:'Season 1',episodes:['I’m Used to It','If I Had One More Chance','It’s Like a Game','I’ve Gotta Get Stronger','A Pretty Good Deal']},{name:'Season 2',episodes:['You Aren’t E-Rank, Are You?','I Suppose You Aren’t Aware','Still a Long Way to Go','It Was All Worth It']}]},
+    {id:'one-piece',title:'ONE PIECE',type:'Anime',year:1999,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Monkey D. Luffy sets out with his crew on a huge adventure in search of the legendary treasure known as the One Piece.',poster:'https://images.justwatch.com/poster/146937912/s718/one-piece.jpg',official:'https://www.crunchyroll.com/series/GRMG8ZQZR/one-piece',popularity:97,seasons:[{name:'East Blue',episodes:['Episodes 001–061']},{name:'Arabasta',episodes:['Episodes 062–135']},{name:'Sky Island',episodes:['Episodes 136–206']},{name:'Water 7',episodes:['Episodes 207–325']},{name:'Thriller Bark',episodes:['Episodes 326–384']},{name:'Summit War',episodes:['Episodes 385–516']},{name:'New World',episodes:['Episodes 517–ongoing']}]},
+    {id:'bleach',title:'BLEACH',type:'Anime',year:2004,genres:['Action','Adventure','Supernatural'],rating:'TV-14',description:'Ichigo Kurosaki gains the powers of a Soul Reaper and is pulled into battles that cross the worlds of the living and the dead.',poster:'https://www.crunchyroll.com/imgsrv/display/thumbnail/480x720/catalog/crunchyroll/52edb7a843abacb4ff0f642c8eda1440.jpe',official:'https://www.crunchyroll.com/series/G63VGG2NY/bleach',popularity:93,seasons:[{name:'Original Series',episodes:['Agent of the Shinigami','Soul Society','Arrancar','The Lost Substitute']},{name:'Thousand-Year Blood War',episodes:['The Blood Warfare','The Separation','The Conflict']}]},
+    {id:'demon-slayer',title:'DEMON SLAYER',type:'Anime',year:2019,genres:['Action','Fantasy'],rating:'TV-14',description:'Tanjiro joins the Demon Slayer Corps and searches for a way to help his sister while protecting others from demons.',poster:'https://images.justwatch.com/poster/187073406/s718/demon-slayer-kimetsu-no-yaiba.jpg',official:'https://www.crunchyroll.com/search?q=Demon%20Slayer',popularity:90,seasons:[{name:'Season 1',episodes:['Final Selection','Asakusa','Tsuzumi Mansion','Natagumo Mountain']},{name:'Mugen Train',episodes:['Mugen Train Arc']},{name:'Entertainment District',episodes:['Entertainment District Arc']}]},
+    {id:'naruto',title:'NARUTO',type:'Anime',year:2002,genres:['Action','Adventure'],rating:'TV-14',description:'A young ninja works toward recognition and dreams of becoming the leader of his village.',poster:'https://images.justwatch.com/poster/8647339/s718/naruto.jpg',official:'https://www.crunchyroll.com/search?q=Naruto',popularity:88,seasons:[{name:'Original Series',episodes:['Land of Waves','Chunin Exams','Search for Tsunade','Sasuke Recovery']}]},
+    {id:'attack-titan',title:'ATTACK ON TITAN',type:'Anime',year:2013,genres:['Action','Drama','Fantasy'],rating:'TV-MA',description:'Humanity fights for survival behind massive walls in a world where enormous threats roam beyond them.',poster:'https://images.justwatch.com/poster/8589253/s718/attack-on-titan.jpg',official:'https://www.crunchyroll.com/search?q=Attack%20on%20Titan',popularity:86,seasons:[{name:'Season 1',episodes:['To You, in 2000 Years','That Day','A Dim Light Amid Despair']},{name:'Final Season',episodes:['The Other Side of the Sea','The Final Chapters']}]},
+    {id:'frieren',title:'FRIEREN: BEYOND JOURNEY’S END',type:'Anime',year:2023,genres:['Adventure','Drama','Fantasy'],rating:'TV-14',description:'After a heroic journey ends, an elven mage begins a quieter journey to understand the people and moments she once traveled past.',poster:'https://images.justwatch.com/poster/309935156/s718/frieren-beyond-journeys-end.jpg',official:'https://www.crunchyroll.com/search?q=Frieren',popularity:84,seasons:[{name:'Season 1',episodes:['The End of the Journey','It Didn’t Have to Be Magic','Killing Magic']}]},
+    {id:'dune2',title:'DUNE: PART TWO',type:'Movie',year:2024,genres:['Adventure','Drama','Sci-Fi'],rating:'PG-13',description:'Paul Atreides joins Chani and the Fremen while facing the choices that could shape the future of Arrakis.',poster:'https://images.justwatch.com/poster/310321812/s718/dune-part-two.jpg',popularity:92},
+    {id:'spiderverse',title:'SPIDER-MAN: ACROSS THE SPIDER-VERSE',type:'Movie',year:2023,genres:['Action','Adventure','Animation'],rating:'PG',description:'Miles Morales reunites with friends from across the multiverse and discovers a much bigger Spider-Verse.',poster:'https://images.justwatch.com/poster/302857553/s718/spider-man-across-the-spider-verse.jpg',popularity:91},
+    {id:'interstellar',title:'INTERSTELLAR',type:'Movie',year:2014,genres:['Adventure','Drama','Sci-Fi'],rating:'PG-13',description:'A team travels beyond familiar space in search of a future for humanity.',poster:'https://images.justwatch.com/poster/152862813/s718/interstellar.jpg',popularity:89},
+    {id:'batman',title:'THE BATMAN',type:'Movie',year:2022,genres:['Action','Crime','Drama'],rating:'PG-13',description:'A young Batman follows a trail of clues through Gotham while confronting corruption across the city.',poster:'https://images.justwatch.com/poster/258818447/s718/the-batman.jpg',popularity:85},
+    {id:'topgun',title:'TOP GUN: MAVERICK',type:'Movie',year:2022,genres:['Action','Drama'],rating:'PG-13',description:'A veteran pilot returns to train a new group of graduates for a demanding mission.',poster:'https://images.justwatch.com/poster/255458943/s718/top-gun-maverick.jpg',popularity:82},
+    {id:'stranger-things',title:'STRANGER THINGS',type:'Series',year:2016,genres:['Drama','Fantasy','Mystery'],rating:'TV-14',description:'A group of friends in a small town encounter strange events and uncover mysteries that reach far beyond their neighborhood.',poster:'https://images.justwatch.com/poster/176776859/s718/stranger-things.jpg',popularity:87,seasons:[{name:'Season 1',episodes:['The Vanishing of Will Byers','The Weirdo on Maple Street','Holly, Jolly']},{name:'Season 2',episodes:['MADMAX','Trick or Treat, Freak','The Pollywog']},{name:'Season 3',episodes:['Suzie, Do You Copy?','The Mall Rats','The Case of the Missing Lifeguard']}]},
+    {id:'planet-earth',title:'PLANET EARTH',type:'Series',year:2006,genres:['Documentary','Nature'],rating:'TV-G',description:'A documentary journey through remarkable habitats and the wildlife that lives in them.',poster:'https://images.justwatch.com/poster/242321558/s718/planet-earth.jpg',popularity:78,seasons:[{name:'Season 1',episodes:['From Pole to Pole','Mountains','Fresh Water']}]}
+  ];
 
-function renderCategories(){var groups=["All"].concat(Array.from(new Set(channels.map(function(c){return c.group}))).sort());var tabs=$("category-tabs");tabs.innerHTML="";groups.forEach(function(g){var b=document.createElement("button");b.textContent=g.toUpperCase();b.dataset.category=g;b.className=g===category?"selected":"";b.addEventListener("click",function(){category=g;renderCategories();renderChannels()});tabs.appendChild(b)})}
-function renderChannels(query){var list=$("channel-list");list.innerHTML="";var filtered=channels.filter(function(c){return(category==="All"||c.group===category)&&(!query||(c.name+" "+c.group).toLowerCase().includes(query.toLowerCase()))});if(!filtered.length){list.innerHTML='<div class="empty-guide"><div class="empty-icon">▤</div><h3>'+(channels.length?"No matches":"Your guide is empty")+'</h3><p>'+(channels.length?"Try another search or category.":"Import an authorized M3U playlist to load your channels.")+'</p><button class="solid" id="list-import">IMPORT PLAYLIST</button></div>';var b=$("list-import");if(b)b.addEventListener("click",pickPlaylist);return}filtered.forEach(function(c,i){var b=document.createElement("button");b.className="channel-row"+(selected===c?" selected":"");b.innerHTML='<span class="channel-num"></span><span class="channel-logo"></span><span class="channel-meta"><span class="channel-name"></span><span class="channel-group"></span></span><span class="channel-type">PLAY</span>';b.querySelector(".channel-num").textContent=String(i+1).padStart(2,"0");b.querySelector(".channel-logo").textContent=(c.name.match(/[A-Za-z0-9]/)||["TV"])[0].toUpperCase();b.querySelector(".channel-name").textContent=c.name;b.querySelector(".channel-group").textContent=c.group;b.addEventListener("click",function(){playChannel(c)});list.appendChild(b)})}
-function playChannel(c){selected=c;rememberItem({name:c.name,kind:c.group||"Live TV",url:c.url,initial:(c.name.match(/[A-Za-z0-9]/)||["TV"])[0].toUpperCase(),type:"live"});currentUrl=c.url;$("video-player").src=c.url;$("video-player").load();$("player-placeholder").classList.add("hidden");$("now-title").textContent=c.name;$("now-subtitle").textContent=c.group+" · "+c.url.split("?")[0].split("/").pop();renderChannels($("search-input").value);var p=$("video-player").play();if(p&&p.catch)p.catch(function(){notify("Stream loaded. Press play if playback did not start.")})}
-function pickPlaylist(){$("playlist-file").click()}
-function apiUrl(action,extra){var c=providerCreds;if(!c)return "";var q="username="+encodeURIComponent(c.username)+"&password="+encodeURIComponent(c.password);if(action)q+="&action="+encodeURIComponent(action);if(extra)q+="&"+extra;return c.server.replace(/\/$/,"")+"/player_api.php?"+q}
-async function apiGet(action,extra){var response=await fetch(apiUrl(action,extra),{cache:"no-store"});if(!response.ok)throw new Error("Provider returned HTTP "+response.status);return response.json()}
-function addProviderMedia(items,kind){return (Array.isArray(items)?items:[]).map(function(x){var name=x.name||x.title||"Untitled";var id=x.stream_id||x.series_id||x.id;if(!id)return null;var ext=(x.container_extension||"mp4").replace(/[^a-z0-9]/gi,"")||"mp4";var url=kind==="Movie"?providerCreds.server.replace(/\/$/,"")+"/movie/"+encodeURIComponent(providerCreds.username)+"/"+encodeURIComponent(providerCreds.password)+"/"+id+"."+ext:kind==="Series"?providerCreds.server.replace(/\/$/,"")+"/series/"+encodeURIComponent(providerCreds.username)+"/"+encodeURIComponent(providerCreds.password)+"/"+id+"."+ext:"";return {id:"provider-"+kind+"-"+id,name:name,kind:kind,year:String(x.year||x.releaseDate||"").slice(0,4),initial:name.slice(0,2).toUpperCase(),tone:kind==="Anime"?"purple":kind==="Movie"?"blue":"gold",url:url,category_id:String(x.category_id||""),desc:x.plot||""}}).filter(Boolean)}
-async function connectXtream(){
- var server=$("xtream-server").value.trim().replace(/\/$/,""),username=$("xtream-user").value.trim(),password=$("xtream-pass").value;
- if(!server||!username||!password){notify("Enter the server, username, and password.");return}
- if(!/^https?:\/\//i.test(server))server="https://"+server;
- providerCreds={server:server,username:username,password:password};
- $("xtream-connect").disabled=true;$("xtream-connect").textContent="CONNECTING…";
- try{
-  var auth=await apiGet("", "");
-  if(!auth||auth.user_info&&auth.user_info.auth===0)throw new Error("Login rejected. Check the details with your provider.");
-  var results=await Promise.allSettled([apiGet("get_live_categories"),apiGet("get_vod_categories"),apiGet("get_series_categories"),apiGet("get_live_streams"),apiGet("get_vod_streams"),apiGet("get_series")]);
-  function val(i){return results[i].status==="fulfilled"&&Array.isArray(results[i].value)?results[i].value:[]}
-  providerCategories={live:val(0),vod:val(1),series:val(2)};
-  providerChannels=val(3).map(function(x){return {name:x.name||"Live channel",group:(providerCategories.live.find(function(c){return String(c.category_id)===String(x.category_id)})||{}).category_name||"Live TV",url:providerCreds.server.replace(/\/$/,"")+"/live/"+encodeURIComponent(username)+"/"+encodeURIComponent(password)+"/"+x.stream_id+"."+(x.container_extension||"m3u8"),logo:x.stream_icon||"",id:String(x.stream_id),sourceName:"Xtream provider"}}).filter(function(x){return x.url});
-  channels=playlistChannels.concat(providerChannels);
-  var movies=addProviderMedia(val(4),"Movie"),series=addProviderMedia(val(5),"Series");
-  var animeWords=/anime|animation|cartoon|jujutsu|kaisen|solo leveling/i;
-  function classify(items,cats,kind){return items.map(function(m){var cat=(cats.find(function(c){return String(c.category_id)===m.category_id})||{}).category_name||"";m.kind=animeWords.test(m.name+" "+cat)?"Anime":kind;return m})}
-  media=media.filter(function(m){return !m.id||!m.id.startsWith("provider-")});
-  media=media.concat(classify(movies,providerCategories.vod,"Movie"),classify(series,providerCategories.series,"Series"));
-  $("source-status").textContent="PROVIDER CONNECTED";$("source-status").classList.add("ready");
-  $("xtream-status").textContent="Connected · "+channels.length+" live · "+movies.length+" movies · "+series.length+" series";
-  $("xtream-disconnect").classList.remove("hidden");
-  category="All";renderCategories();renderChannels();updateSourceStatus();notify("Provider connected. Content loaded.");showView("live");
- }catch(err){providerCreds=null;$("xtream-status").textContent="Connection failed: "+(err.message||"Could not reach provider. The server may block browser requests (CORS).");notify("Could not connect to provider.");}
- finally{$("xtream-connect").disabled=false;$("xtream-connect").textContent="CONNECT"}
-}
-function disconnectXtream(){providerCreds=null;providerChannels=[];channels=playlistChannels.slice();media=media.filter(function(m){return !m.id||!m.id.startsWith("provider-")});$("xtream-pass").value="";$("xtream-status").textContent="Disconnected. Credentials cleared from this session.";$("xtream-disconnect").classList.add("hidden");$("source-status").textContent="NO PLAYLIST";$("source-status").classList.remove("ready");renderCategories();renderChannels();updateSourceStatus();notify("Provider disconnected.")}
-function showView(view){activeView=view;document.querySelectorAll(".rail-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===view)});$("home-view").classList.toggle("hidden",view!=="home");$("live-view").classList.toggle("hidden",view!=="live");$("library-view").classList.toggle("hidden",!["anime","movies","shows","favorites"].includes(view));$("settings-view").classList.toggle("hidden",view!=="settings");var names={home:"HOME",live:"LIVE TELEVISION",anime:"ANIME LIBRARY",movies:"MOVIE LIBRARY",shows:"TV SERIES",favorites:"SAVED MEDIA",settings:"SETTINGS"};$("view-title").textContent=names[view]||"STREAMX";if(view==="home")renderHome();var animePanel=$("anime-source-panel");if(animePanel)animePanel.classList.toggle("hidden",view!=="anime");var onePieceFeature=$("one-piece-feature");if(onePieceFeature)onePieceFeature.classList.toggle("hidden",view!=="anime");if(view!=="live"&&view!=="settings"&&view!=="home"){var info={anime:["ENGLISH DUB COLLECTION","Anime","English-dub catalog. Playback requires a source from a service you are authorized to use."],movies:["YOUR MOVIE LIBRARY","Movies","Connect a legitimate provider or add your own media source."],shows:["YOUR SERIES LIBRARY","TV Series","Connect a legitimate provider or add your own media source."],favorites:["YOUR SAVED TITLES","Favorites","Your saved titles will appear here."]}[view];$("library-kicker").textContent=info[0];$("library-title").textContent=info[1];$("library-desc").textContent=info[2];renderMedia()}window.scrollTo(0,0)}
-function renderMedia(query){var grid=$("poster-grid");var episodePanel=$("episode-panel");if(episodePanel)episodePanel.classList.add("hidden");grid.classList.remove("hidden");grid.innerHTML="";var list=media.filter(function(m){return(activeView==="anime"?m.kind==="Anime":activeView==="movies"?(m.kind==="Movie"||m.kind==="Marvel Extra"):activeView==="shows"?m.kind==="Series":true)&&(!query||(m.name+" "+m.kind).toLowerCase().includes(query.toLowerCase()))});if(activeView==="favorites")list=[];if(!list.length){grid.innerHTML='<div class="setting-block"><h2>Nothing in this section yet</h2><p>Catalog entries are not video files. Add a compatible, authorized source to make content playable.</p></div>';return}list.forEach(function(m){var b=document.createElement("button");b.className="poster";b.innerHTML='<div class="poster-art '+m.tone+'">'+(m.poster?'<img class="poster-image" loading="lazy" alt="">':'<span class="poster-initial"></span>')+'<span class="poster-shade"></span><span class="poster-art-title"></span></div><div class="poster-info"><b></b><small></small><span class="dub"></span><span class="rating"></span></div>';if(m.poster){var posterImage=b.querySelector(".poster-image");posterImage.src=m.poster;posterImage.onerror=function(){posterImage.remove();var fallback=document.createElement("span");fallback.className="poster-initial";fallback.textContent=m.initial;b.querySelector(".poster-art").insertBefore(fallback,b.querySelector(".poster-shade"))};b.querySelector(".poster-art-title").textContent=m.name}else{b.querySelector(".poster-initial").textContent=m.initial;b.querySelector(".poster-art-title").textContent=m.name}b.querySelector("b").textContent=m.name;b.querySelector("small").textContent=m.kind+" · "+m.year;var dub=b.querySelector(".dub");if(m.audio){dub.textContent=m.audio}else{dub.remove()}var rating=b.querySelector(".rating");if(m.rating){rating.textContent=m.rating+" · "+(m.sourceName||"Provider")}else{rating.remove()}b.addEventListener("click",function(){if(m.id==="jjk"){openJjkEpisodes();return}if(m.id==="solo"){openSoloEpisodes();return}if(m.id==="one-piece"){openOnePieceGuide();return}if(m.id==="bleach"){openBleachGuide();return}if(m.marvelMcu){notify(m.name+": no verified free full-movie stream is attached yet.");return}if(m.providerUrl){window.open(m.providerUrl,"_blank","noopener,noreferrer");return}if(m.url){playChannel({name:m.name,group:m.kind,url:m.url});showView("live")}else notify(m.name+": waiting for a matching provider stream.")});grid.appendChild(b)})}
+  var defaultState = {activeProfileId:'profile-main',profiles:[{id:'profile-main',name:'Main Profile',avatar:'S',watchlist:[],history:[],collections:[],custom:[],releases:[]}],preferences:{reduceMotion:false,largeControls:false}};
+  function clone(value){return JSON.parse(JSON.stringify(value));}
+  function loadState(){
+    try{
+      var saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(saved&&Array.isArray(saved.profiles)&&saved.profiles.length){
+        saved.preferences=saved.preferences||{};
+        saved.profiles.forEach(function(p){p.watchlist=Array.isArray(p.watchlist)?p.watchlist:[];p.history=Array.isArray(p.history)?p.history:[];p.collections=Array.isArray(p.collections)?p.collections:[];p.custom=Array.isArray(p.custom)?p.custom:[];p.releases=Array.isArray(p.releases)?p.releases:[];});
+        return saved;
+      }
+    }catch(e){}
+    var fresh=clone(defaultState);
+    try{var oldRecent=JSON.parse(localStorage.getItem('streamx-continue-watching')||'null');if(oldRecent&&oldRecent.name)fresh.profiles[0].history.push({id:oldRecent.type||'legacy',name:oldRecent.name,type:'Anime',episode:oldRecent.detail||'Recently watched',position:0,duration:0,progress:0,legacy:true});}catch(e2){}
+    return fresh;
+  }
+  var state=loadState();
+  function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
+  function profile(){var found=state.profiles.find(function(p){return p.id===state.activeProfileId;});if(!found){found=state.profiles[0];state.activeProfileId=found.id;}return found;}
+  function allItems(){return catalog.concat(profile().custom||[]);}
+  function getItem(id){return allItems().find(function(x){return x.id===id;})||null;}
+  function uid(prefix){return(prefix||'id')+'-'+Math.random().toString(36).slice(2,9);}
+  function notify(message){var el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2800);}
+  function openModal(id){$(id).classList.remove('hidden');document.body.style.overflow='hidden';}
+  function closeModals(){
+    if(!$('player-modal').classList.contains('hidden')){savePlaybackProgress(true);stopMedia();}
+    document.querySelectorAll('.modal-backdrop').forEach(function(el){el.classList.add('hidden');});
+    document.body.style.overflow='';
+  }
+  function setView(view){
+    var allowed=['home','discover','anime','movies','series','mylist','live','calendar','settings'];
+    if(allowed.indexOf(view)===-1)view='home';
+    activeView=view;
+    document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
+    $(view+'-view').classList.add('active');
+    document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
+    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series',mylist:'My List',live:'Live TV',calendar:'Release Calendar',settings:'Settings'};
+    $('page-title').textContent=labels[view];
+    if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
+    if(view==='movies')renderByType('movies-grid','Movie');if(view==='series')renderByType('series-grid','Series');
+    if(view==='mylist')renderMyList();if(view==='live')renderChannels();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
+    window.scrollTo(0,0);
+  }
+  function makePoster(item){
+    var button=document.createElement('button');button.type='button';button.className='poster-card';button.dataset.itemId=item.id;button.setAttribute('aria-label','Open details for '+item.title);
+    var art=document.createElement('span');art.className='poster-art';
+    var fallback=document.createElement('span');fallback.className='poster-fallback';fallback.textContent=(item.title||'SX').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('');art.appendChild(fallback);
+    if(item.poster){var img=document.createElement('img');img.src=item.poster;img.alt=item.title+' artwork';img.loading='lazy';img.decoding='async';img.onerror=function(){img.remove();};img.onload=function(){fallback.style.display='none';};art.appendChild(img);}
+    var shade=document.createElement('span');shade.className='poster-gradient';art.appendChild(shade);
+    var badge=document.createElement('span');badge.className='poster-badge';badge.textContent=item.type.toUpperCase();art.appendChild(badge);
+    var info=document.createElement('span');info.className='poster-info';var title=document.createElement('b');title.textContent=item.title;var meta=document.createElement('small');meta.textContent=String(item.year||'—')+'  ·  '+(item.genres||[]).slice(0,2).join(' / ');
+    info.appendChild(title);info.appendChild(meta);button.appendChild(art);button.appendChild(info);return button;
+  }
+  function fillGrid(id,items){
+    var el=$(id);if(!el)return;el.innerHTML='';items.forEach(function(item){el.appendChild(makePoster(item));});
+    if(!items.length){var empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<span class="empty-symbol">⌕</span><b>No matches found</b><small>Try another title, type, or genre.</small>';el.appendChild(empty);}
+  }
+  function renderHome(){
+    var featured=getItem('jjk')||catalog[0];
+    $('hero-title').textContent=featured.title;$('hero-description').textContent=featured.description;$('hero-kind').textContent=featured.type.toUpperCase();
+    $('hero-image').src=featured.poster||'';$('hero-image').onerror=function(){this.style.display='none';};$('hero-image').onload=function(){this.style.display='';};
+    $('hero-details').onclick=function(){openDetail(featured.id);};$('hero-add').onclick=function(){toggleWatchlist(featured.id);};
+    $('stat-list').textContent=profile().watchlist.length;$('stat-watched').textContent=profile().history.length;$('stat-sources').textContent=playlistSources.length;
+    $('stat-profile').textContent=profile().name.split(' ')[0].toUpperCase();$('list-count').textContent=profile().watchlist.length;
+    var recents=profile().history.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0);});
+    var row=$('continue-row');row.innerHTML='';
+    var resumable=recents.filter(function(h){return h.progress>0&&h.progress<0.96;}).slice(0,5);
+    if(!resumable.length)row.innerHTML='<div class="empty-state compact"><span class="empty-symbol">▶</span><b>Nothing here yet</b><small>Play a video from a source you are authorized to use and your progress will appear here.</small></div>';
+    else resumable.forEach(function(h){
+      var item=getItem(h.id)||{id:h.id,title:h.name,type:h.type||'Video',year:'',poster:h.poster||''};
+      var card=document.createElement('button');card.type='button';card.className='continue-card';card.dataset.resumeId=h.id;
+      var art=document.createElement('img');art.className='continue-art';art.alt='';art.src=item.poster||h.poster||'';art.onerror=function(){this.style.display='none';};
+      var copy=document.createElement('span');copy.className='continue-copy';var name=document.createElement('b');name.textContent=h.name||item.title;var ep=document.createElement('small');ep.textContent=h.episode||'Continue watching';
+      var track=document.createElement('span');track.className='progress-track';var fill=document.createElement('span');fill.className='progress-fill';fill.style.width=Math.round((h.progress||0)*100)+'%';track.appendChild(fill);
+      copy.appendChild(name);copy.appendChild(ep);copy.appendChild(track);card.appendChild(art);card.appendChild(copy);row.appendChild(card);
+    });
+    var top=catalog.slice().sort(function(a,b){return b.popularity-a.popularity;}).slice(0,10);var topEl=$('top-ten-row');topEl.innerHTML='';
+    top.forEach(function(item,i){var b=document.createElement('button');b.className='rank-card';b.type='button';b.dataset.itemId=item.id;var n=document.createElement('span');n.className='rank-number';n.textContent=String(i+1);var img=document.createElement('img');img.className='rank-poster';img.alt='';img.src=item.poster||'';img.onerror=function(){this.style.display='none';};var cp=document.createElement('span');cp.className='rank-copy';var title=document.createElement('b');title.textContent=item.title;var sub=document.createElement('small');sub.textContent=item.type+' · '+item.year;cp.appendChild(title);cp.appendChild(sub);b.appendChild(n);b.appendChild(img);b.appendChild(cp);topEl.appendChild(b);});
+    fillGrid('recommended-row',catalog.filter(function(x){return['solo','one-piece','dune2','frieren','interstellar','bleach'].indexOf(x.id)!==-1;}));
+    renderProfileHeader();
+  }
+  function renderDiscover(){
+    var genres={},years={};allItems().forEach(function(it){(it.genres||[]).forEach(function(g){genres[g]=true;});if(it.year)years[it.year]=true;});
+    var gs=$('genre-filter'),cg=gs.value;gs.innerHTML='<option value="all">All genres</option>';
+    Object.keys(genres).sort().forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g;gs.appendChild(o);});gs.value=genres[cg]?cg:'all';
+    var ys=$('year-filter'),cy=ys.value;ys.innerHTML='<option value="all">All years</option>';
+    Object.keys(years).sort(function(a,b){return Number(b)-Number(a);}).forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent=y;ys.appendChild(o);});ys.value=years[cy]?cy:'all';
+    applyDiscoverFilters();
+  }
+  function applyDiscoverFilters(){
+    var q=$('discover-search').value.toLowerCase().trim(),type=$('type-filter').value,genre=$('genre-filter').value,year=$('year-filter').value;
+    var items=allItems().filter(function(it){
+      var text=[it.title,it.description,(it.genres||[]).join(' ')].join(' ').toLowerCase();
+      return(!q||text.indexOf(q)!==-1)&&(type==='all'||it.type===type)&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
+    });
+    $('results-count').textContent=items.length+(items.length===1?' title':' titles');fillGrid('discover-grid',items);
+  }
+  function renderAnime(){
+    var genres={};allItems().filter(function(x){return x.type==='Anime';}).forEach(function(x){(x.genres||[]).forEach(function(g){genres[g]=true;});});
+    var chips=$('anime-chips');chips.innerHTML='';var all=document.createElement('button');all.className='chip selected';all.dataset.genre='all';all.textContent='ALL ANIME';chips.appendChild(all);
+    Object.keys(genres).sort().forEach(function(g){var b=document.createElement('button');b.className='chip';b.dataset.genre=g;b.textContent=g.toUpperCase();chips.appendChild(b);});
+    fillGrid('anime-grid',allItems().filter(function(x){return x.type==='Anime';}));
+  }
+  function renderByType(target,type){fillGrid(target,allItems().filter(function(x){return x.type===type;}));}
+  function openDetail(id){
+    var item=getItem(id);if(!item){notify('That title is no longer in this profile.');return;}
+    activeDetail=item;activeSeason=0;
+    $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').onerror=function(){this.style.display='none';};$('detail-image').onload=function(){this.style.display='';};
+    $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  STREAMX TITLE PAGE';$('detail-title').textContent=item.title;$('detail-description').textContent=item.description||'Add details for this title in your personal catalog.';
+    var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
+    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN STREAMX':item.official?'OPEN OFFICIAL PAGE ↗':'SOURCE NOT ADDED';
+    $('detail-watch').disabled=!item.official&&!item.streamUrl&&!sessionStreams[item.id];
+    $('detail-watch').onclick=function(){var url=item.streamUrl||sessionStreams[item.id];if(url){playMedia(item,url,'');return;}if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('Add a source you are authorized to use in your personal catalog.');};
+    updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
+    renderDetailSeasons(item);openModal('detail-modal');
+  }
+  function updateSaveButtons(){
+    if(!activeDetail)return;
+    $('detail-save').textContent=profile().watchlist.indexOf(activeDetail.id)!==-1?'✓ IN MY LIST':'＋ ADD TO MY LIST';
+    var select=$('detail-collection');select.innerHTML='<option value="">Choose collection…</option>';
+    profile().collections.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});
+  }
+  function renderDetailSeasons(item){
+    var wrap=$('detail-season-area');wrap.innerHTML='';
+    if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>About this title</h3><p class="fine-print">This is a movie entry. Open its official provider page for viewing availability. STREAMX does not host the film.</p>';return;}
+    var heading=document.createElement('h3');heading.textContent='Seasons & episodes';var tabs=document.createElement('div');tabs.className='season-tabs';var list=document.createElement('div');list.className='episode-list';
+    item.seasons.forEach(function(season,index){var tab=document.createElement('button');tab.type='button';tab.className='season-tab'+(index===activeSeason?' active':'');tab.textContent=season.name;tab.addEventListener('click',function(){activeSeason=index;renderDetailSeasons(item);});tabs.appendChild(tab);});
+    var chosen=item.seasons[activeSeason]||item.seasons[0];
+    (chosen.episodes||[]).forEach(function(ep,index){
+      var row=document.createElement('div');row.className='episode-row';var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
+      var copy=document.createElement('span');copy.className='episode-copy';var name=document.createElement('b');name.textContent=ep;var sub=document.createElement('small');sub.textContent='Episode guide · Source depends on your provider';copy.appendChild(name);copy.appendChild(sub);
+      var action=document.createElement('button');action.type='button';action.textContent=item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
+      action.addEventListener('click',function(){if(item.streamUrl||sessionStreams[item.id])playMedia(item,item.streamUrl||sessionStreams[item.id],chosen.name+' · '+ep);else if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('No viewing source is attached. Add an authorized source in Settings.');});
+      row.appendChild(n);row.appendChild(copy);row.appendChild(action);list.appendChild(row);
+    });
+    wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);var note=document.createElement('p');note.className='fine-print';note.textContent='Episode names are guide metadata only. STREAMX does not host or unlock episodes.';wrap.appendChild(note);
+  }
+  function toggleWatchlist(id){
+    var list=profile().watchlist,index=list.indexOf(id);
+    if(index>=0){list.splice(index,1);notify('Removed from My List.');}else{list.push(id);notify('Added to My List.');}
+    saveState();renderHome();renderMyList();updateSaveButtons();
+  }
+  function addToCollection(id,collectionId){
+    var c=profile().collections.find(function(x){return x.id===collectionId;});if(!c){notify('Create a collection first.');return;}
+    if(!c.items)c.items=[];if(c.items.indexOf(id)===-1)c.items.push(id);
+    if(profile().watchlist.indexOf(id)===-1)profile().watchlist.push(id);
+    saveState();renderMyList();updateSaveButtons();notify('Saved to '+c.name+'.');
+  }
+  function renderMyList(){
+    var tabs=$('collection-tabs');tabs.innerHTML='';
+    var all=document.createElement('button');all.className='collection-tab'+(activeCollection==='all'?' selected':'');all.dataset.collection='all';all.textContent='ALL SAVED';tabs.appendChild(all);
+    profile().collections.forEach(function(c){var b=document.createElement('button');b.className='collection-tab'+(activeCollection===c.id?' selected':'');b.dataset.collection=c.id;b.textContent=c.name.toUpperCase();tabs.appendChild(b);});
+    var ids=profile().watchlist.slice();
+    if(activeCollection!=='all'){var col=profile().collections.find(function(c){return c.id===activeCollection;});ids=col?col.items||[]:[];}
+    var items=ids.map(getItem).filter(Boolean);$('mylist-empty').classList.toggle('hidden',items.length>0);$('mylist-grid').classList.toggle('hidden',!items.length);fillGrid('mylist-grid',items);
+  }
+  function openForm(title,fields,onSubmit){
+    $('form-title').textContent=title;var form=$('dynamic-form');form.innerHTML='';
+    fields.forEach(function(field){
+      var label=document.createElement('label');label.textContent=field.label.toUpperCase();label.htmlFor='form-'+field.name;
+      var input;if(field.type==='textarea')input=document.createElement('textarea');else if(field.type==='select'){input=document.createElement('select');field.options.forEach(function(opt){var o=document.createElement('option');o.value=opt.value;o.textContent=opt.label;input.appendChild(o);});}else input=document.createElement('input');
+      input.id='form-'+field.name;input.name=field.name;
+      if(field.type!=='textarea'&&field.type!=='select')input.type=field.type||'text';
+      if(field.placeholder)input.placeholder=field.placeholder;if(field.required)input.required=true;if(field.maxlength)input.maxLength=field.maxlength;if(field.value)input.value=field.value;if(field.step)input.step=field.step;
+      form.appendChild(label);form.appendChild(input);
+    });
+    var submit=document.createElement('button');submit.className='btn btn-light';submit.type='submit';submit.textContent='SAVE';form.appendChild(submit);
+    form.onsubmit=function(e){e.preventDefault();var values={};fields.forEach(function(f){values[f.name]=form.elements[f.name].value.trim();});if(onSubmit(values)!==false)closeModals();};
+    openModal('form-modal');
+  }
+  function createCollection(){
+    openForm('New collection',[{name:'name',label:'Collection name',placeholder:'Weekend watchlist',required:true,maxlength:24}],function(v){profile().collections.push({id:uid('collection'),name:v.name,items:[]});saveState();renderMyList();notify('Collection created.');return true;});
+  }
+  function renderProfileHeader(){
+    $('sidebar-profile-name').textContent=profile().name;$('sidebar-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();$('top-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();$('stat-profile').textContent=profile().name.split(' ')[0].toUpperCase();
+  }
+  function renderProfiles(){
+    var list=$('profile-choices');list.innerHTML='';
+    state.profiles.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.className='profile-choice'+(p.id===state.activeProfileId?' selected':'');
+      var av=document.createElement('span');av.className='avatar';av.textContent=p.avatar||p.name.charAt(0).toUpperCase();
+      var copy=document.createElement('span'),name=document.createElement('b'),small=document.createElement('small');name.textContent=p.name;small.textContent=p.watchlist.length+' saved · '+p.history.length+' watched';copy.appendChild(name);copy.appendChild(small);b.appendChild(av);b.appendChild(copy);
+      b.addEventListener('click',function(){state.activeProfileId=p.id;saveState();closeModals();renderAll();setView('home');});list.appendChild(b);
+    });
+  }
+  function addProfile(){
+    var name=$('profile-name-input').value.trim();if(!name){notify('Enter a profile name.');return;}if(state.profiles.length>=6){notify('This version supports up to six profiles.');return;}
+    var p={id:uid('profile'),name:name,avatar:name.charAt(0).toUpperCase(),watchlist:[],history:[],collections:[],custom:[],releases:[]};state.profiles.push(p);state.activeProfileId=p.id;$('profile-name-input').value='';saveState();closeModals();renderAll();setView('home');notify('Profile created.');
+  }
+  function renderSettings(){
+    var list=$('settings-profiles');list.innerHTML='';
+    state.profiles.forEach(function(p){var b=document.createElement('button');b.className='settings-profile';b.type='button';var av=document.createElement('span');av.className='avatar';av.textContent=p.avatar||p.name.charAt(0).toUpperCase();var t=document.createElement('span');t.textContent=p.name;b.appendChild(av);b.appendChild(t);b.addEventListener('click',function(){state.activeProfileId=p.id;saveState();renderAll();setView('home');notify('Switched profile.');});list.appendChild(b);});
+    $('reduce-motion').checked=!!state.preferences.reduceMotion;$('large-controls').checked=!!state.preferences.largeControls;
+  }
+  function renderAll(){renderProfileHeader();renderHome();renderDiscover();renderAnime();renderByType('movies-grid','Movie');renderByType('series-grid','Series');renderMyList();renderSettings();renderCalendar();}
+  function addCustomTitle(){
+    openForm('Add a personal title',[
+      {name:'title',label:'Title',placeholder:'My saved title',required:true,maxlength:65},
+      {name:'type',label:'Type',type:'select',options:[{value:'Anime',label:'Anime'},{value:'Movie',label:'Movie'},{value:'Series',label:'Series'}]},
+      {name:'year',label:'Year',type:'number',placeholder:'2026'},
+      {name:'genres',label:'Genres',placeholder:'Action, Adventure'},
+      {name:'description',label:'Description',type:'textarea',placeholder:'A short note about this title'},
+      {name:'poster',label:'Poster image URL (optional)',type:'url',placeholder:'https://…'},
+      {name:'official',label:'Official viewing page (optional)',type:'url',placeholder:'https://…'},
+      {name:'streamUrl',label:'Direct video URL you are authorized to use (optional)',type:'url',placeholder:'https://…'},
+      {name:'introEnd',label:'Skip intro at (seconds, optional)',type:'number',placeholder:'0'},
+      {name:'creditsStart',label:'Skip credits at (seconds, optional)',type:'number',placeholder:'0'}
+    ],function(v){
+      var id=uid('custom'),item={id:id,title:v.title.toUpperCase(),type:v.type||'Movie',year:Number(v.year)||new Date().getFullYear(),genres:v.genres.split(',').map(function(x){return x.trim();}).filter(Boolean),description:v.description,poster:v.poster,official:v.official,popularity:1,introEnd:Number(v.introEnd)||0,creditsStart:Number(v.creditsStart)||0};
+      if(item.type!=='Movie')item.seasons=[{name:'Season 1',episodes:['Episode 01','Episode 02','Episode 03']}];
+      profile().custom.push(item);if(v.streamUrl)sessionStreams[id]=v.streamUrl;
+      saveState();renderAll();notify('Personal title added.');return true;
+    });
+  }
+  function addRelease(){
+    openForm('Add a calendar reminder',[{name:'title',label:'Title',placeholder:'New season or movie',required:true,maxlength:65},{name:'date',label:'Date',type:'date',required:true},{name:'note',label:'Note',placeholder:'Premiere, dub release, or reminder'}],function(v){profile().releases.push({id:uid('release'),title:v.title,date:v.date,note:v.note});saveState();renderCalendar();notify('Calendar reminder added.');return true;});
+  }
+  function renderCalendar(){
+    var year=currentMonth.getFullYear(),month=currentMonth.getMonth();$('calendar-month').textContent=currentMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+    var grid=$('calendar-grid');grid.innerHTML='';['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){var h=document.createElement('div');h.className='calendar-day-name';h.textContent=d;grid.appendChild(h);});
+    var first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),today=new Date();
+    for(var i=0;i<first;i++){var blank=document.createElement('div');blank.className='calendar-day muted';grid.appendChild(blank);}
+    for(var day=1;day<=days;day++){
+      var key=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),has=profile().releases.some(function(r){return r.date===key;});
+      var cell=document.createElement('div');cell.className='calendar-day'+(year===today.getFullYear()&&month===today.getMonth()&&day===today.getDate()?' today':'')+(has?' has-release':'');cell.textContent=day;cell.title=has?'Reminder scheduled':'';grid.appendChild(cell);
+    }
+    var releases=profile().releases.slice().sort(function(a,b){return a.date.localeCompare(b.date);}),list=$('release-list');list.innerHTML='';
+    if(!releases.length){list.innerHTML='<div class="empty-state compact"><b>No reminders yet</b><small>Add a title and date to build your calendar.</small></div>';return;}
+    releases.forEach(function(r){
+      var d=new Date(r.date+'T12:00:00'),row=document.createElement('div');row.className='release-item';
+      var date=document.createElement('span');date.className='release-date';var num=document.createElement('b');num.textContent=d.getDate();var mon=document.createElement('small');mon.textContent=d.toLocaleDateString(undefined,{month:'short'}).toUpperCase();date.appendChild(num);date.appendChild(mon);
+      var cp=document.createElement('span');cp.className='release-copy';var title=document.createElement('b');title.textContent=r.title;var note=document.createElement('small');note.textContent=r.note||d.toLocaleDateString();cp.appendChild(title);cp.appendChild(note);
+      var remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove reminder');remove.addEventListener('click',function(){profile().releases=profile().releases.filter(function(x){return x.id!==r.id;});saveState();renderCalendar();});
+      row.appendChild(date);row.appendChild(cp);row.appendChild(remove);list.appendChild(row);
+    });
+  }
+  function parseM3U(text,sourceId,sourceName){
+    var lines=String(text||'').split(/\r?\n/),pending=null,result=[];
+    lines.forEach(function(line){
+      line=line.trim();if(!line)return;
+      if(line.indexOf('#EXTINF:')===0){
+        var title=line.substring(line.lastIndexOf(',')+1).trim(),group=(line.match(/group-title="([^"]*)"/i)||[])[1]||'Other',logo=(line.match(/tvg-logo="([^"]*)"/i)||[])[1]||'',tvg=(line.match(/tvg-name="([^"]*)"/i)||[])[1]||title;
+        pending={id:uid('channel'),name:title||tvg||'Unnamed channel',group:group,logo:logo,sourceId:sourceId,sourceName:sourceName};
+      }else if(line.charAt(0)!=='#'&&pending){
+        if(/^https?:\/\//i.test(line)){pending.url=line;result.push(pending);}pending=null;
+      }
+    });
+    return result;
+  }
+  function importPlaylistFile(){$('playlist-file').click();}
+  function addPlaylistSource(name,url,text){
+    var id=uid('source'),entries=parseM3U(text,id,name);if(!entries.length)throw new Error('No channel entries were found in that M3U file.');
+    playlistSources.push({id:id,name:name,url:url,count:entries.length});channels=channels.concat(entries);renderChannels();renderSourceManager();renderHome();notify('Loaded '+entries.length+' channels from '+name+'.');
+  }
+  async function loadPlaylistUrl(url){
+    if(!/^https?:\/\//i.test(url)){notify('Enter a valid http or https playlist URL.');return;}
+    try{var response=await fetch(url,{mode:'cors'});if(!response.ok)throw new Error('Server returned '+response.status);var text=await response.text();addPlaylistSource('Playlist '+(playlistSources.length+1),url,text);$('playlist-url').value='';}
+    catch(e){notify('Could not load playlist. The provider may block browser requests, or the URL may be unavailable.');}
+  }
+  function renderSourceManager(){
+    var el=$('source-manager');el.innerHTML='';if(!playlistSources.length){el.textContent='No playlists imported yet.';return;}
+    playlistSources.forEach(function(source){
+      var pill=document.createElement('div');pill.className='source-pill';var label=document.createElement('span');label.textContent=source.name+' · '+source.count+' channels';
+      var remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE';remove.addEventListener('click',function(){
+        channels=channels.filter(function(c){return c.sourceId!==source.id;});playlistSources=playlistSources.filter(function(s){return s.id!==source.id;});
+        if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();
+      });
+      pill.appendChild(label);pill.appendChild(remove);el.appendChild(pill);
+    });
+  }
+  function renderChannels(){
+    $('channel-total').textContent=channels.length+' channel'+(channels.length===1?'':'s');
+    var groups={};channels.forEach(function(c){groups[c.group||'Other']=true;});
+    var cats=$('channel-categories');cats.innerHTML='';var all=document.createElement('button');all.className='chip'+(selectedChannelCategory==='all'?' selected':'');all.dataset.channelCategory='all';all.textContent='ALL';cats.appendChild(all);
+    Object.keys(groups).sort().forEach(function(g){var b=document.createElement('button');b.className='chip'+(selectedChannelCategory===g?' selected':'');b.dataset.channelCategory=g;b.textContent=g.toUpperCase();cats.appendChild(b);});
+    var q=$('channel-search').value.toLowerCase().trim(),rows=channels.filter(function(c){return(selectedChannelCategory==='all'||c.group===selectedChannelCategory)&&(!q||c.name.toLowerCase().indexOf(q)!==-1);});
+    var list=$('channel-list');list.innerHTML='';
+    if(!rows.length){
+      list.innerHTML='<div class="empty-state"><span class="empty-symbol">◉</span><b>'+(channels.length?'No channels match':'No channels connected')+'</b><small>'+(channels.length?'Try another category or search.':'Import an M3U/M3U8 playlist you are authorized to use.')+'</small><button class="btn btn-light" id="empty-live-import">IMPORT M3U</button></div>';
+      var btn=$('empty-live-import');if(btn)btn.addEventListener('click',importPlaylistFile);return;
+    }
+    rows.forEach(function(c,index){
+      var b=document.createElement('button');b.type='button';b.className='channel-row'+(selectedChannel&&selectedChannel.id===c.id?' selected':'');
+      var logo=document.createElement('span');logo.className='channel-logo';logo.textContent=(c.name||'TV').slice(0,2).toUpperCase();
+      if(c.logo){var im=document.createElement('img');im.src=c.logo;im.alt='';im.style.width='100%';im.style.height='100%';im.style.objectFit='contain';im.onerror=function(){im.remove();};logo.textContent='';logo.appendChild(im);}
+      var info=document.createElement('span');info.className='channel-info';var name=document.createElement('b');name.textContent=c.name;var sub=document.createElement('small');sub.textContent=c.group+' · '+c.sourceName;info.appendChild(name);info.appendChild(sub);
+      var num=document.createElement('span');num.textContent=String(index+1).padStart(2,'0');b.appendChild(logo);b.appendChild(info);b.appendChild(num);b.addEventListener('click',function(){playChannel(c);});list.appendChild(b);
+    });
+  }
+  function setupVideo(video,url,mode){
+    var isHls=/\.m3u8($|[?#])/i.test(url);
+    if(mode==='media'&&mediaHls){mediaHls.destroy();mediaHls=null;}if(mode==='live'&&liveHls){liveHls.destroy();liveHls=null;}
+    try{
+      if(isHls&&window.Hls&&window.Hls.isSupported()){
+        var hls=new window.Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);
+        if(mode==='media')mediaHls=hls;else liveHls=hls;
+        hls.on(window.Hls.Events.ERROR,function(event,data){if(data&&data.fatal)notify('The stream could not be played in this browser. Check the source format or provider access.');});
+      }else{video.src=url;video.load();}
+      var result=video.play();if(result&&result.catch)result.catch(function(){notify('Press play in the player to start the stream.');});
+    }catch(e){notify('Unable to start playback. Check this source and your browser support.');}
+  }
+  function playChannel(channel){
+    if(!channel||!channel.url)return;selectedChannel=channel;$('playing-title').textContent=channel.name;$('playing-meta').textContent=channel.group+' · '+channel.sourceName;
+    $('video-empty').classList.add('hidden');$('live-video').style.display='block';setupVideo($('live-video'),channel.url,'live');renderChannels();refreshTracks($('live-video'),'subtitle-select','audio-select');
+  }
+  function stopLive(){
+    var video=$('live-video');try{video.pause();video.removeAttribute('src');video.load();}catch(e){}
+    if(liveHls){liveHls.destroy();liveHls=null;}$('video-empty').classList.remove('hidden');
+  }
+  function refreshTracks(video,subtitleId,audioId){
+    var sub=$(subtitleId),audio=$(audioId);
+    if(sub){
+      sub.innerHTML='';var tracks=video.textTracks,available=[];if(tracks){for(var i=0;i<tracks.length;i++)available.push({label:tracks[i].label||tracks[i].language||('Track '+(i+1)),track:tracks[i]});}
+      if(!available.length){var o=document.createElement('option');o.textContent='Unavailable';sub.appendChild(o);sub.disabled=true;}
+      else{sub.disabled=false;var off=document.createElement('option');off.value='-1';off.textContent='Off';sub.appendChild(off);available.forEach(function(x,i){var op=document.createElement('option');op.value=String(i);op.textContent=x.label;sub.appendChild(op);});}
+      sub.onchange=function(){available.forEach(function(x,i){x.track.mode=String(i)===sub.value?'showing':'disabled';});};
+    }
+    if(audio){
+      audio.innerHTML='';var ats=video.audioTracks,arr=[];if(ats&&ats.length){for(var j=0;j<ats.length;j++)arr.push(ats[j]);}
+      if(!arr.length){var def=document.createElement('option');def.textContent='Default';audio.appendChild(def);audio.disabled=true;}
+      else{audio.disabled=false;arr.forEach(function(track,i){var op=document.createElement('option');op.value=String(i);op.textContent=track.label||track.language||('Track '+(i+1));audio.appendChild(op);});audio.onchange=function(){for(var k=0;k<arr.length;k++)arr[k].enabled=String(k)===audio.value;};}
+    }
+  }
+  function playMedia(item,url,episode){
+    if(!url){notify('There is no authorized source attached to this title.');return;}
+    currentMedia={id:item.id,name:item.title||item.name,type:item.type||'Video',episode:episode||'Now playing',url:url,introEnd:item.introEnd||0,creditsStart:item.creditsStart||0,resumeAt:0};
+    var prior=profile().history.find(function(h){return h.id===item.id&&h.episode===currentMedia.episode;});currentMedia.resumeAt=prior&&prior.position>5?prior.position:0;
+    $('player-modal-title').textContent=currentMedia.name+(episode?' · '+episode:'');$('media-video-empty').classList.remove('hidden');$('media-video').style.display='block';
+    $('player-status').textContent=currentMedia.resumeAt?'Resume from '+formatTime(currentMedia.resumeAt):'Progress saves to this browser profile.';
+    $('skip-intro').classList.toggle('hidden',!currentMedia.introEnd);$('skip-credits').classList.toggle('hidden',!currentMedia.creditsStart);
+    openModal('player-modal');setupVideo($('media-video'),url,'media');
+    $('media-video').addEventListener('loadedmetadata',function onLoaded(){
+      if(currentMedia&&currentMedia.resumeAt>0){try{$('media-video').currentTime=currentMedia.resumeAt;}catch(e){}}
+      $('media-video').removeEventListener('loadedmetadata',onLoaded);refreshTracks($('media-video'),'media-subtitles','media-audio');$('media-video-empty').classList.add('hidden');
+    });
+  }
+  function formatTime(seconds){seconds=Math.max(0,Math.floor(seconds||0));var h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):m+':'+String(s).padStart(2,'0');}
+  function savePlaybackProgress(force){
+    if(!currentMedia)return;var video=$('media-video');
+    if(!isFinite(video.duration)||video.duration<=0||!isFinite(video.currentTime))return;
+    if(!force&&Date.now()-lastProgressWrite<8000)return;lastProgressWrite=Date.now();
+    var p=profile(),progress=Math.min(1,video.currentTime/video.duration),existing=p.history.find(function(h){return h.id===currentMedia.id&&h.episode===currentMedia.episode;});
+    var entry={id:currentMedia.id,name:currentMedia.name,type:currentMedia.type,episode:currentMedia.episode,position:video.currentTime,duration:video.duration,progress:progress,updated:Date.now(),poster:(getItem(currentMedia.id)||{}).poster||''};
+    if(existing)Object.assign(existing,entry);else p.history.unshift(entry);p.history.sort(function(a,b){return(b.updated||0)-(a.updated||0);});p.history=p.history.slice(0,30);saveState();if(activeView==='home')renderHome();
+  }
+  function resumeHistory(id){
+    var entry=profile().history.find(function(h){return h.id===id;});if(!entry)return;var item=getItem(id);
+    if(item&&(item.streamUrl||sessionStreams[id])){playMedia(item,item.streamUrl||sessionStreams[id],entry.episode);return;}
+    if(item){closeModals();openDetail(id);notify('Open the official provider page or reconnect your source to continue.');return;}
+    notify('That source is no longer available in this browser session. Reimport your playlist or add the title again.');
+  }
+  function stopMedia(){
+    var video=$('media-video');try{video.pause();video.removeAttribute('src');video.load();}catch(e){}
+    if(mediaHls){mediaHls.destroy();mediaHls=null;}currentMedia=null;
+    if(partyChannel){partyChannel.close();partyChannel=null;}partyActive=false;$('party-button').textContent='START PARTY SYNC';$('party-note').classList.add('hidden');
+  }
+  function toggleParty(){
+    if(!('BroadcastChannel'in window)){notify('Party sync is not supported by this browser.');return;}
+    if(partyActive){if(partyChannel)partyChannel.close();partyChannel=null;partyActive=false;$('party-button').textContent='START PARTY SYNC';$('party-note').classList.add('hidden');notify('Party sync stopped.');return;}
+    partyChannel=new BroadcastChannel('streamx-party-sync');
+    partyChannel.onmessage=function(event){
+      var message=event.data||{};if(message.type!=='sync'||!message.url)return;var video=$('media-video');syncingParty=true;
+      if(video.currentSrc!==message.url&&video.src!==message.url){currentMedia={id:message.id||'party',name:message.name||'Party stream',type:'Video',episode:'Party sync',url:message.url,resumeAt:message.time||0};$('player-modal-title').textContent=currentMedia.name+' · PARTY SYNC';setupVideo(video,message.url,'media');}
+      if(isFinite(message.time)&&Math.abs((video.currentTime||0)-message.time)>2){try{video.currentTime=message.time;}catch(e){}}
+      if(message.state==='play')video.play().catch(function(){});if(message.state==='pause')video.pause();setTimeout(function(){syncingParty=false;},250);
+    };
+    partyActive=true;$('party-button').textContent='STOP PARTY SYNC';$('party-note').classList.remove('hidden');sendPartySync('play');notify('Party sync is active in this browser. Open STREAMX in another tab to test it.');
+  }
+  function sendPartySync(action){
+    if(!partyActive||!partyChannel||syncingParty||!currentMedia)return;var video=$('media-video');
+    partyChannel.postMessage({type:'sync',state:action,url:currentMedia.url,id:currentMedia.id,name:currentMedia.name,time:video.currentTime||0});
+  }
 
-function openJjkEpisodes(){rememberItem({name:"Jujutsu Kaisen",kind:"Anime",initial:"呪",detail:"Episode 01",type:"jjk",number:1});var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),list=$("episode-list");viewer.classList.add("hidden");grid.classList.add("hidden");panel.classList.remove("hidden");list.innerHTML="";jjkEpisodes.forEach(function(ep){var b=document.createElement("button");b.type="button";b.className="episode-link";var label=document.createElement("span");label.textContent="EPISODE "+String(ep.number).padStart(2,"0");var arrow=document.createElement("span");arrow.textContent="WATCH ▶";b.appendChild(label);b.appendChild(arrow);b.addEventListener("click",function(){rememberItem({name:"Jujutsu Kaisen",kind:"Anime",initial:"呪",detail:"Episode "+String(ep.number).padStart(2,"0"),type:"jjk",number:ep.number});openDriveEpisode(ep)});list.appendChild(b)})}
-
-var bleachSeasons=[
-{name:"The Substitute",range:"1–20",type:"MAIN + MIXED"},
-{name:"Soul Society: The Entry",range:"21–41",type:"MAIN + MIXED"},
-{name:"Soul Society: The Rescue",range:"42–63",type:"MAIN + MIXED"},
-{name:"The Bount",range:"64–91",type:"FILLER"},
-{name:"The Assault",range:"92–109",type:"FILLER"},
-{name:"The Arrancar",range:"110–131",type:"MAIN + FILLER"},
-{name:"Hueco Mundo Sneak Entry",range:"132–151",type:"MAIN + FILLER"},
-{name:"The Fierce Fight",range:"152–167",type:"MAIN STORY"},
-{name:"The New Captain Shūsuke Amagai",range:"168–189",type:"FILLER"},
-{name:"Arrancar vs. Shinigami",range:"190–205",type:"MAIN + FILLER"},
-{name:"The Past",range:"206–212",type:"MAIN + MIXED"},
-{name:"Battle in Karakura",range:"213–229",type:"MAIN + FILLER"},
-{name:"Zanpakutō: The Alternate Tale",range:"230–265",type:"FILLER"},
-{name:"The Fall of the Espada",range:"266–316",type:"MAIN + FILLER"},
-{name:"Gotei 13 Invading Army",range:"317–342",type:"FILLER"},
-{name:"The Lost Agent",range:"343–366",type:"MAIN + MIXED"}
-];
-function openBleachGuide(){
- var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),list=$("episode-list");
- viewer.classList.add("hidden");grid.classList.add("hidden");panel.classList.remove("hidden");
- var one=$("onepiece-season-switcher");if(one)one.classList.add("hidden");
- var solo=$("solo-season-switcher");if(solo)solo.classList.add("hidden");
- panel.querySelector(".kicker").textContent="BLEACH · ENGLISH DUB GUIDE";
- panel.querySelector("h2").textContent="Choose an arc";
- list.innerHTML="";
- var intro=document.createElement("div");intro.className="bleach-guide-intro";
- var copy=document.createElement("p");copy.textContent="The original Bleach series has 366 episodes across 16 season groups. Thousand-Year Blood War is a separate sequel series. This is an episode guide, not a video host.";
- intro.appendChild(copy);list.appendChild(intro);
- var rows=document.createElement("div");rows.className="bleach-arc-list";
- bleachSeasons.forEach(function(arc,i){
-  var row=document.createElement("div");row.className="bleach-arc-row";
-  var name=document.createElement("b");name.textContent="S"+String(i+1).padStart(2,"0")+" · "+arc.name;
-  var range=document.createElement("span");range.textContent="EPISODES "+arc.range;
-  var type=document.createElement("small");type.textContent=arc.type;
-  row.appendChild(name);row.appendChild(range);row.appendChild(type);rows.appendChild(row);
- });
- list.appendChild(rows);
- var tybw=document.createElement("div");tybw.className="bleach-tybw";
- var tybwTitle=document.createElement("b");tybwTitle.textContent="BLEACH: THOUSAND-YEAR BLOOD WAR";
- var tybwCopy=document.createElement("p");tybwCopy.textContent="The sequel series is listed separately so its episodes do not get mixed in with the original 366 episodes. Add an authorized source to watch.";
- tybw.appendChild(tybwTitle);tybw.appendChild(tybwCopy);list.appendChild(tybw);
- window.scrollTo(0,0);
-}
-
-var onePieceSeasons=[
-{name:"East Blue",range:"1–61",start:1,end:61,arcs:"Romance Dawn · Orange Town · Syrup Village · Baratie · Arlong Park · Loguetown"},
-{name:"Arabasta",range:"62–135",start:62,end:135,arcs:"Reverse Mountain · Whisky Peak · Little Garden · Drum Island · Alabasta · Post-Alabasta"},
-{name:"Sky Island",range:"136–206",start:136,end:206,arcs:"Goat Island · Ruluka Island · Jaya · Skypiea · G-8"},
-{name:"Water 7",range:"207–325",start:207,end:325,arcs:"Long Ring Long Land · Water 7 · Enies Lobby · Post-Enies Lobby"},
-{name:"Thriller Bark",range:"326–384",start:326,end:384,arcs:"Ice Hunter · Thriller Bark · Spa Island"},
-{name:"Summit War",range:"385–516",start:385,end:516,arcs:"Sabaody Archipelago · Amazon Lily · Impel Down · Marineford · Post-War"},
-{name:"Fish-Man Island",range:"517–574",start:517,end:574,arcs:"Return to Sabaody · Fish-Man Island"},
-{name:"Punk Hazard",range:"575–625",start:575,end:625,arcs:"Z’s Ambition · Punk Hazard"},
-{name:"Dressrosa",range:"626–746",start:626,end:746,arcs:"Caesar Retrieval · Dressrosa"},
-{name:"Zou",range:"747–782",start:747,end:782,arcs:"Silver Mine · Zou"},
-{name:"Whole Cake Island",range:"783–889",start:783,end:889,arcs:"Whole Cake Island · Levely"},
-{name:"Wano",range:"890–1085",start:890,end:1085,arcs:"Wano Country"},
-{name:"Final Saga",range:"1086–ongoing",start:1086,end:null,arcs:"Egghead · Elbaph"}
-];
-function renderOnePieceSeason(index){
- var panel=$("episode-panel"),list=$("episode-list"),switcher=$("onepiece-season-switcher"),s=onePieceSeasons[index];
- switcher.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",Number(b.dataset.season)===index)});
- panel.querySelector(".kicker").textContent="ONE PIECE · ENGLISH DUB GUIDE";
- panel.querySelector("h2").textContent=s.name;
- list.innerHTML="";
- var first=s.start,last=s.end||1180;
- var summary=document.createElement("div");summary.className="onepiece-season-summary";
- var arc=document.createElement("p");arc.className="onepiece-arcs";arc.textContent=s.arcs;
- var count=document.createElement("b");count.textContent="EPISODES "+first+"–"+last;
- var note=document.createElement("small");note.textContent="Episode pages are listed individually. Open a page and choose one of its DUB servers; StreamX does not assume every server is available.";
- summary.appendChild(count);summary.appendChild(arc);summary.appendChild(note);list.appendChild(summary);
- var dubStatus=document.createElement("p");dubStatus.className="onepiece-dub-status";dubStatus.textContent="ENGLISH DUB · Each episode opens its AnimeWatch page. Select DUB (AniQore1 or AniQore2) there; do not select SUB.";list.appendChild(dubStatus);
- var links=document.createElement("div");links.className="onepiece-episode-grid";
- for(var n=first;n<=last;n++){
-  var ep=document.createElement("a");ep.className="episode-link";
-  ep.href="https://animes.watch/watch/one-piece-episode-"+n;
-  ep.target="_blank";ep.rel="noopener noreferrer";
-  var label=document.createElement("span");label.textContent="EPISODE "+String(n).padStart(4,"0");
-  var action=document.createElement("span");action.textContent="OPEN DUB PAGE ↗";
-  ep.appendChild(label);ep.appendChild(action);
-  links.appendChild(ep);
- }
- list.appendChild(links);
-}
-
-function openOnePieceEpisode(number){
- var url="https://animes.watch/watch/one-piece-episode-"+number;
- var opened=window.open(url,"_blank");
- if(!opened){window.location.href=url;return}
- notify("Opened One Piece episode "+number+" on AnimeWatch. Choose a DUB server there; return to this tab for StreamX.")
-}
-
-function openOnePieceGuide(){
- var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),feature=$("one-piece-feature");
- if(feature)feature.classList.add("hidden");
- viewer.classList.add("hidden");grid.classList.add("hidden");panel.classList.remove("hidden");
- panel.querySelector(".kicker").textContent="ONE PIECE · EPISODE GUIDE";
- panel.querySelector("h2").textContent="Choose a season";
- var soloSwitch=$("solo-season-switcher");if(soloSwitch)soloSwitch.classList.add("hidden");
- var switcher=$("onepiece-season-switcher");
- if(!switcher){switcher=document.createElement("div");switcher.id="onepiece-season-switcher";switcher.className="season-switcher onepiece-season-switcher";onePieceSeasons.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="season-button";b.dataset.season=String(i);b.textContent="S"+String(i+1).padStart(2,"0");b.title=s.name;b.addEventListener("click",function(){renderOnePieceSeason(i)});switcher.appendChild(b)});panel.querySelector(".episode-head").after(switcher)}
- switcher.classList.remove("hidden");renderOnePieceSeason(0);window.scrollTo(0,0);
-}
-function renderSoloEpisodes(season){var panel=$("episode-panel"),list=$("episode-list"),switcher=$("solo-season-switcher");panel.querySelector(".kicker").textContent="SOLO LEVELING · SEASON "+season;panel.querySelector("h2").textContent="Episodes";switcher.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.season===String(season))});list.innerHTML="";var episodes=season===1?soloEpisodes:soloSeason2Episodes;episodes.forEach(function(ep){var b=document.createElement("button");b.type="button";b.className="episode-link";var label=document.createElement("span");label.textContent="EPISODE "+String(ep.number).padStart(2,"0");var arrow=document.createElement("span");arrow.textContent="OPEN ↗";b.appendChild(label);b.appendChild(arrow);b.addEventListener("click",function(){openSoloEpisode(ep,season)});list.appendChild(b)})}
-function openSoloEpisodes(){rememberItem({name:"Solo Leveling",kind:"Anime",initial:"SL",detail:"Season 1 · Episode 01",type:"solo",season:1,number:1});var grid=$("poster-grid"),panel=$("episode-panel"),viewer=$("drive-viewer"),list=$("episode-list");viewer.classList.add("hidden");grid.classList.add("hidden");panel.classList.remove("hidden");var switcher=$("solo-season-switcher");if(!switcher){switcher=document.createElement("div");switcher.id="solo-season-switcher";switcher.className="season-switcher";[1,2].forEach(function(season){var b=document.createElement("button");b.type="button";b.className="season-button";b.dataset.season=String(season);b.textContent="SEASON "+season;b.addEventListener("click",function(){renderSoloEpisodes(season)});switcher.appendChild(b)});panel.querySelector(".episode-head").after(switcher)}renderSoloEpisodes(1)}
-function openSoloEpisode(ep,season){if(!ep||!ep.url){window.alert("This episode link is missing.");return}rememberItem({name:"Solo Leveling",kind:"Anime",initial:"SL",detail:"Season "+season+" · Episode "+String(ep.number).padStart(2,"0"),type:"solo",season:season,number:ep.number,url:ep.url});window.location.assign(ep.url)}
-function openDriveEpisode(ep){rememberItem({name:"Jujutsu Kaisen",kind:"Anime",initial:"呪",detail:"Episode "+String(ep.number).padStart(2,"0"),type:"jjk",number:ep.number});var match=ep.url.match(/\/file\/d\/([^/]+)/);if(!match){notify("This episode link is invalid.");return}openEmbeddedSource("Jujutsu Kaisen · Episode "+String(ep.number).padStart(2,"0"),"https://drive.google.com/file/d/"+match[1]+"/preview",ep.url,"If the video does not load, make sure the file owner has enabled viewing access for your account.")}
-function openEmbeddedSource(title,url,fallbackUrl,helpText){var panel=$("episode-panel"),viewer=$("drive-viewer"),frame=$("drive-frame"),heading=$("drive-viewer-title"),fallback=$("drive-open-fallback");panel.classList.add("hidden");viewer.classList.remove("hidden");viewer.classList.remove("solo-crop");heading.textContent=title;fallback.href=fallbackUrl||url;fallback.textContent="Open original source ↗";viewer.querySelector(".drive-help").firstChild.textContent=helpText+" ";frame.src=url;window.scrollTo(0,0)}
-function closeDriveEpisode(){var frame=$("drive-frame");frame.src="about:blank";$("drive-viewer").classList.remove("solo-crop");$("drive-viewer").classList.add("hidden");$("episode-panel").classList.remove("hidden")}
-var onePieceGuideButton=$("open-one-piece-guide");if(onePieceGuideButton)onePieceGuideButton.addEventListener("click",openOnePieceGuide);
-$("episode-back").addEventListener("click",function(){var one=$("onepiece-season-switcher");if(one)one.classList.add("hidden");var solo=$("solo-season-switcher");if(solo)solo.classList.add("hidden");$("episode-panel").classList.add("hidden");$("drive-viewer").classList.add("hidden");$("poster-grid").classList.remove("hidden")});
-$("viewer-back").addEventListener("click",closeDriveEpisode);
-function rememberItem(item){recentItem=item;var saved=JSON.stringify(item);try{localStorage.setItem("streamx-continue-watching",saved)}catch(e){try{sessionStorage.setItem("streamx-continue-watching",saved)}catch(ignore){}}try{sessionStorage.setItem("streamx-continue-watching",saved)}catch(ignore){}if($("home-resume-content"))renderHome()}
-function resumeRecent(){if(!recentItem){notify("Start watching something first.");return}if(recentItem.type==="live"&&recentItem.url){playChannel({name:recentItem.name,group:recentItem.kind,url:recentItem.url});showView("live");return}if(recentItem.type==="solo"){showView("anime");openSoloEpisodes();var eps=recentItem.season===2?soloSeason2Episodes:soloEpisodes;var ep=eps.find(function(x){return x.number===recentItem.number})||eps[0];if(ep)openSoloEpisode(ep,recentItem.season||1);return}if(recentItem.type==="jjk"){showView("anime");openJjkEpisodes();var ep=jjkEpisodes.find(function(x){return x.number===recentItem.number})||jjkEpisodes[0];if(ep)openDriveEpisode(ep);return}notify("That item cannot be resumed yet.")}
-function renderHome(){
- var count=playlistSources.length+(providerCreds?1:0);
- $("home-source-count").textContent=count?count+" source"+(count===1?"":"s")+" connected":"No sources connected";
- var slot=$("home-resume-content");if(!slot)return;slot.innerHTML="";
- if(!recentItem){slot.innerHTML='<div class="resume-empty"><span>▶</span><div><b>Nothing playing yet</b><small>Choose a channel or title and it will show up here.</small></div></div>';return}
- var card=document.createElement("button");card.className="resume-card";
- var art=document.createElement("span");art.className="resume-art";art.textContent=recentItem.initial||"▶";
- var details=document.createElement("span");details.className="resume-details";
- var title=document.createElement("b");title.textContent=recentItem.name;
- var sub=document.createElement("small");sub.textContent=recentItem.kind+" · "+(recentItem.detail||"Recently watched");
- details.appendChild(title);details.appendChild(sub);var action=document.createElement("span");action.className="resume-play";action.textContent="▶";
- card.appendChild(art);card.appendChild(details);card.appendChild(action);
- card.addEventListener("click",resumeRecent);
- slot.appendChild(card)
-}
-$("home-live").addEventListener("click",function(){showView("live")});
-$("home-continue").addEventListener("click",resumeRecent);
-$("home-settings").addEventListener("click",function(){showView("settings")});
-document.querySelectorAll("[data-home-view]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.homeView)})});
-
-$("xtream-connect").addEventListener("click",connectXtream);$("xtream-disconnect").addEventListener("click",disconnectXtream);
-
-$(" playlist-file".trim()).addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{addPlaylistSource(f.name,"",parseM3U(String(r.result||"")))}catch(err){notify(err.message)}};r.onerror=function(){notify("Could not read this playlist file.")};r.readAsText(f);e.target.value=""});
-$(" playlist-add-url".trim()).addEventListener("click",async function(){var url=$(" playlist-url".trim()).value.trim();if(!url){notify("Paste a playlist URL first.");return}var b=$(" playlist-add-url".trim());b.disabled=true;b.textContent="LOADING…";try{await loadPlaylistUrl(url,$(" playlist-name".trim()).value.trim()||"Playlist "+(playlistSources.length+1));$(" playlist-url".trim()).value="";$(" playlist-name".trim()).value=""}catch(err){notify(err.message+" (Some hosts block browser access.)")}finally{b.disabled=false;b.textContent="ADD PLAYLIST"}});
-document.querySelectorAll("[data-playlist-preset]").forEach(function(b){b.addEventListener("click",async function(){var url=b.dataset.url;if(playlistSources.some(function(s){return s.url===url})){notify("That playlist is already added.");return}b.disabled=true;var label=b.textContent;b.textContent="LOADING…";try{await loadPlaylistUrl(url,b.dataset.playlistPreset)}catch(err){notify(b.dataset.playlistPreset+": "+err.message+" (The host may block browser access.)")}finally{b.disabled=false;b.textContent=label}})});
-$("empty-import").addEventListener("click",pickPlaylist);$("settings-import").addEventListener("click",pickPlaylist);$("add-media").addEventListener("click",pickPlaylist);
-document.querySelectorAll(".rail-btn").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
-$("search-button").addEventListener("click",function(){$("search-wrap").classList.toggle("hidden");$("search-input").focus()});
-$("search-input").addEventListener("input",function(e){if(activeView==="live")renderChannels(e.target.value);else renderMedia(e.target.value)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("search-wrap").classList.add("hidden")}});
-renderCategories();renderChannels();showView("home");
+  document.querySelectorAll('[data-view]').forEach(function(button){button.addEventListener('click',function(){setView(button.dataset.view);});});
+  document.addEventListener('click',function(event){
+    var itemButton=event.target.closest('[data-item-id]');if(itemButton){openDetail(itemButton.dataset.itemId);return;}
+    var resume=event.target.closest('[data-resume-id]');if(resume){resumeHistory(resume.dataset.resumeId);return;}
+    var genre=event.target.closest('[data-genre]');if(genre){$('anime-chips').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('selected',c===genre);});var g=genre.dataset.genre;fillGrid('anime-grid',allItems().filter(function(x){return x.type==='Anime'&&(g==='all'||(x.genres||[]).indexOf(g)!==-1);}));return;}
+    var cat=event.target.closest('[data-channel-category]');if(cat){selectedChannelCategory=cat.dataset.channelCategory;renderChannels();return;}
+    var collection=event.target.closest('[data-collection]');if(collection){activeCollection=collection.dataset.collection;renderMyList();return;}
+    var close=event.target.closest('[data-close-modal]');if(close){closeModals();return;}
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(function(backdrop){backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeModals();});});
+  $('global-search-input').addEventListener('input',function(){$('discover-search').value=this.value;setView('discover');applyDiscoverFilters();});
+  $('global-search-input').addEventListener('focus',function(){if(this.value){$('discover-search').value=this.value;setView('discover');}});
+  $('discover-search').addEventListener('input',applyDiscoverFilters);
+  ['type-filter','genre-filter','year-filter'].forEach(function(id){$(id).addEventListener('change',applyDiscoverFilters);});
+  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';applyDiscoverFilters();});
+  $('detail-save').addEventListener('click',function(){if(activeDetail)toggleWatchlist(activeDetail.id);});
+  $('detail-collection').addEventListener('change',function(){if(activeDetail&&this.value)addToCollection(activeDetail.id,this.value);this.value='';});
+  $('profile-switch').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
+  $('open-profile').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
+  $('create-profile').addEventListener('click',addProfile);
+  $('add-profile').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
+  $('new-collection').addEventListener('click',createCollection);
+  $('add-custom-title').addEventListener('click',addCustomTitle);
+  $('add-release').addEventListener('click',addRelease);
+  $('calendar-prev').addEventListener('click',function(){currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()-1,1);renderCalendar();});
+  $('calendar-next').addEventListener('click',function(){currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);renderCalendar();});
+  $('live-import').addEventListener('click',importPlaylistFile);$('settings-import').addEventListener('click',importPlaylistFile);
+  $('channel-refresh').addEventListener('click',renderChannels);$('channel-search').addEventListener('input',renderChannels);
+  $('empty-live-import').addEventListener('click',importPlaylistFile);
+  $('add-playlist-url').addEventListener('click',function(){var url=$('playlist-url').value.trim();if(url)loadPlaylistUrl(url);else notify('Enter a playlist URL first.');});
+  $('playlist-file').addEventListener('change',function(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
+    reader.onload=function(){try{addPlaylistSource(file.name,'',String(reader.result||''));}catch(err){notify(err.message);}};
+    reader.onerror=function(){notify('Could not read that playlist file.');};reader.readAsText(file);e.target.value='';
+  });
+  $('fullscreen-live').addEventListener('click',function(){var video=$('live-video');if(video.requestFullscreen)video.requestFullscreen();else notify('Fullscreen is not available in this browser.');});
+  $('media-fullscreen').addEventListener('click',function(){var video=$('media-video');if(video.requestFullscreen)video.requestFullscreen();else notify('Fullscreen is not available in this browser.');});
+  $('party-button').addEventListener('click',toggleParty);
+  $('media-video').addEventListener('timeupdate',function(){savePlaybackProgress(false);});
+  $('media-video').addEventListener('play',function(){$('media-video-empty').classList.add('hidden');sendPartySync('play');});
+  $('media-video').addEventListener('pause',function(){savePlaybackProgress(true);sendPartySync('pause');});
+  $('media-video').addEventListener('seeked',function(){savePlaybackProgress(true);sendPartySync('play');});
+  $('media-video').addEventListener('error',function(){if(currentMedia)notify('This video format or source could not be played. Try the provider’s official player or a compatible stream.');});
+  $('live-video').addEventListener('play',function(){$('video-empty').classList.add('hidden');});
+  $('live-video').addEventListener('error',function(){if(selectedChannel)notify('The selected channel could not be played by this browser or provider.');});
+  $('skip-intro').addEventListener('click',function(){if(currentMedia&&currentMedia.introEnd)$('media-video').currentTime=currentMedia.introEnd;});
+  $('skip-credits').addEventListener('click',function(){if(currentMedia&&currentMedia.creditsStart)$('media-video').currentTime=currentMedia.creditsStart;});
+  $('export-data').addEventListener('click',function(){
+    var safeProfile=clone(profile());var blob=new Blob([JSON.stringify({profile:safeProfile,preferences:state.preferences},null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='streamx-profile.json';a.click();URL.revokeObjectURL(url);notify('Profile data exported.');
+  });
+  $('clear-profile-data').addEventListener('click',function(){
+    if(!window.confirm('Clear this profile’s saved list, watch history, collections, personal titles, and reminders?'))return;
+    var p=profile();p.watchlist=[];p.history=[];p.collections=[];p.custom=[];p.releases=[];saveState();renderAll();notify('This profile’s data was cleared.');
+  });
+  $('reduce-motion').addEventListener('change',function(){state.preferences.reduceMotion=this.checked;document.body.classList.toggle('reduce-motion',this.checked);saveState();});
+  $('large-controls').addEventListener('change',function(){state.preferences.largeControls=this.checked;document.body.classList.toggle('large-controls',this.checked);saveState();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeModals();
+    if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('global-search-input').focus();}
+  });
+  $('media-video').addEventListener('loadedmetadata',function(){refreshTracks($('media-video'),'media-subtitles','media-audio');});
+  window.addEventListener('beforeunload',function(){if(mediaHls)mediaHls.destroy();if(liveHls)liveHls.destroy();if(partyChannel)partyChannel.close();});
+  function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
+  function renderInit(){renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
+  applyPreferences();renderInit();
 })();
