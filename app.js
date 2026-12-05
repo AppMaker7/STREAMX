@@ -147,9 +147,27 @@
     var select=$('detail-collection');select.innerHTML='<option value="">Choose collection…</option>';
     profile().collections.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});
   }
+  var episodeMetadataCache={};
+  function loadEpisodeMetadata(item){
+    var showId=item.id==='naruto'?495:item.id==='fmab'?2071:null;
+    if(!showId)return;
+    if(episodeMetadataCache[item.id])return;
+    if(episodeMetadataCache[item.id+'_loading'])return;
+    episodeMetadataCache[item.id+'_loading']=true;
+    fetch('https://api.tvmaze.com/shows/'+showId+'/episodes')
+      .then(function(response){if(!response.ok)throw new Error('Episode metadata unavailable');return response.json();})
+      .then(function(data){
+        episodeMetadataCache[item.id]=data||[];
+        episodeMetadataCache[item.id+'_loading']=false;
+        if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
+      })
+      .catch(function(){episodeMetadataCache[item.id+'_loading']=false;});
+  }
   function renderDetailSeasons(item){
     var wrap=$('detail-season-area');wrap.innerHTML='';
     if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>About this title</h3><p class="fine-print">This is a movie entry. Open its official provider page for viewing availability. STREAMX does not host the film.</p>';return;}
+    loadEpisodeMetadata(item);
+    var episodeData=episodeMetadataCache[item.id]||[];
     var heading=document.createElement('h3');heading.textContent='Seasons & episodes';
     var tabs=document.createElement('div');tabs.className='season-tabs';
     var list=document.createElement('div');list.className='episode-list';
@@ -164,18 +182,27 @@
     (chosen.episodes||[]).forEach(function(ep,index){
       var episodeKey=chosen.name+' · '+ep;
       var watched=profile().history.some(function(h){return h.id===item.id&&h.episode===episodeKey&&h.watched===true;});
+      var metadata=episodeData[index]||null;
       var row=document.createElement('div');row.className='episode-row';
+      var art=document.createElement('img');art.className='episode-art';art.alt=metadata&&metadata.name?metadata.name+' episode artwork':ep+' artwork';
+      art.loading='lazy';art.src=metadata&&metadata.image&&(metadata.image.medium||metadata.image.original)?(metadata.image.medium||metadata.image.original):(item.poster||'');
+      art.onerror=function(){this.style.display='none';};
       var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
       var copy=document.createElement('span');copy.className='episode-copy';
-      var name=document.createElement('b');name.textContent=ep;
+      var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode entry · Opens Roku listing':item.id==='fmab'?'English dub · Opens Amasian TV listing':'Episode entry · Uses the title’s available provider';
+      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':'Episode entry · Uses the title’s available provider';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var action=document.createElement('button');action.type='button';
-      action.textContent=item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN AMASIAN ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
+      action.textContent=item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN EPISODE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
       action.addEventListener('click',function(){
         var url=item.streamUrl||sessionStreams[item.id];
+        if(item.id==='fmab'){
+          var episodeNumber=index+1;
+          url='https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub/fullmetal-alchemist-brotherhood-eng-dub-season-1-e'+episodeNumber;
+          window.open(url,'_blank','noopener,noreferrer');return;
+        }
         if(url){playMedia(item,url,episodeKey);return;}
         if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
         notify('No viewing source is attached. Add an authorized source in Settings.');
@@ -191,11 +218,11 @@
         saveState();renderDetailSeasons(item);
       });
       actions.appendChild(action);actions.appendChild(mark);
-      row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
+      row.appendChild(art);row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent=item.id==='naruto'?'220 individual episode entries. Each has its own watched status and opens the Roku Naruto listing. Roku playback remains external; this listing does not provide a verified episode-specific embed URL.':item.id==='fmab'?'64 individual English-dub episode entries. Each has its own watched status and opens the Amasian TV series page. ODK terms prohibit embedding its player in software applications.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
+    note.textContent=item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
     wrap.appendChild(note);
   }
   function toggleWatchlist(id){
