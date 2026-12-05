@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-mega1">
+  <link rel="stylesheet" href="styles.css?v=20261205-sports-epg-art">
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,7 @@
       <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>Series</span></button>
       <button class="nav-item" data-view="mylist"><span class="nav-icon">♡</span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
       <button class="nav-item" data-view="live"><span class="nav-icon">◉</span><span>Live TV</span></button>
+      <button class="nav-item" data-view="sports"><span class="nav-icon">◈</span><span>Sports Center</span></button>
       <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span><span>Calendar</span></button>
     </nav>
     <div class="sidebar-bottom">
@@ -123,7 +124,40 @@
           <div class="epg-note" id="epg-note">Program guide information appears when your playlist includes supported EPG metadata.</div>
         </div>
       </div>
+      <div class="live-presets">
+        <div><span class="eyebrow">PUBLIC PLAYLIST STARTERS</span><p>Optional public feeds. Availability and regional restrictions depend on each provider.</p></div>
+        <button class="btn btn-outline btn-small" data-playlist-preset="teleonline">LOAD TELEONLINE M3U</button>
+        <button class="btn btn-outline btn-small" data-playlist-preset="free-tv">LOAD FREE-TV M3U</button>
+      </div>
+      <div class="epg-controls">
+        <div><span class="eyebrow">ELECTRONIC PROGRAM GUIDE</span><small>Load an XMLTV guide and match it to channel <code>tvg-id</code> values.</small></div>
+        <input id="epg-url" type="url" placeholder="XMLTV .xml URL">
+        <button class="btn btn-light btn-small" id="load-epg">LOAD EPG</button>
+        <button class="btn btn-outline btn-small" data-epg-preset="teleonline">USE TELEONLINE EPG</button>
+      </div>
       <div class="sources-strip"><div><span class="eyebrow">SOURCE MANAGER</span><h3>Your playlists</h3></div><div id="source-manager" class="source-manager"><span>No playlists imported yet.</span></div></div>
+    </section>
+
+    <section class="view" id="sports-view">
+      <div class="page-intro sports-intro"><div><span class="eyebrow">SCORES · SCHEDULES · YOUR ROSTER</span><h2>Sports Center</h2><p>Follow the leagues you watch and keep your fantasy players close while STREAMX plays your shows.</p></div><button class="btn btn-outline" id="sports-refresh">↻ REFRESH SCORES</button></div>
+      <div class="sports-layout">
+        <div class="sports-panel fantasy-panel">
+          <div class="panel-title"><div><span class="eyebrow">FANTASY WATCHLIST</span><h3>Your players</h3></div><span class="sports-live-pill">WATCH MODE</span></div>
+          <div id="fantasy-roster" class="fantasy-roster"></div>
+          <div class="fantasy-add-row"><input id="fantasy-player-input" type="text" maxlength="48" placeholder="Add a player…"><button class="btn btn-light btn-small" id="fantasy-add-player">ADD PLAYER</button></div>
+          <div class="fantasy-controls"><label for="fantasy-format">SCORING FORMAT</label><select id="fantasy-format"><option value="ppr">PPR</option><option value="half">Half PPR</option><option value="standard">Standard</option><option value="custom">Custom / other</option></select><label class="fantasy-toggle"><input type="checkbox" id="fantasy-alerts-enabled" checked><span>Show player alerts while watching</span></label></div>
+          <button class="btn btn-outline btn-small" id="fantasy-test-alert">PREVIEW A SAMPLE ALERT</button>
+          <p class="fine-print">Your roster is saved in this browser. Sample alerts are clearly marked. Real-time fantasy points need a live player-stat provider; the free schedule feed does not provide reliable play-by-play.</p>
+        </div>
+        <div class="sports-panel schedule-panel">
+          <div class="panel-title"><div><span class="eyebrow">ALL YOUR SPORTS</span><h3>Scores & upcoming games</h3></div><span id="sports-updated" class="sports-updated">NOT LOADED</span></div>
+          <div class="sports-tabs" id="sports-tabs">
+            <button class="chip selected" data-sport="NFL">NFL</button><button class="chip" data-sport="NBA">NBA</button><button class="chip" data-sport="MLB">MLB</button><button class="chip" data-sport="NHL">NHL</button><button class="chip" data-sport="SOCCER">SOCCER</button><button class="chip" data-sport="COLLEGE">COLLEGE</button>
+          </div>
+          <div id="sports-events" class="sports-events"><div class="empty-state compact"><b>Sports feed ready</b><small>Choose a league to load its schedule.</small></div></div>
+          <p class="fine-print" id="sports-data-note">Schedule and event artwork are supplied by TheSportsDB. Free-feed coverage and update frequency vary by league.</p>
+        </div>
+      </div>
     </section>
 
     <section class="view" id="calendar-view">
@@ -173,9 +207,14 @@
   <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">STREAMX PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected authorized source will play here.</small></div></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across STREAMX tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
 </div>
 
+<div class="fantasy-alert-overlay hidden" id="fantasy-alert-overlay" role="status" aria-live="polite">
+  <div class="fantasy-alert-mark">SX</div><div class="fantasy-alert-copy"><span id="fantasy-alert-tag">FANTASY ALERT · PREVIEW</span><b id="fantasy-alert-player">Jayden Daniels</b><small id="fantasy-alert-message">Sample player update</small></div>
+  <button id="fantasy-alert-dismiss" aria-label="Dismiss fantasy alert">×</button>
+</div>
+
 <input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261205-jjk-episode-titles-final" defer></script>
+<script src="app.js?v=20261205-streamx-mega-update" defer></script>
 </body>
 </html>
