@@ -244,6 +244,9 @@
     var note=document.createElement('p');note.className='fine-print';
     note.textContent=item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
     wrap.appendChild(note);
+    var credit=document.createElement('span');credit.textContent=' Episode artwork and metadata: ';
+    var creditLink=document.createElement('a');creditLink.href='https://www.tvmaze.com/api';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='TVmaze (CC BY-SA)';
+    wrap.appendChild(credit);wrap.appendChild(creditLink);
   }
   function loadFantasyRoster(){
     var fallback=[{name:'Jayden Daniels',position:'QB'},{name:"Ja'Marr Chase",position:'WR'},{name:'Brock Bowers',position:'TE'}];
