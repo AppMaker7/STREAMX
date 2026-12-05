@@ -214,10 +214,10 @@
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var action=document.createElement('button');action.type='button';
-      action.textContent=item.id==='jjk'?'OPEN EPISODE ↗':item.id==='solo'&&item.userEpisodeLinks&&item.userEpisodeLinks[chosen.index+'-'+(index+1)]?'OPEN EPISODE ↗':item.id==='solo'?'LINK NEEDED':item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN EPISODE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
+      action.textContent=item.id==='jjk'?'OPEN EPISODE ↗':item.id==='solo'&&item.userEpisodeLinks&&item.userEpisodeLinks[activeSeason+'-'+(index+1)]?'OPEN EPISODE ↗':item.id==='solo'?'LINK NEEDED':item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN EPISODE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
       action.addEventListener('click',function(){
         if(item.id==='jjk'){var driveEpisode=jjkDriveEpisodes[index];if(driveEpisode){window.open(driveEpisode.url,'_blank','noopener,noreferrer');}else{notify('Drive link not added yet for this episode.');}return;}
-        if(item.id==='solo'){var soloUrl=item.userEpisodeLinks&&item.userEpisodeLinks[chosen.index+'-'+(index+1)];if(soloUrl){window.open(soloUrl,'_blank','noopener,noreferrer');}else{notify('I need the direct link for this episode.');}return;}
+        if(item.id==='solo'){var soloUrl=item.userEpisodeLinks&&item.userEpisodeLinks[activeSeason+'-'+(index+1)];if(soloUrl){window.open(soloUrl,'_blank','noopener,noreferrer');}else{notify('I need the direct link for this episode.');}return;}
         var url=item.streamUrl||sessionStreams[item.id];
         if(item.id==='fmab'){
           var episodeNumber=index+1;
