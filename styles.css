@@ -90,3 +90,34 @@ body{background:#050505;color:#f5f5f5}
 .connection.ready:before{background:#fff}
 .toast{background:#eee;color:#080808}
 button:focus-visible,input:focus-visible{outline-color:#fff}
+
+
+/* STREAMX monochrome visual system */
+:root{--bg:#050505;--surface:#101010;--surface2:#191919;--line:#292929;--text:#f5f5f5;--muted:#a1a1a1;--accent:#ffffff;--accent2:#d4d4d4}
+.logo span,.accent,.kicker{color:#fff}
+.rail{background:#080808;border-color:#242424}
+.rail-btn:hover,.rail-btn.active{background:#202020;color:#fff}
+.connection.ready:before{background:#fff}
+.outline{color:#fff;border-color:#555}
+.guide-tabs button{background:#1c1c1c;color:#aaa}
+.guide-tabs button.selected{background:#303030;color:#fff}
+.channel-row:hover,.channel-row:focus,.channel-row.selected{background:#1c1c1c}
+.channel-logo{background:#252525;color:#fff}
+.empty-icon{color:#fff}
+.solid{background:#fff;color:#080808}
+.player-placeholder{background:radial-gradient(ellipse,#242424,#050505 70%)}
+.play-mark{border-color:#aaa;color:#fff}
+.poster{background:#101010}
+.poster:hover,.poster:focus{border-color:#aaa}
+.dub{color:#fff;background:#292929}
+.source-row{background:#0d0d0d}
+.toast{background:#f2f2f2;color:#080808}
+button:focus-visible,input:focus-visible{outline-color:#fff}
+.live-pill{color:#eee;border-color:#666}
+.search-button,.outline{border-color:#4a4a4a}
+.home-tile:hover,.home-tile:focus{border-color:#777}
+.resume-tag{color:#eee}
+.source-dot{background:#fff}
+.setting-block .hint{color:#999}
+.playlist-manager label,.xtream-block label{color:#bbb}
+.preset-heading,.source-heading{color:#bbb}
