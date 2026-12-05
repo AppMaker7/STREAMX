@@ -381,7 +381,7 @@
     openForm('New collection',[{name:'name',label:'Collection name',placeholder:'Weekend watchlist',required:true,maxlength:24}],function(v){profile().collections.push({id:uid('collection'),name:v.name,items:[]});saveState();renderMyList();notify('Collection created.');return true;});
   }
   function renderProfileHeader(){
-    $('sidebar-profile-name').textContent=profile().name;$('sidebar-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();$('top-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();$('stat-profile').textContent=profile().name.split(' ')[0].toUpperCase();
+    $('sidebar-profile-name').textContent=profile().name;$('sidebar-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();$('top-avatar').textContent=profile().avatar||profile().name.charAt(0).toUpperCase();if($('stat-profile'))$('stat-profile').textContent=profile().name.split(' ')[0].toUpperCase();
   }
   function renderProfiles(){
     var list=$('profile-choices');list.innerHTML='';
@@ -472,7 +472,7 @@
       var pill=document.createElement('div');pill.className='source-pill';var label=document.createElement('span');label.textContent=source.name+' · '+source.count+' channels';
       var remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE';remove.addEventListener('click',function(){
         channels=channels.filter(function(c){return c.sourceId!==source.id;});playlistSources=playlistSources.filter(function(s){return s.id!==source.id;});
-        if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();
+        if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}if($('stat-sources'))$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();
       });
       pill.appendChild(label);pill.appendChild(remove);el.appendChild(pill);
     });
