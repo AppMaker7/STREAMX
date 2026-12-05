@@ -7,6 +7,10 @@
   var channels = [], playlistSources = [], selectedChannel = null, selectedChannelCategory = 'all';
   var currentMedia = null, mediaHls = null, liveHls = null, partyChannel = null, partyActive = false, syncingParty = false;
   var sessionStreams = Object.create(null), toastTimer = null, lastProgressWrite = 0;
+  var epgChannels = [], epgPrograms = [], epgSourceUrl = '';
+  var sportsActive = 'NFL', sportsCache = Object.create(null), fantasyAlertTimer = null;
+  var fantasyArtCache = Object.create(null);
+  var fantasyRoster = loadFantasyRoster();
 
   var catalog = [
     {id:'jjk',title:'JUJUTSU KAISEN',type:'Anime',year:2020,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Yuji Itadori is drawn into the hidden world of curses after a dangerous encounter changes his life. A dark, high-energy supernatural action series.',poster:'https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29',popularity:100,seasons:[{name:'Season 1 · 23 linked episodes',episodes:["Ryomen Sukuna","For Myself","Girl of Steel","Curse Womb Must Die","Curse Womb Must Die -II-","After Rain","Assault","Boredom","Small Fry and Reverse Retribution","Idle Transfiguration","Narrow-minded","To You, Someday","Tomorrow","Kyoto Sister School Exchange Event - Group Battle 0 -","Kyoto Sister School Exchange Event - Group Battle 1 -","Kyoto Sister School Exchange Event - Group Battle 2 -","Kyoto Sister School Exchange Event - Group Battle 3 -","Sage","Black Flash","Nonstandard","Jujutsu Koshien","The Origin of Blind Obedience","The Origin of Blind Obedience -II-"]}]},
@@ -58,17 +62,17 @@
     document.body.style.overflow='';
   }
   function setView(view){
-    var allowed=['home','discover','anime','movies','series','mylist','live','calendar','settings'];
+    var allowed=['home','discover','anime','movies','series','mylist','live','sports','calendar','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
     document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series',mylist:'My List',live:'Live TV',calendar:'Release Calendar',settings:'Settings'};
+    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
     $('page-title').textContent=labels[view];
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
     if(view==='movies')renderByType('movies-grid','Movie');if(view==='series')renderByType('series-grid','Series');
-    if(view==='mylist')renderMyList();if(view==='live')renderChannels();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
+    if(view==='mylist')renderMyList();if(view==='live')renderChannels();if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
   function makePoster(item){
@@ -151,16 +155,28 @@
   }
   var episodeMetadataCache={};
   function loadEpisodeMetadata(item){
-    var showId=item.id==='naruto'?495:item.id==='fmab'?2071:null;
-    if(!showId)return;
-    if(episodeMetadataCache[item.id])return;
-    if(episodeMetadataCache[item.id+'_loading'])return;
+    if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
-    fetch('https://api.tvmaze.com/shows/'+showId+'/episodes')
-      .then(function(response){if(!response.ok)throw new Error('Episode metadata unavailable');return response.json();})
+    var fixedIds={naruto:495,fmab:2071,'stranger-things':6671,'planet-earth':1499};
+    var known=fixedIds[item.id], lookup=known?Promise.resolve(known):fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(item.title))
+      .then(function(response){if(!response.ok)throw new Error('Show lookup unavailable');return response.json();})
+      .then(function(rows){
+        var wanted=(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+        var exact=(rows||[]).find(function(row){var n=((row.show||{}).name||'').toLowerCase().replace(/[^a-z0-9]/g,'');return n===wanted||n.indexOf(wanted)!==-1||wanted.indexOf(n)!==-1;});
+        return exact&&exact.show&&exact.show.id;
+      });
+    lookup.then(function(showId){
+      if(!showId)throw new Error('No matching episode database entry');
+      return fetch('https://api.tvmaze.com/shows/'+showId+'/episodes');
+    }).then(function(response){if(!response.ok)throw new Error('Episode metadata unavailable');return response.json();})
       .then(function(data){
         episodeMetadataCache[item.id]=data||[];
         episodeMetadataCache[item.id+'_loading']=false;
+        if(data&&data.length>4&&item.seasons){
+          var grouped={};data.forEach(function(ep){var sn=Number(ep.season)||1;(grouped[sn]||(grouped[sn]=[])).push(ep);});
+          var seasonKeys=Object.keys(grouped).sort(function(a,b){return Number(a)-Number(b);});
+          if(seasonKeys.length){item.seasons=seasonKeys.map(function(sn){return {name:'Season '+sn, tvmazeSeason:Number(sn), episodes:grouped[sn].map(function(ep){return ep.name||('Episode '+ep.number);})};});}
+        }
         if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
       })
       .catch(function(){episodeMetadataCache[item.id+'_loading']=false;});
@@ -184,11 +200,12 @@
     (chosen.episodes||[]).forEach(function(ep,index){
       var episodeKey=chosen.name+' · '+ep;
       var watched=profile().history.some(function(h){return h.id===item.id&&h.episode===episodeKey&&h.watched===true;});
-      var metadata=episodeData[index]||null;
+      var metadata=episodeData.filter(function(ep){return !chosen.tvmazeSeason||Number(ep.season)===Number(chosen.tvmazeSeason);})[index]||episodeData[index]||null;
       var row=document.createElement('div');row.className='episode-row';
       var art=document.createElement('img');art.className='episode-art';art.alt=metadata&&metadata.name?metadata.name+' episode artwork':ep+' artwork';
-      art.loading='lazy';art.src=metadata&&metadata.image&&(metadata.image.medium||metadata.image.original)?(metadata.image.medium||metadata.image.original):(item.poster||'');
-      art.onerror=function(){this.style.display='none';};
+      art.loading='lazy';art.decoding='async';art.src=metadata&&metadata.image&&(metadata.image.original||metadata.image.medium)?(metadata.image.original||metadata.image.medium):(item.banner||item.poster||'');
+      art.title=metadata&&metadata.name?metadata.name:ep;
+      art.onerror=function(){if(item.poster&&this.src!==item.poster){this.src=item.poster;}else{this.style.opacity='.22';}};
       var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
@@ -228,6 +245,105 @@
     note.textContent=item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
     wrap.appendChild(note);
   }
+  function loadFantasyRoster(){
+    var fallback=[{name:'Jayden Daniels',position:'QB'},{name:"Ja'Marr Chase",position:'WR'},{name:'Brock Bowers',position:'TE'}];
+    try{var saved=JSON.parse(localStorage.getItem('streamx-fantasy-roster-v1')||'null');return Array.isArray(saved)&&saved.length?saved:fallback;}catch(e){return fallback;}
+  }
+  function saveFantasyRoster(){try{localStorage.setItem('streamx-fantasy-roster-v1',JSON.stringify(fantasyRoster));}catch(e){}}
+  function renderFantasyRoster(){
+    var wrap=$('fantasy-roster');if(!wrap)return;wrap.innerHTML='';
+    if(!fantasyRoster.length){wrap.innerHTML='<div class="empty-state compact"><b>No players added</b><small>Add players to your watchlist.</small></div>';return;}
+    fantasyRoster.forEach(function(player,index){
+      var card=document.createElement('div');card.className='fantasy-player';
+      var initials=(player.name||'?').split(/\s+/).map(function(x){return x.charAt(0);}).join('').slice(0,2).toUpperCase();
+      var art=document.createElement('span');art.className='fantasy-player-art';art.textContent=initials;
+      var copy=document.createElement('span');copy.className='fantasy-player-copy';
+      var name=document.createElement('b');name.textContent=player.name;
+      var pos=document.createElement('small');pos.textContent=player.position||'PLAYER';
+      copy.appendChild(name);copy.appendChild(pos);
+      var remove=document.createElement('button');remove.type='button';remove.className='fantasy-remove';remove.dataset.removeFantasy=String(index);remove.textContent='×';remove.setAttribute('aria-label','Remove '+player.name);
+      card.appendChild(art);card.appendChild(copy);card.appendChild(remove);wrap.appendChild(card);
+    });
+  }
+  function showFantasyAlert(player,message,isLive){
+    if(!$('fantasy-alert-overlay'))return;
+    if(!$('fantasy-alerts-enabled').checked&&!isLive)return;
+    $('fantasy-alert-player').textContent=player||'Fantasy player';
+    $('fantasy-alert-message').textContent=message||'Player update';
+    $('fantasy-alert-tag').textContent=isLive?'FANTASY ALERT · LIVE DATA':'FANTASY ALERT · PREVIEW';
+    $('fantasy-alert-overlay').classList.remove('hidden');
+    clearTimeout(fantasyAlertTimer);
+    fantasyAlertTimer=setTimeout(function(){$('fantasy-alert-overlay').classList.add('hidden');},7500);
+  }
+  function renderSportEvents(events,category){
+    var wrap=$('sports-events');wrap.innerHTML='';
+    if(!events||!events.length){wrap.innerHTML='<div class="empty-state compact"><b>No events returned</b><small>This feed may not list games for this league or date. Try another sport or refresh later.</small></div>';return;}
+    events.slice(0,12).forEach(function(ev){
+      var card=document.createElement('div');card.className='sport-event-card';
+      var head=document.createElement('div');head.className='sport-event-head';var league=document.createElement('span');league.textContent=ev.strLeague||category;var date=document.createElement('small');date.textContent=[ev.dateEvent,ev.strTime].filter(Boolean).join(' · ');head.appendChild(league);head.appendChild(date);
+      var teams=document.createElement('div');teams.className='sport-event-teams';
+      function team(name,badge,score){var node=document.createElement('div');node.className='sport-team';if(badge){var im=document.createElement('img');im.src=badge;im.alt='';im.loading='lazy';im.onerror=function(){im.remove();};node.appendChild(im);}var label=document.createElement('b');label.textContent=name||'TBD';node.appendChild(label);if(score!==undefined&&score!==null&&score!==''){var sc=document.createElement('strong');sc.textContent=score;node.appendChild(sc);}return node;}
+      teams.appendChild(team(ev.strHomeTeam,ev.strHomeTeamBadge,ev.intHomeScore));var vs=document.createElement('span');vs.className='sport-vs';vs.textContent=ev.strStatus||'VS';teams.appendChild(vs);teams.appendChild(team(ev.strAwayTeam,ev.strAwayTeamBadge,ev.intAwayScore));
+      card.appendChild(head);card.appendChild(teams);wrap.appendChild(card);
+    });
+  }
+  var sportNames={NFL:'American Football',NBA:'Basketball',MLB:'Baseball',NHL:'Ice Hockey',SOCCER:'Soccer',COLLEGE:'American Football'};
+  function loadSportsEvents(category,force){
+    category=category||sportsActive;sportsActive=category;
+    document.querySelectorAll('[data-sport]').forEach(function(b){b.classList.toggle('selected',b.dataset.sport===category);});
+    var wrap=$('sports-events');if(!wrap)return;
+    var cache=sportsCache[category];
+    if(cache&&!force&&Date.now()-cache.time<300000){renderSportEvents(cache.events,category);$('sports-updated').textContent='UPDATED '+new Date(cache.time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
+    wrap.innerHTML='<div class="empty-state compact"><b>Loading schedule…</b><small>Fetching public event data.</small></div>';
+    var day=new Date(),date=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
+    var url='https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+date+'&s='+encodeURIComponent(sportNames[category]||'Soccer');
+    fetch(url).then(function(response){if(!response.ok)throw new Error('Sports feed unavailable');return response.json();})
+      .then(function(data){var events=data.events||[];sportsCache[category]={events:events,time:Date.now()};renderSportEvents(events,category);$('sports-updated').textContent='UPDATED '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});})
+      .catch(function(){$('sports-events').innerHTML='<div class="empty-state compact"><b>Sports feed unavailable</b><small>The public provider may be rate-limited or blocking this browser request. Try again later.</small></div>';});
+  }
+  function renderSports(){
+    renderFantasyRoster();
+    if(!$('fantasy-format').dataset.ready){$('fantasy-format').dataset.ready='1';$('fantasy-format').value=localStorage.getItem('streamx-fantasy-format')||'ppr';}
+    if(!$('fantasy-alerts-enabled').dataset.ready){$('fantasy-alerts-enabled').dataset.ready='1';$('fantasy-alerts-enabled').checked=localStorage.getItem('streamx-fantasy-alerts')!=='off';}
+    loadSportsEvents(sportsActive,false);
+  }
+  function loadCatalogArtwork(){
+    catalog.filter(function(item){return item.type==='Anime';}).forEach(function(item){
+      if(item.anilistLoading||item.anilistLoaded)return;item.anilistLoading=true;
+      var query='query ($search:String){Media(search:$search,type:ANIME){coverImage{extraLarge large}bannerImage}}';
+      fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query,variables:{search:item.title}})})
+        .then(function(response){if(!response.ok)throw new Error('Artwork lookup unavailable');return response.json();})
+        .then(function(payload){var media=payload&&payload.data&&payload.data.Media;if(media){if(media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large))item.poster=media.coverImage.extraLarge||media.coverImage.large;if(media.bannerImage)item.banner=media.bannerImage;}item.anilistLoaded=true;item.anilistLoading=false;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=item.poster||'';renderDetailSeasons(item);}if(activeView==='home')renderHome();if(activeView==='anime')renderAnime();})
+        .catch(function(){item.anilistLoading=false;});
+    });
+  }
+  function parseXmltvDate(value){
+    var m=String(value||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/);
+    if(!m)return new Date(value);
+    var date=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]));
+    if(m[7]){var offset=(+m[8]*60+(+m[9]))*60000;date=new Date(date.getTime()-(m[7]==='+'?offset:-offset));}
+    return date;
+  }
+  function loadEpgUrl(){
+    var url=$('epg-url').value.trim();if(!/^https?:\/\//i.test(url)){notify('Enter a valid XMLTV URL first.');return;}
+    $('epg-note').textContent='Loading XMLTV programme data…';
+    fetch(url,{mode:'cors'}).then(function(response){if(!response.ok)throw new Error('Guide returned '+response.status);return response.text();})
+      .then(function(xml){var doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Invalid XMLTV document');
+        epgChannels=Array.from(doc.querySelectorAll('channel')).map(function(ch){return {id:ch.getAttribute('id')||'',name:(ch.querySelector('display-name')||{}).textContent||''};});
+        epgPrograms=Array.from(doc.querySelectorAll('programme')).map(function(p){return {channel:p.getAttribute('channel')||'',start:parseXmltvDate(p.getAttribute('start')),stop:parseXmltvDate(p.getAttribute('stop')),title:(p.querySelector('title')||{}).textContent||'Untitled programme',description:(p.querySelector('desc')||{}).textContent||''};}).filter(function(p){return !isNaN(p.start.getTime())&&!isNaN(p.stop.getTime());});
+        epgSourceUrl=url;renderCurrentEpg();$('epg-note').textContent='Loaded '+epgChannels.length+' channels and '+epgPrograms.length+' programmes. Channel matching uses tvg-id first.';notify('XMLTV guide loaded.');
+      }).catch(function(){epgChannels=[];epgPrograms=[];$('epg-note').textContent='Could not load this EPG. The host may block browser access (CORS), or the XMLTV URL may be unavailable.';notify('Could not load EPG.');});
+  }
+  function renderCurrentEpg(){
+    if(!selectedChannel||!epgPrograms.length){if($('epg-note')&&!epgPrograms.length)$('epg-note').textContent='Load an XMLTV URL to show current and next programmes for channels with matching tvg-id values.';return;}
+    var channel=epgChannels.find(function(ch){return selectedChannel.tvgId&&ch.id===selectedChannel.tvgId;});
+    if(!channel&&selectedChannel.tvgName){var norm=selectedChannel.tvgName.toLowerCase();channel=epgChannels.find(function(ch){return ch.name.toLowerCase()===norm;});}
+    if(!channel){$('epg-note').textContent='No EPG match for '+selectedChannel.name+'. Check this channel’s tvg-id in the M3U.';return;}
+    var now=new Date(),programs=epgPrograms.filter(function(p){return p.channel===channel.id;}).sort(function(a,b){return a.start-b.start;});
+    var current=programs.find(function(p){return p.start<=now&&p.stop>now;}),next=programs.find(function(p){return p.start>now;});
+    $('epg-note').textContent=(current?'NOW: '+current.title+' · '+current.start.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'–'+current.stop.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'No current programme listed')+(next?'  |  NEXT: '+next.title+' · '+next.start.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');
+  }
+
   function toggleWatchlist(id){
     var list=profile().watchlist,index=list.indexOf(id);
     if(index>=0){list.splice(index,1);notify('Removed from My List.');}else{list.push(id);notify('Added to My List.');}
@@ -332,8 +448,8 @@
     lines.forEach(function(line){
       line=line.trim();if(!line)return;
       if(line.indexOf('#EXTINF:')===0){
-        var title=line.substring(line.lastIndexOf(',')+1).trim(),group=(line.match(/group-title="([^"]*)"/i)||[])[1]||'Other',logo=(line.match(/tvg-logo="([^"]*)"/i)||[])[1]||'',tvg=(line.match(/tvg-name="([^"]*)"/i)||[])[1]||title;
-        pending={id:uid('channel'),name:title||tvg||'Unnamed channel',group:group,logo:logo,sourceId:sourceId,sourceName:sourceName};
+        var title=line.substring(line.lastIndexOf(',')+1).trim(),group=(line.match(/group-title="([^"]*)"/i)||[])[1]||'Other',logo=(line.match(/tvg-logo="([^"]*)"/i)||[])[1]||'',tvg=(line.match(/tvg-name="([^"]*)"/i)||[])[1]||title,tvgId=(line.match(/tvg-id="([^"]*)"/i)||[])[1]||'';
+        pending={id:uid('channel'),name:title||tvg||'Unnamed channel',tvgName:tvg,tvgId:tvgId,group:group,logo:logo,sourceId:sourceId,sourceName:sourceName};
       }else if(line.charAt(0)!=='#'&&pending){
         if(/^https?:\/\//i.test(line)){pending.url=line;result.push(pending);}pending=null;
       }
@@ -347,7 +463,7 @@
   }
   async function loadPlaylistUrl(url){
     if(!/^https?:\/\//i.test(url)){notify('Enter a valid http or https playlist URL.');return;}
-    try{var response=await fetch(url,{mode:'cors'});if(!response.ok)throw new Error('Server returned '+response.status);var text=await response.text();addPlaylistSource('Playlist '+(playlistSources.length+1),url,text);$('playlist-url').value='';}
+    try{var response=await fetch(url,{mode:'cors'});if(!response.ok)throw new Error('Server returned '+response.status);var text=await response.text();var guide=(text.match(/(?:x-tvg-url|url-tvg)="([^"]+)"/i)||[])[1];if(guide&&$('epg-url'))$('epg-url').value=guide;addPlaylistSource('Playlist '+(playlistSources.length+1),url,text);$('playlist-url').value='';}
     catch(e){notify('Could not load playlist. The provider may block browser requests, or the URL may be unavailable.');}
   }
   function renderSourceManager(){
@@ -394,7 +510,7 @@
   }
   function playChannel(channel){
     if(!channel||!channel.url)return;selectedChannel=channel;$('playing-title').textContent=channel.name;$('playing-meta').textContent=channel.group+' · '+channel.sourceName;
-    $('video-empty').classList.add('hidden');$('live-video').style.display='block';setupVideo($('live-video'),channel.url,'live');renderChannels();refreshTracks($('live-video'),'subtitle-select','audio-select');
+    $('video-empty').classList.add('hidden');$('live-video').style.display='block';setupVideo($('live-video'),channel.url,'live');renderChannels();refreshTracks($('live-video'),'subtitle-select','audio-select');renderCurrentEpg();
   }
   function stopLive(){
     var video=$('live-video');try{video.pause();video.removeAttribute('src');video.load();}catch(e){}
@@ -491,6 +607,18 @@
   $('calendar-prev').addEventListener('click',function(){currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()-1,1);renderCalendar();});
   $('calendar-next').addEventListener('click',function(){currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);renderCalendar();});
   $('live-import').addEventListener('click',importPlaylistFile);$('settings-import').addEventListener('click',importPlaylistFile);
+  $('load-epg').addEventListener('click',loadEpgUrl);
+  document.querySelectorAll('[data-playlist-preset]').forEach(function(button){button.addEventListener('click',function(){var urls={teleonline:'https://teleonline.github.io/listas/tv.m3u8','free-tv':'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8'};loadPlaylistUrl(urls[button.dataset.playlistPreset]);});});
+  document.querySelectorAll('[data-epg-preset]').forEach(function(button){button.addEventListener('click',function(){$('epg-url').value='https://github.com/teleonline/epg/releases/download/epg-latest/epg.xml';loadEpgUrl();});});
+  $('fantasy-add-player').addEventListener('click',function(){var name=$('fantasy-player-input').value.trim();if(!name)return;if(fantasyRoster.some(function(p){return p.name.toLowerCase()===name.toLowerCase();})){notify('That player is already on your watchlist.');return;}fantasyRoster.push({name:name,position:'PLAYER'});$('fantasy-player-input').value='';saveFantasyRoster();renderFantasyRoster();});
+  $('fantasy-player-input').addEventListener('keydown',function(e){if(e.key==='Enter')$('fantasy-add-player').click();});
+  $('fantasy-roster').addEventListener('click',function(e){var b=e.target.closest('[data-remove-fantasy]');if(!b)return;fantasyRoster.splice(Number(b.dataset.removeFantasy),1);saveFantasyRoster();renderFantasyRoster();});
+  $('fantasy-format').addEventListener('change',function(){localStorage.setItem('streamx-fantasy-format',this.value);});
+  $('fantasy-alerts-enabled').addEventListener('change',function(){localStorage.setItem('streamx-fantasy-alerts',this.checked?'on':'off');});
+  $('fantasy-test-alert').addEventListener('click',function(){var p=fantasyRoster[0]||{name:'Fantasy player'};showFantasyAlert(p.name,p.name+' gained 1 yard — sample preview only.',false);});
+  $('fantasy-alert-dismiss').addEventListener('click',function(){$('fantasy-alert-overlay').classList.add('hidden');clearTimeout(fantasyAlertTimer);});
+  $('sports-refresh').addEventListener('click',function(){loadSportsEvents(sportsActive,true);});
+  document.querySelectorAll('[data-sport]').forEach(function(button){button.addEventListener('click',function(){loadSportsEvents(button.dataset.sport,true);});});
   $('channel-refresh').addEventListener('click',renderChannels);$('channel-search').addEventListener('input',renderChannels);
   $('empty-live-import').addEventListener('click',importPlaylistFile);
   $('add-playlist-url').addEventListener('click',function(){var url=$('playlist-url').value.trim();if(url)loadPlaylistUrl(url);else notify('Enter a playlist URL first.');});
@@ -529,5 +657,5 @@
   window.addEventListener('beforeunload',function(){if(mediaHls)mediaHls.destroy();if(liveHls)liveHls.destroy();if(partyChannel)partyChannel.close();});
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
   function renderInit(){renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
-  applyPreferences();renderInit();
+  applyPreferences();renderInit();loadCatalogArtwork();
 })();
