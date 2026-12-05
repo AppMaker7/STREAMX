@@ -659,7 +659,10 @@
     if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('global-search-input').focus();}
   });
   $('media-video').addEventListener('loadedmetadata',function(){refreshTracks($('media-video'),'media-subtitles','media-audio');});
-  window.addEventListener('beforeunload',function(){if(mediaHls)mediaHls.destroy();if(liveHls)liveHls.destroy();if(partyChannel)partyChannel.close();});
+  function flushPlaybackOnExit(){savePlaybackProgress(true);if(mediaHls)mediaHls.destroy();if(liveHls)liveHls.destroy();if(partyChannel)partyChannel.close();}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')savePlaybackProgress(true);});
+  window.addEventListener('pagehide',flushPlaybackOnExit);
+  window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
   function renderInit(){renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
   applyPreferences();renderInit();loadCatalogArtwork();
