@@ -247,7 +247,7 @@
   }
   function loadFantasyRoster(){
     var fallback=[{name:'Jayden Daniels',position:'QB'},{name:"Ja'Marr Chase",position:'WR'},{name:'Brock Bowers',position:'TE'}];
-    try{var saved=JSON.parse(localStorage.getItem('streamx-fantasy-roster-v1')||'null');return Array.isArray(saved)&&saved.length?saved:fallback;}catch(e){return fallback;}
+    try{var saved=JSON.parse(localStorage.getItem('streamx-fantasy-roster-v1')||'null');return Array.isArray(saved)?saved:fallback;}catch(e){return fallback;}
   }
   function saveFantasyRoster(){try{localStorage.setItem('streamx-fantasy-roster-v1',JSON.stringify(fantasyRoster));}catch(e){}}
   function renderFantasyRoster(){
