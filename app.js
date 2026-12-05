@@ -296,9 +296,9 @@
     if(cache&&!force&&Date.now()-cache.time<300000){renderSportEvents(cache.events,category);$('sports-updated').textContent='UPDATED '+new Date(cache.time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
     wrap.innerHTML='<div class="empty-state compact"><b>Loading schedule…</b><small>Fetching public event data.</small></div>';
     var day=new Date(),date=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
-    var url='https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+date+'&s='+encodeURIComponent(sportNames[category]||'Soccer');
-    fetch(url).then(function(response){if(!response.ok)throw new Error('Sports feed unavailable');return response.json();})
-      .then(function(data){var events=data.events||[];sportsCache[category]={events:events,time:Date.now()};renderSportEvents(events,category);$('sports-updated').textContent='UPDATED '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});})
+    var sportsToFetch=category==='COLLEGE'?['American Football','Basketball']:[sportNames[category]||'Soccer'];
+    Promise.all(sportsToFetch.map(function(sport){var url='https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+date+'&s='+encodeURIComponent(sport);return fetch(url).then(function(response){if(!response.ok)throw new Error('Sports feed unavailable');return response.json();});}))
+      .then(function(payloads){var events=payloads.reduce(function(all,data){return all.concat(data.events||[]);},[]);if(category==='COLLEGE')events=events.filter(function(ev){return /college|ncaa|university/i.test(ev.strLeague||'');});sportsCache[category]={events:events,time:Date.now()};renderSportEvents(events,category);$('sports-updated').textContent='UPDATED '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});})
       .catch(function(){$('sports-events').innerHTML='<div class="empty-state compact"><b>Sports feed unavailable</b><small>The public provider may be rate-limited or blocking this browser request. Try again later.</small></div>';});
   }
   function renderSports(){
