@@ -104,9 +104,6 @@
       var track=document.createElement('span');track.className='progress-track';var fill=document.createElement('span');fill.className='progress-fill';fill.style.width=Math.round((h.progress||0)*100)+'%';track.appendChild(fill);
       copy.appendChild(name);copy.appendChild(ep);copy.appendChild(track);card.appendChild(art);card.appendChild(copy);row.appendChild(card);
     });
-    var top=catalog.slice().sort(function(a,b){return b.popularity-a.popularity;}).slice(0,10);var topEl=$('top-ten-row');topEl.innerHTML='';
-    top.forEach(function(item,i){var b=document.createElement('button');b.className='rank-card';b.type='button';b.dataset.itemId=item.id;var n=document.createElement('span');n.className='rank-number';n.textContent=String(i+1);var img=document.createElement('img');img.className='rank-poster';img.alt='';img.src=item.poster||'';img.onerror=function(){this.style.display='none';};var cp=document.createElement('span');cp.className='rank-copy';var title=document.createElement('b');title.textContent=item.title;var sub=document.createElement('small');sub.textContent=item.type+' · '+item.year;cp.appendChild(title);cp.appendChild(sub);b.appendChild(n);b.appendChild(img);b.appendChild(cp);topEl.appendChild(b);});
-    fillGrid('recommended-row',catalog.filter(function(x){return['solo','one-piece','dune2','frieren','interstellar','bleach'].indexOf(x.id)!==-1;}));
     renderProfileHeader();
   }
   function renderDiscover(){
