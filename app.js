@@ -197,7 +197,7 @@ function rememberItem(item){recentItem=item;try{localStorage.setItem("streamx-co
  slot.appendChild(card)
 }
 $("home-live").addEventListener("click",function(){showView("live")});
-$("home-continue").addEventListener("click",function(){if(recentItem&&recentItem.url){playChannel({name:recentItem.name,group:recentItem.kind,url:recentItem.url});showView("live")}else{notify("Start watching something first.")}});
+$("home-continue").addEventListener("click",resumeRecent);
 $("home-settings").addEventListener("click",function(){showView("settings")});
 document.querySelectorAll("[data-home-view]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.homeView)})});
 
