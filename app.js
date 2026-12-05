@@ -157,13 +157,13 @@
   function loadEpisodeMetadata(item){
     if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
-    var fixedIds={naruto:495,fmab:2071,'stranger-things':6671,'planet-earth':1499};
+    var fixedIds={naruto:495,fmab:2071};
     var known=fixedIds[item.id], lookup=known?Promise.resolve(known):fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(item.title))
       .then(function(response){if(!response.ok)throw new Error('Show lookup unavailable');return response.json();})
       .then(function(rows){
         var wanted=(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
         var exact=(rows||[]).find(function(row){var n=((row.show||{}).name||'').toLowerCase().replace(/[^a-z0-9]/g,'');return n===wanted||n.indexOf(wanted)!==-1||wanted.indexOf(n)!==-1;});
-        return exact&&exact.show&&exact.show.id;
+        if(exact&&exact.show&&exact.show.image)item.banner=exact.show.image.original||exact.show.image.medium||item.banner;return exact&&exact.show&&exact.show.id;
       });
     lookup.then(function(showId){
       if(!showId)throw new Error('No matching episode database entry');
@@ -313,7 +313,7 @@
       var query='query ($search:String){Media(search:$search,type:ANIME){coverImage{extraLarge large}bannerImage}}';
       fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query,variables:{search:item.title}})})
         .then(function(response){if(!response.ok)throw new Error('Artwork lookup unavailable');return response.json();})
-        .then(function(payload){var media=payload&&payload.data&&payload.data.Media;if(media){if(media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large))item.poster=media.coverImage.extraLarge||media.coverImage.large;if(media.bannerImage)item.banner=media.bannerImage;}item.anilistLoaded=true;item.anilistLoading=false;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=item.poster||'';renderDetailSeasons(item);}if(activeView==='home')renderHome();if(activeView==='anime')renderAnime();})
+        .then(function(payload){var media=payload&&payload.data&&payload.data.Media;if(media){if(media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large))item.poster=media.coverImage.extraLarge||media.coverImage.large;if(media.bannerImage)item.banner=media.bannerImage;}item.anilistLoaded=true;item.anilistLoading=false;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=item.poster||'';renderDetailSeasons(item);}if(activeView==='home')renderHome();if(activeView==='anime')renderAnime();if(activeView==='discover')renderDiscover();if(activeView==='mylist')renderMyList();})
         .catch(function(){item.anilistLoading=false;});
     });
   }
