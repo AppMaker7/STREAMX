@@ -1,0 +1,11 @@
+{
+  "name": "STREAMX",
+  "short_name": "STREAMX",
+  "description": "Your personal media hub",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "any"
+}
