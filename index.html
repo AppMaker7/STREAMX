@@ -56,16 +56,13 @@
         <div class="hero-index"><span>FEATURED</span><b>01</b><i></i><small>04</small></div>
       </div>
 
-      <div class="home-stats">
-        <div class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">IN YOUR LIST</span><b id="stat-list">0</b></div>
-        <div class="stat-card"><span class="stat-icon">▶</span><span class="stat-label">RECENTLY WATCHED</span><b id="stat-watched">0</b></div>
-        <div class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">SOURCES CONNECTED</span><b id="stat-sources">0</b></div>
-        <div class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">PROFILE</span><b class="stat-profile" id="stat-profile">MAIN</b></div>
-      </div>
-
       <section class="content-section">
         <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue watching</h2></div><button class="text-button" data-view="mylist">VIEW MY LIST ↗</button></div>
         <div class="continue-row" id="continue-row"><div class="empty-state compact"><span class="empty-symbol">▶</span><b>Nothing here yet</b><small>Play something from an authorized source and your progress will appear here.</small></div></div>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2></div><button class="text-button" data-view="mylist">VIEW ALL ↗</button></div>
+        <div class="poster-row" id="home-my-list-row"></div>
       </section>
 
       <section class="content-section">
@@ -196,6 +193,6 @@
 <input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261205-stranger-episodes1" defer></script>
+<script src="app.js?v=20261205-artwork-mylist1" defer></script>
 </body>
 </html>
