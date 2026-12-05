@@ -153,17 +153,53 @@
   function renderDetailSeasons(item){
     var wrap=$('detail-season-area');wrap.innerHTML='';
     if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>About this title</h3><p class="fine-print">This is a movie entry. Open its official provider page for viewing availability. STREAMX does not host the film.</p>';return;}
-    var heading=document.createElement('h3');heading.textContent='Seasons & episodes';var tabs=document.createElement('div');tabs.className='season-tabs';var list=document.createElement('div');list.className='episode-list';
-    item.seasons.forEach(function(season,index){var tab=document.createElement('button');tab.type='button';tab.className='season-tab'+(index===activeSeason?' active':'');tab.textContent=season.name;tab.addEventListener('click',function(){activeSeason=index;renderDetailSeasons(item);});tabs.appendChild(tab);});
+    var heading=document.createElement('h3');heading.textContent='Seasons & episodes';
+    var tabs=document.createElement('div');tabs.className='season-tabs';
+    var list=document.createElement('div');list.className='episode-list';
+    item.seasons.forEach(function(season,index){
+      var tab=document.createElement('button');tab.type='button';
+      tab.className='season-tab'+(index===activeSeason?' active':'');
+      tab.textContent=season.name;
+      tab.addEventListener('click',function(){activeSeason=index;renderDetailSeasons(item);});
+      tabs.appendChild(tab);
+    });
     var chosen=item.seasons[activeSeason]||item.seasons[0];
     (chosen.episodes||[]).forEach(function(ep,index){
-      var row=document.createElement('div');row.className='episode-row';var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
-      var copy=document.createElement('span');copy.className='episode-copy';var name=document.createElement('b');name.textContent=ep;var sub=document.createElement('small');sub.textContent=item.id==='naruto'?'Episode guide · Opens Roku':item.id==='fmab'?'English dub · Opens Amasian TV':'Episode guide · Source depends on your provider';copy.appendChild(name);copy.appendChild(sub);
-      var action=document.createElement('button');action.type='button';action.textContent=item.id==='naruto'?'ROKU ↗':item.id==='fmab'?'AMASIAN ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
-      action.addEventListener('click',function(){if(item.id==='naruto'||item.id==='fmab'){window.open(item.official,'_blank','noopener,noreferrer');return;}if(item.streamUrl||sessionStreams[item.id])playMedia(item,item.streamUrl||sessionStreams[item.id],chosen.name+' · '+ep);else if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('No viewing source is attached. Add an authorized source in Settings.');});
-      row.appendChild(n);row.appendChild(copy);row.appendChild(action);list.appendChild(row);
+      var episodeKey=chosen.name+' · '+ep;
+      var watched=profile().history.some(function(h){return h.id===item.id&&h.episode===episodeKey&&h.watched===true;});
+      var row=document.createElement('div');row.className='episode-row';
+      var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
+      var copy=document.createElement('span');copy.className='episode-copy';
+      var name=document.createElement('b');name.textContent=ep;
+      var sub=document.createElement('small');
+      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode entry · Opens Roku listing':item.id==='fmab'?'English dub · Opens Amasian TV listing':'Episode entry · Uses the title’s available provider';
+      copy.appendChild(name);copy.appendChild(sub);
+      var actions=document.createElement('span');actions.className='episode-actions';
+      var action=document.createElement('button');action.type='button';
+      action.textContent=item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN AMASIAN ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
+      action.addEventListener('click',function(){
+        var url=item.streamUrl||sessionStreams[item.id];
+        if(url){playMedia(item,url,episodeKey);return;}
+        if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
+        notify('No viewing source is attached. Add an authorized source in Settings.');
+      });
+      var mark=document.createElement('button');mark.type='button';
+      mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
+      mark.setAttribute('aria-label',(watched?'Unmark ':'Mark watched ')+ep);
+      mark.addEventListener('click',function(){
+        var history=profile().history;
+        var existing=history.find(function(h){return h.id===item.id&&h.episode===episodeKey;});
+        if(existing){existing.watched=!existing.watched;existing.progress=existing.watched?1:0;existing.updated=Date.now();}
+        else history.unshift({id:item.id,name:item.title,type:item.type,episode:episodeKey,position:0,duration:0,progress:1,watched:true,updated:Date.now(),poster:item.poster||''});
+        saveState();renderDetailSeasons(item);
+      });
+      actions.appendChild(action);actions.appendChild(mark);
+      row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
     });
-    wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);var note=document.createElement('p');note.className='fine-print';note.textContent=item.id==='naruto'?'220 numbered episode entries. Select an episode to open the Roku Naruto listing. STREAMX opens Roku externally and does not host or embed its video.':item.id==='fmab'?'64 numbered episode entries. Select an episode to open Amasian TV. ODK permits embeds only where offered and expressly prohibits embedding its player into software applications.':'Episode names are guide metadata only. STREAMX does not host or unlock episodes.';wrap.appendChild(note);
+    wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
+    var note=document.createElement('p');note.className='fine-print';
+    note.textContent=item.id==='naruto'?'220 individual episode entries. Each has its own watched status and opens the Roku Naruto listing. Roku playback remains external; this listing does not provide a verified episode-specific embed URL.':item.id==='fmab'?'64 individual English-dub episode entries. Each has its own watched status and opens the Amasian TV series page. ODK terms prohibit embedding its player in software applications.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
+    wrap.appendChild(note);
   }
   function toggleWatchlist(id){
     var list=profile().watchlist,index=list.indexOf(id);
