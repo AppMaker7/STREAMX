@@ -1,5 +1,5 @@
-const CACHE_NAME = "streamx-shell-solo-links-2";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-nfl-players-1", "./app.js?v=20261206-solo-links-2", "./manifest.json"];
+const CACHE_NAME = "streamx-shell-solo-links-3";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-nfl-players-1", "./app.js?v=20261206-solo-links-3", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
