@@ -15,7 +15,7 @@
 
   var catalog = [
     {id:'jjk',title:'JUJUTSU KAISEN',type:'Anime',year:2020,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Yuji Itadori is drawn into the hidden world of curses after a dangerous encounter changes his life. A dark, high-energy supernatural action series.',poster:'https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29',popularity:100,seasons:[{name:'Season 1 · 23 linked episodes',episodes:["Ryomen Sukuna","For Myself","Girl of Steel","Curse Womb Must Die","Curse Womb Must Die -II-","After Rain","Assault","Boredom","Small Fry and Reverse Retribution","Idle Transfiguration","Narrow-minded","To You, Someday","Tomorrow","Kyoto Sister School Exchange Event - Group Battle 0 -","Kyoto Sister School Exchange Event - Group Battle 1 -","Kyoto Sister School Exchange Event - Group Battle 2 -","Kyoto Sister School Exchange Event - Group Battle 3 -","Sage","Black Flash","Nonstandard","Jujutsu Koshien","The Origin of Blind Obedience","The Origin of Blind Obedience -II-"]}]},
-    {id:'solo',title:'SOLO LEVELING',type:'Anime',year:2024,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Sung Jinwoo starts as the weakest hunter and gains a mysterious system that lets him grow stronger. Episodes play inside STREAMX when a matching stream is available in your connected authorized playlist.',poster:'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/PONY6DXMCVC5XLSGGCGIHN3OUU.jpg',official:'',popularity:98,seasons:[{name:'Season 1',episodes:['I’m Used to It','If I Had One More Chance','It’s Like a Game','I’ve Gotta Get Stronger','A Pretty Good Deal','The Real Hunt Begins','Let’s See How Far I Can Go','The 10th S-Rank Hunter','You’ve Been Hiding Your Skills','What Is This, a Picnic?','A Knight Who Defends an Empty Throne','Arise']},{name:'Season 2',episodes:Array.from({length:12},function(_,i){return 'Episode '+(i+1);})}]},
+    {id:'solo',title:'SOLO LEVELING',type:'Anime',year:2024,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Sung Jinwoo starts as the weakest hunter and gains a mysterious system that lets him grow stronger. Browse the episode list and open available viewing options.',poster:'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/PONY6DXMCVC5XLSGGCGIHN3OUU.jpg',official:'',popularity:98,seasons:[{name:'Season 1',episodes:['I’m Used to It','If I Had One More Chance','It’s Like a Game','I’ve Gotta Get Stronger','A Pretty Good Deal','The Real Hunt Begins','Let’s See How Far I Can Go','The 10th S-Rank Hunter','You’ve Been Hiding Your Skills','What Is This, a Picnic?','A Knight Who Defends an Empty Throne','Arise']},{name:'Season 2',episodes:Array.from({length:12},function(_,i){return 'Episode '+(i+1);})}]},
     {id:'one-piece',title:'ONE PIECE',type:'Anime',year:1999,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Monkey D. Luffy sets out with his crew on a huge adventure in search of the legendary treasure known as the One Piece.',poster:'https://images.justwatch.com/poster/146937912/s718/one-piece.jpg',official:'',popularity:97,seasons:[{name:'East Blue',episodes:['Episodes 001–061']},{name:'Arabasta',episodes:['Episodes 062–135']},{name:'Sky Island',episodes:['Episodes 136–206']},{name:'Water 7',episodes:['Episodes 207–325']},{name:'Thriller Bark',episodes:['Episodes 326–384']},{name:'Summit War',episodes:['Episodes 385–516']},{name:'New World',episodes:['Episodes 517–ongoing']}]},
     {id:'bleach',title:'BLEACH',type:'Anime',year:2004,genres:['Action','Adventure','Supernatural'],rating:'TV-14',description:'Ichigo Kurosaki gains the powers of a Soul Reaper and is pulled into battles that cross the worlds of the living and the dead.',poster:'',official:'',popularity:93,seasons:[{name:'Original Series',episodes:['Agent of the Shinigami','Soul Society','Arrancar','The Lost Substitute']},{name:'Thousand-Year Blood War',episodes:['The Blood Warfare','The Separation','The Conflict']}]},
     {id:'demon-slayer',title:'DEMON SLAYER',type:'Anime',year:2019,genres:['Action','Fantasy'],rating:'TV-14',description:'Tanjiro joins the Demon Slayer Corps and searches for a way to help his sister while protecting others from demons.',poster:'https://image.tmdb.org/t/p/original/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg',official:'',popularity:90,seasons:[{name:'Season 1',episodes:['Final Selection','Asakusa','Tsuzumi Mansion','Natagumo Mountain']},{name:'Mugen Train',episodes:['Mugen Train Arc']},{name:'Entertainment District',episodes:['Entertainment District Arc']}]},
@@ -253,7 +253,7 @@
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':item.id==='solo'?'In-app playback · Connected playlist':'Episode entry · Uses the title’s available provider';
+      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':item.id==='solo'?'Episode details · Viewing source varies':'Episode entry · Uses the title’s available provider';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
@@ -273,7 +273,7 @@
         action.textContent='PLAY EPISODE';
       }
       if(!directEpisodeUrl)action.addEventListener('click',function(){
-        if(item.id==='solo'){var soloStream=findPlaylistEpisode(item,activeSeason+1,index+1,ep);if(soloStream&&soloStream.url){playMedia(item,soloStream.url,episodeKey);return;}notify('This episode is not in your connected playlist. Import an authorized M3U playlist that includes Solo Leveling VOD episodes in Settings.');return;}
+        if(item.id==='solo'){notify('No viewing source is attached to this episode yet.');return;}
         var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
         if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
         var url=item.streamUrl||sessionStreams[item.id];
@@ -284,7 +284,7 @@
         }
         if(url){playMedia(item,url,episodeKey);return;}
         if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
-        notify('No viewing source is attached. Add an authorized source in Settings.');
+        notify('No viewing source is attached to this title yet.');
       });
       var mark=document.createElement('button');mark.type='button';
       mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
