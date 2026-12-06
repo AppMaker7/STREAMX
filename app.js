@@ -7,7 +7,6 @@
   var channels = [], playlistSources = [], selectedChannel = null, selectedChannelCategory = 'all';
   var currentMedia = null, mediaHls = null, liveHls = null, partyChannel = null, partyActive = false, syncingParty = false;
   var sessionStreams = Object.create(null), toastTimer = null, lastProgressWrite = 0;
-  var soloLocalFiles = Object.create(null);
   var PLAYLIST_STORAGE_KEY='streamx-playlist-library-v1';
   var epgChannels = [], epgPrograms = [], epgSourceUrl = '';
   var sportsActive = 'NFL', sportsCache = Object.create(null), fantasyAlertTimer = null;
@@ -16,7 +15,7 @@
 
   var catalog = [
     {id:'jjk',title:'JUJUTSU KAISEN',type:'Anime',year:2020,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Yuji Itadori is drawn into the hidden world of curses after a dangerous encounter changes his life. A dark, high-energy supernatural action series.',poster:'https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29',popularity:100,seasons:[{name:'Season 1 · 23 linked episodes',episodes:["Ryomen Sukuna","For Myself","Girl of Steel","Curse Womb Must Die","Curse Womb Must Die -II-","After Rain","Assault","Boredom","Small Fry and Reverse Retribution","Idle Transfiguration","Narrow-minded","To You, Someday","Tomorrow","Kyoto Sister School Exchange Event - Group Battle 0 -","Kyoto Sister School Exchange Event - Group Battle 1 -","Kyoto Sister School Exchange Event - Group Battle 2 -","Kyoto Sister School Exchange Event - Group Battle 3 -","Sage","Black Flash","Nonstandard","Jujutsu Koshien","The Origin of Blind Obedience","The Origin of Blind Obedience -II-"]}]},
-    {id:'solo',title:'SOLO LEVELING',type:'Anime',year:2024,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Sung Jinwoo starts as the weakest hunter and gains a mysterious system that lets him grow stronger. Select your own episode files to watch them directly inside STREAMX.',poster:'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/PONY6DXMCVC5XLSGGCGIHN3OUU.jpg',official:'',popularity:98,seasons:[{name:'Season 1',episodes:['I’m Used to It','If I Had One More Chance','It’s Like a Game','I’ve Gotta Get Stronger','A Pretty Good Deal','The Real Hunt Begins','Let’s See How Far I Can Go','The 10th S-Rank Hunter','You’ve Been Hiding Your Skills','What Is This, a Picnic?','A Knight Who Defends an Empty Throne','Arise']},{name:'Season 2',episodes:['You Aren’t E-Rank, Are You?','I Suppose You Aren’t Aware','Still a Long Way to Go','It Was All Worth It']}]},
+    {id:'solo',title:'SOLO LEVELING',type:'Anime',year:2024,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Sung Jinwoo starts as the weakest hunter and gains a mysterious system that lets him grow stronger. Episodes play inside STREAMX when a matching stream is available in your connected authorized playlist.',poster:'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/PONY6DXMCVC5XLSGGCGIHN3OUU.jpg',official:'',popularity:98,seasons:[{name:'Season 1',episodes:['I’m Used to It','If I Had One More Chance','It’s Like a Game','I’ve Gotta Get Stronger','A Pretty Good Deal','The Real Hunt Begins','Let’s See How Far I Can Go','The 10th S-Rank Hunter','You’ve Been Hiding Your Skills','What Is This, a Picnic?','A Knight Who Defends an Empty Throne','Arise']},{name:'Season 2',episodes:['You Aren’t E-Rank, Are You?','I Suppose You Aren’t Aware','Still a Long Way to Go','It Was All Worth It']}]},
     {id:'one-piece',title:'ONE PIECE',type:'Anime',year:1999,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Monkey D. Luffy sets out with his crew on a huge adventure in search of the legendary treasure known as the One Piece.',poster:'https://images.justwatch.com/poster/146937912/s718/one-piece.jpg',official:'',popularity:97,seasons:[{name:'East Blue',episodes:['Episodes 001–061']},{name:'Arabasta',episodes:['Episodes 062–135']},{name:'Sky Island',episodes:['Episodes 136–206']},{name:'Water 7',episodes:['Episodes 207–325']},{name:'Thriller Bark',episodes:['Episodes 326–384']},{name:'Summit War',episodes:['Episodes 385–516']},{name:'New World',episodes:['Episodes 517–ongoing']}]},
     {id:'bleach',title:'BLEACH',type:'Anime',year:2004,genres:['Action','Adventure','Supernatural'],rating:'TV-14',description:'Ichigo Kurosaki gains the powers of a Soul Reaper and is pulled into battles that cross the worlds of the living and the dead.',poster:'',official:'',popularity:93,seasons:[{name:'Original Series',episodes:['Agent of the Shinigami','Soul Society','Arrancar','The Lost Substitute']},{name:'Thousand-Year Blood War',episodes:['The Blood Warfare','The Separation','The Conflict']}]},
     {id:'demon-slayer',title:'DEMON SLAYER',type:'Anime',year:2019,genres:['Action','Fantasy'],rating:'TV-14',description:'Tanjiro joins the Demon Slayer Corps and searches for a way to help his sister while protecting others from demons.',poster:'https://image.tmdb.org/t/p/original/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg',official:'',popularity:90,seasons:[{name:'Season 1',episodes:['Final Selection','Asakusa','Tsuzumi Mansion','Natagumo Mountain']},{name:'Mugen Train',episodes:['Mugen Train Arc']},{name:'Entertainment District',episodes:['Entertainment District Arc']}]},
@@ -183,22 +182,36 @@
       })
       .catch(function(){episodeMetadataCache[item.id+'_loading']=false;});
   }
+  function findPlaylistEpisode(item,seasonNumber,episodeNumber,episodeTitle){
+    if(item.id!=='solo')return null;
+    var normalize=function(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
+    var titleNeedle=normalize(episodeTitle);
+    var candidates=channels.filter(function(channel){
+      var label=String(channel.name||'')+' '+String(channel.tvgName||'')+' '+String(channel.group||'');
+      return /solo\\s*leveling/i.test(label);
+    });
+    var numberPatterns=[
+      new RegExp('s0?'+seasonNumber+'e0?'+episodeNumber+'(?![0-9])','i'),
+      new RegExp('0?'+seasonNumber+'x0?'+episodeNumber+'(?![0-9])','i'),
+      new RegExp('season\\s*0?'+seasonNumber+'\\s*(?:episode|ep)\\s*0?'+episodeNumber+'(?![0-9])','i'),
+      new RegExp('(?:episode|ep)\\s*0?'+episodeNumber+'(?![0-9])','i')
+    ];
+    var exact=candidates.find(function(channel){
+      var label=String(channel.name||'')+' '+String(channel.tvgName||'');
+      return numberPatterns.slice(0,3).some(function(pattern){return pattern.test(label);});
+    });
+    if(exact)return exact;
+    return candidates.find(function(channel){
+      var label=normalize((channel.name||'')+' '+(channel.tvgName||''));
+      return titleNeedle.length>5&&label.indexOf(titleNeedle)!==-1;
+    })||null;
+  }
   function renderDetailSeasons(item){
     var wrap=$('detail-season-area');wrap.innerHTML='';
     if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>About this title</h3><p class="fine-print">This is a movie entry. Open its official provider page for viewing availability. STREAMX does not host the film.</p>';return;}
     loadEpisodeMetadata(item);
     var episodeData=episodeMetadataCache[item.id]||[];
     var heading=document.createElement('h3');heading.textContent='Seasons & episodes';
-    if(item.id==='solo'){
-      var localTools=document.createElement('div');localTools.className='solo-local-tools';
-      var localCopy=document.createElement('div');localCopy.className='solo-local-copy';
-      var localTitle=document.createElement('b');localTitle.textContent='YOUR EPISODE FILES';
-      var localStatus=document.createElement('small');localStatus.id='solo-local-status';
-      var loadedCount=Object.keys(soloLocalFiles).length;localStatus.textContent=loadedCount+' of 12 episodes ready · files stay on this device and are not uploaded';
-      localCopy.appendChild(localTitle);localCopy.appendChild(localStatus);
-      var localButton=document.createElement('button');localButton.type='button';localButton.className='btn btn-light btn-small';localButton.textContent='＋ ADD VIDEO FILES';localButton.addEventListener('click',function(){$('solo-files-input').click();});
-      localTools.appendChild(localCopy);localTools.appendChild(localButton);wrap.appendChild(localTools);
-    }
     var tabs=document.createElement('div');tabs.className='season-tabs';
     var list=document.createElement('div');list.className='episode-list';
     item.seasons.forEach(function(season,index){
@@ -222,15 +235,14 @@
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':'Episode entry · Uses the title’s available provider';
+      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':item.id==='solo'?'In-app playback · Connected playlist':'Episode entry · Uses the title’s available provider';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var action=document.createElement('button');action.type='button';
-      var soloFile=item.id==='solo'&&chosen.name==='Season 1'?soloLocalFiles[index+1]:null;
-      action.textContent=item.id==='jjk'?'OPEN EPISODE ↗':item.id==='solo'?(soloFile?'PLAY IN STREAMX':'ADD FILES') :item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN EPISODE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
+      action.textContent=item.id==='jjk'?'OPEN EPISODE ↗':item.id==='solo'?'PLAY IN STREAMX':item.id==='naruto'?'OPEN ROKU ↗':item.id==='fmab'?'OPEN EPISODE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY':'OPEN';
       action.addEventListener('click',function(){
         if(item.id==='jjk'){var driveEpisode=jjkDriveEpisodes[index];if(driveEpisode){window.open(driveEpisode.url,'_blank','noopener,noreferrer');}else{notify('Drive link not added yet for this episode.');}return;}
-        if(item.id==='solo'){if(soloFile){playMedia(item,soloFile.url,episodeKey,true);}else{$('solo-files-input').click();}return;}
+        if(item.id==='solo'){var soloStream=findPlaylistEpisode(item,activeSeason+1,index+1,ep);if(soloStream&&soloStream.url){playMedia(item,soloStream.url,episodeKey);return;}notify('This episode is not in your connected playlist. Import an authorized M3U playlist that includes Solo Leveling VOD episodes in Settings.');return;}
         var url=item.streamUrl||sessionStreams[item.id];
         if(item.id==='fmab'){
           var episodeNumber=index+1;
@@ -256,7 +268,7 @@
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent=item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
+    note.textContent=item.id==='solo'?'STREAMX searches your connected M3U playlist for each Solo Leveling episode and plays matching streams in the built-in player. If an episode is missing, connect a playlist that includes that VOD episode.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
     wrap.appendChild(note);
     var credit=document.createElement('span');credit.textContent=' Episode artwork and metadata: ';
     var creditLink=document.createElement('a');creditLink.href='https://www.tvmaze.com/api';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='TVmaze (CC BY-SA)';
@@ -647,12 +659,6 @@
     var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
     reader.onload=function(){try{addPlaylistSource(file.name,'',String(reader.result||''));}catch(err){notify(err.message);}};
     reader.onerror=function(){notify('Could not read that playlist file.');};reader.readAsText(file);e.target.value='';
-  });
-  $('solo-files-input').addEventListener('change',function(e){
-    var files=Array.from(e.target.files||[]),added=0;
-    files.forEach(function(file){var match=file.name.match(/(?:ep|episode)[\\s_-]*(\\d+)/i);if(!match)return;var number=Number(match[1]);if(number<1||number>12||!/^video\\//i.test(file.type||''))return;var old=soloLocalFiles[number];if(old&&old.url)URL.revokeObjectURL(old.url);soloLocalFiles[number]={file:file,url:URL.createObjectURL(file)};added++;});
-    e.target.value='';if(activeDetail&&activeDetail.id==='solo')renderDetailSeasons(activeDetail);
-    notify(added?added+' Solo Leveling episode file(s) ready in STREAMX.':'No matching MP4 files found. Name files with Ep-1, Ep-2, etc.');
   });
   $('fullscreen-live').addEventListener('click',function(){var video=$('live-video');if(video.requestFullscreen)video.requestFullscreen();else notify('Fullscreen is not available in this browser.');});
   $('media-fullscreen').addEventListener('click',function(){$('player-modal').classList.add('video-only');});
