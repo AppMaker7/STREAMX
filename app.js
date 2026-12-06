@@ -349,7 +349,8 @@
       var actions=document.createElement('span');actions.className='episode-actions';
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
       var soloEpisode=item.id==='solo'?(activeSeason===0?soloSeason1Episodes.find(function(link){return link.number===index+1;}):activeSeason===1?soloSeason2Episodes.find(function(link){return link.number===index+1;}):null):null;
-      var exactEpisodeUrl=item.episodeLinks&&item.episodeLinks[activeSeason]&&item.episodeLinks[activeSeason][index]?item.episodeLinks[activeSeason][index]:item.episodeLinks&&activeSeason===0?item.episodeLinks[index]:'';
+      var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
+      var exactEpisodeUrl=episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
       var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:exactEpisodeUrl;
       var action;
       action=document.createElement('button');
