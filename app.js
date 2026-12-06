@@ -188,7 +188,7 @@
     var titleNeedle=normalize(episodeTitle);
     var candidates=channels.filter(function(channel){
       var label=String(channel.name||'')+' '+String(channel.tvgName||'')+' '+String(channel.group||'');
-      return /solo\\s*leveling/i.test(label);
+      return /solo\s*leveling/i.test(label);
     });
     var numberPatterns=[
       new RegExp('s0?'+seasonNumber+'e0?'+episodeNumber+'(?![0-9])','i'),
@@ -198,7 +198,7 @@
     ];
     var exact=candidates.find(function(channel){
       var label=String(channel.name||'')+' '+String(channel.tvgName||'');
-      return numberPatterns.slice(0,3).some(function(pattern){return pattern.test(label);});
+      return numberPatterns.slice(0,seasonNumber===1?4:3).some(function(pattern){return pattern.test(label);});
     });
     if(exact)return exact;
     return candidates.find(function(channel){
