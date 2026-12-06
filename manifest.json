@@ -1,7 +1,7 @@
 {
-  "name": "STREAMX",
+  "name": "STREAMX Anime",
   "short_name": "STREAMX",
-  "description": "Live TV, movies, series, anime, and your connected media sources",
+  "description": "Your personal anime library, episode guide, and watchlist.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
