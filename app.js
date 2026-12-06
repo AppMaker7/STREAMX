@@ -428,7 +428,6 @@
     var modal=$('nfl-player-modal');if(!modal)return;
     $('nfl-player-name').textContent=p.name;
     $('nfl-player-subtitle').textContent=p.team+' · '+p.positionName+' ('+p.position+')'+(p.jersey?' · #'+p.jersey:'');
-    $('nfl-player-team').textContent=p.team;
     $('nfl-player-status').textContent=[p.status,p.age?'Age '+p.age:'',p.experience!==''?p.experience+' yrs experience':'',p.college].filter(Boolean).join(' · ')||'NFL roster';
     var photo=$('nfl-player-detail-photo');photo.src=p.headshot;photo.alt=p.name+' player photo';photo.onerror=function(){photo.style.display='none';};photo.onload=function(){photo.style.display='block';};
     $('nfl-player-stats').innerHTML='<div class="empty-state compact"><b>Loading player stats…</b><small>Fetching this season’s recorded performance and game log.</small></div>';
