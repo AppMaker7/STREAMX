@@ -1,5 +1,5 @@
-const CACHE_NAME = "animora-shell-anime-catalog-v3";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-search-v2", "./app.js?v=20261206-anime-catalog-v3", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
+const CACHE_NAME = "animora-shell-anime-library-v4";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-search-v2", "./app.js?v=20261206-anime-library-v4", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
