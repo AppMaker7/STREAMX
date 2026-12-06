@@ -59,3 +59,7 @@ body.large-controls button,body.large-controls input,body.large-controls select{
 .epg-progress{height:3px;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.12)}
 .epg-progress i{display:block;height:100%;background:var(--accent,#e8d44b)}
 @media(max-width:760px){.epg-guide-grid{grid-template-columns:1fr}.epg-guide-panel{padding:14px}}
+
+.vod-series-group{margin:0 0 10px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;background:rgba(255,255,255,.02);overflow:hidden}
+.vod-series-group>summary{min-height:48px;display:flex;align-items:center;padding:0 15px;cursor:pointer;font-size:13px;font-weight:800;list-style-position:inside}
+.vod-series-episodes{display:grid;gap:8px;padding:0 10px 10px}
