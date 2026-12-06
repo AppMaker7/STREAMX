@@ -2,6 +2,10 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var STORAGE_KEY = 'streamx-mega-state-v1';
+  var RECENT_SEARCHES_KEY = 'animora-recent-searches-v1';
+  var recentSearches = [];
+  var lastDiscoverItems = [];
+  try { recentSearches = JSON.parse(localStorage.getItem(RECENT_SEARCHES_KEY) || '[]'); if (!Array.isArray(recentSearches)) recentSearches = []; } catch (e) { recentSearches = []; }
   var activeView = 'home', activeDetail = null, activeSeason = 0, activeCollection = 'all';
   var currentMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   var channels = [], playlistSources = [], selectedChannel = null, selectedChannelCategory = 'all';
@@ -210,6 +214,44 @@
     });
     renderProfileHeader();
   }
+  function rememberSearch(query){
+    query=String(query||'').trim();if(!query)return;
+    recentSearches=[query].concat(recentSearches.filter(function(value){return value.toLowerCase()!==query.toLowerCase();})).slice(0,6);
+    try{localStorage.setItem(RECENT_SEARCHES_KEY,JSON.stringify(recentSearches));}catch(e){}
+  }
+  function hideSearchSuggestions(){
+    var panel=$('search-suggestions');if(panel)panel.classList.add('hidden');
+  }
+  function renderSearchSuggestions(){
+    var panel=$('search-suggestions');if(!panel)return;
+    var query=$('global-search-input').value.trim().toLowerCase();panel.innerHTML='';
+    var heading=document.createElement('div');heading.className='suggestion-heading';heading.textContent=query?'QUICK RESULTS':'RECENT SEARCHES';panel.appendChild(heading);
+    if(query){
+      var terms=query.split(/\\s+/).filter(Boolean);
+      var matches=allItems().map(function(item){
+        var title=(item.title||'').toLowerCase(),text=[item.title,item.description,(item.genres||[]).join(' '),item.year].join(' ').toLowerCase();
+        var score=terms.reduce(function(total,term){return total+(title===term?10:title.indexOf(term)===0?6:title.indexOf(term)!==-1?3:text.indexOf(term)!==-1?1:0);},0);
+        return {item:item,score:score};
+      }).filter(function(result){return result.score>0;}).sort(function(a,b){return b.score-a.score||(b.item.popularity||0)-(a.item.popularity||0);}).slice(0,6);
+      if(!matches.length){var empty=document.createElement('div');empty.className='suggestion-empty';empty.textContent='No matching anime yet. Press Enter to search the full catalog.';panel.appendChild(empty);}
+      matches.forEach(function(result){
+        var button=document.createElement('button');button.type='button';button.className='suggestion-row';button.dataset.searchItem=result.item.id;
+        var title=document.createElement('b');title.textContent=result.item.title;
+        var meta=document.createElement('small');meta.textContent=[result.item.year,(result.item.genres||[]).slice(0,2).join(' · ')].filter(Boolean).join('  /  ');
+        var icon=document.createElement('span');icon.className='suggestion-arrow';icon.textContent='↗';
+        button.appendChild(title);button.appendChild(meta);button.appendChild(icon);panel.appendChild(button);
+      });
+    }else if(recentSearches.length){
+      recentSearches.forEach(function(term){var button=document.createElement('button');button.type='button';button.className='suggestion-row recent-suggestion';button.dataset.searchQuery=term;var icon=document.createElement('span');icon.textContent='↺';var label=document.createElement('b');label.textContent=term;button.appendChild(icon);button.appendChild(label);panel.appendChild(button);});
+    }else{
+      var hint=document.createElement('div');hint.className='suggestion-empty';hint.textContent='Search anime by title, character, genre, or keyword.';panel.appendChild(hint);
+    }
+    panel.classList.remove('hidden');
+  }
+  function commitSearch(query){
+    query=String(query||'').trim();$('global-search-input').value=query;$('discover-search').value=query;
+    if(query)rememberSearch(query);setView('discover');applyDiscoverFilters();hideSearchSuggestions();
+  }
   function renderDiscover(){
     var genres={},years={};allItems().forEach(function(it){(it.genres||[]).forEach(function(g){genres[g]=true;});if(it.year)years[it.year]=true;});
     var gs=$('genre-filter'),cg=gs.value;gs.innerHTML='<option value="all">All genres</option>';
@@ -219,12 +261,25 @@
     applyDiscoverFilters();
   }
   function applyDiscoverFilters(){
-    var q=$('discover-search').value.toLowerCase().trim(),type=$('type-filter').value,genre=$('genre-filter').value,year=$('year-filter').value;
+    var q=$('discover-search').value.toLowerCase().trim(),genre=$('genre-filter').value,year=$('year-filter').value,sort=$('sort-filter').value;
+    var terms=q.split(/\\s+/).filter(Boolean);
     var items=allItems().filter(function(it){
-      var text=[it.title,it.description,(it.genres||[]).join(' ')].join(' ').toLowerCase();
-      return it.type==='Anime'&&(!q||text.indexOf(q)!==-1)&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
+      var text=[it.title,it.description,(it.genres||[]).join(' '),it.year].join(' ').toLowerCase();
+      return terms.every(function(term){return text.indexOf(term)!==-1;})&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
     });
-    $('results-count').textContent=items.length+(items.length===1?' title':' titles');fillGrid('discover-grid',items);
+    items.sort(function(a,b){
+      if(sort==='az')return a.title.localeCompare(b.title);
+      if(sort==='newest')return Number(b.year||0)-Number(a.year||0)||a.title.localeCompare(b.title);
+      if(sort==='oldest')return Number(a.year||9999)-Number(b.year||9999)||a.title.localeCompare(b.title);
+      if(sort==='relevance'&&q){
+        function score(item){var title=item.title.toLowerCase();return terms.reduce(function(total,term){return total+(title===term?10:title.indexOf(term)===0?6:title.indexOf(term)!==-1?3:0);},0);}
+        return score(b)-score(a)||(b.popularity||0)-(a.popularity||0);
+      }
+      return (b.popularity||0)-(a.popularity||0)||a.title.localeCompare(b.title);
+    });
+    lastDiscoverItems=items.slice();
+    $('results-count').textContent=items.length+(items.length===1?' title':' titles');
+    fillGrid('discover-grid',items);
   }
   function renderAnime(){
     var genres={};allItems().filter(function(x){return x.type==='Anime';}).forEach(function(x){(x.genres||[]).forEach(function(g){genres[g]=true;});});
@@ -982,6 +1037,7 @@
 
   document.querySelectorAll('[data-view]').forEach(function(button){button.addEventListener('click',function(){setView(button.dataset.view);});});
   document.addEventListener('click',function(event){
+    if(!event.target.closest('.top-actions'))hideSearchSuggestions();
     var itemButton=event.target.closest('[data-item-id]');if(itemButton){openDetail(itemButton.dataset.itemId);return;}
     var resume=event.target.closest('[data-resume-id]');if(resume){resumeHistory(resume.dataset.resumeId);return;}
     var genre=event.target.closest('[data-genre]');if(genre){$('anime-chips').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('selected',c===genre);});var g=genre.dataset.genre;fillGrid('anime-grid',allItems().filter(function(x){return x.type==='Anime'&&(g==='all'||(x.genres||[]).indexOf(g)!==-1);}));return;}
@@ -990,11 +1046,16 @@
     var close=event.target.closest('[data-close-modal]');if(close){closeModals();return;}
   });
   document.querySelectorAll('.modal-backdrop').forEach(function(backdrop){backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeModals();});});
-  $('global-search-input').addEventListener('input',function(){$('discover-search').value=this.value;setView('discover');applyDiscoverFilters();});
-  $('global-search-input').addEventListener('focus',function(){if(this.value){$('discover-search').value=this.value;setView('discover');}});
-  $('discover-search').addEventListener('input',applyDiscoverFilters);
+  $('global-search-input').addEventListener('input',function(){$('discover-search').value=this.value;setView('discover');applyDiscoverFilters();renderSearchSuggestions();});
+  $('global-search-input').addEventListener('focus',function(){if(this.value){$('discover-search').value=this.value;setView('discover');}renderSearchSuggestions();});
+  $('global-search-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();commitSearch(this.value);}else if(e.key==='Escape'){hideSearchSuggestions();}else if(e.key==='ArrowDown'){var first=$('search-suggestions').querySelector('button');if(first){e.preventDefault();first.focus();}}});
+  $('search-suggestions').addEventListener('click',function(e){var item=e.target.closest('[data-search-item]');if(item){rememberSearch($('global-search-input').value);hideSearchSuggestions();openDetail(item.dataset.searchItem);return;}var query=e.target.closest('[data-search-query]');if(query)commitSearch(query.dataset.searchQuery);});
+  $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
+  $('sort-filter').addEventListener('change',applyDiscoverFilters);
+  $('surprise-anime').addEventListener('click',function(){var pool=lastDiscoverItems.length?lastDiscoverItems:allItems();if(!pool.length){notify('No anime to choose from yet.');return;}var pick=pool[Math.floor(Math.random()*pool.length)];openDetail(pick.id);});
+  $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
   ['type-filter','genre-filter','year-filter'].forEach(function(id){$(id).addEventListener('change',applyDiscoverFilters);});
-  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';applyDiscoverFilters();});
+  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';$('sort-filter').value='popular';applyDiscoverFilters();hideSearchSuggestions();});
   $('detail-save').addEventListener('click',function(){if(activeDetail)toggleWatchlist(activeDetail.id);});
   $('detail-collection').addEventListener('change',function(){if(activeDetail&&this.value)addToCollection(activeDetail.id,this.value);this.value='';});
   $('profile-switch').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
