@@ -263,17 +263,14 @@
       var soloEpisode=item.id==='solo'?(activeSeason===0?soloSeason1Episodes.find(function(link){return link.number===index+1;}):activeSeason===1?soloSeason2Episodes.find(function(link){return link.number===index+1;}):null):null;
       var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:'';
       var action;
+      action=document.createElement('button');
+      action.type='button';
+      action.className='episode-play-link';
+      action.textContent='PLAY EPISODE';
       if(directEpisodeUrl){
-        action=document.createElement('a');
-        action.href=directEpisodeUrl;
-        action.target='_blank';
-        action.rel='noopener noreferrer';
-        action.className='episode-play-link';
-        action.textContent='PLAY EPISODE';
-      }else{
-        action=document.createElement('button');
-        action.type='button';
-        action.textContent='PLAY EPISODE';
+        action.addEventListener('click',function(){
+          window.open(directEpisodeUrl,'_blank','noopener,noreferrer');
+        });
       }
       if(!directEpisodeUrl)action.addEventListener('click',function(){
         if(item.id==='solo'){notify('No viewing source is attached to this episode yet.');return;}
@@ -301,7 +298,7 @@
       });
       actions.appendChild(action);
       var soloAlt=item.id==='solo'&&activeSeason===0?soloSeason1AltEpisodes.find(function(link){return link.number===index+1;}):null;
-      if(soloAlt){var altLink=document.createElement('a');altLink.href=soloAlt.url;altLink.target='_blank';altLink.rel='noopener noreferrer';altLink.className='episode-play-link';altLink.textContent='ALT LINK';actions.appendChild(altLink);}
+      if(soloAlt){var altLink=document.createElement('button');altLink.type='button';altLink.className='episode-play-link';altLink.textContent='ALT LINK';altLink.addEventListener('click',function(){window.open(soloAlt.url,'_blank','noopener,noreferrer');});actions.appendChild(altLink);}
       actions.appendChild(mark);
       row.appendChild(art);row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
     });
