@@ -86,6 +86,43 @@
     {id:"initial-d",title:"INITIAL D",type:'Anime',year:1998,genres:["Drama","Sports"],rating:'TV-14',description:"Explore INITIAL D, a drama, sports anime series.",poster:'',popularity:72.5,official:"https://www.justwatch.com/us/search?q=INITIAL%20D",providers:[]},
     {id:"trigun-stampede",title:"TRIGUN STAMPEDE",type:'Anime',year:2023,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore TRIGUN STAMPEDE, a action, adventure, sci-fi anime series.",poster:'',popularity:72.2,official:"https://www.justwatch.com/us/search?q=TRIGUN%20STAMPEDE",providers:[]}
   ]);
+
+  // Free-source anime additions. Provider links open the service's anime catalog;
+  // availability rotates, so these are catalog checks, not guaranteed episode links.
+  var freeTubiUrl='https://tubitv.com/category/anime';
+  var freePlutoUrl='https://pluto.tv/us/shows/category/anime/';
+  var freeAnimeAdds=[
+    {id:'ghost-in-the-shell-sac',title:'GHOST IN THE SHELL: STAND ALONE COMPLEX',year:2002,genres:['Action','Sci-Fi','Thriller'],source:'Tubi'},
+    {id:'blood-plus',title:'BLOOD+',year:2005,genres:['Action','Drama','Supernatural'],source:'Tubi'},
+    {id:'terror-in-resonance',title:'TERROR IN RESONANCE',year:2014,genres:['Drama','Mystery','Thriller'],source:'Tubi'},
+    {id:'kabaneri',title:'KABANERI OF THE IRON FORTRESS',year:2016,genres:['Action','Fantasy','Horror'],source:'Tubi'},
+    {id:'twelve-kingdoms',title:'THE TWELVE KINGDOMS',year:2002,genres:['Adventure','Fantasy'],source:'Tubi'},
+    {id:'ranma-half',title:'RANMA ½',year:1989,genres:['Action','Comedy','Romance'],source:'Tubi'},
+    {id:'dororo',title:'DORORO',year:2019,genres:['Action','Adventure','Supernatural'],source:'Pluto TV'},
+    {id:'vinland-saga',title:'VINLAND SAGA',year:2019,genres:['Action','Adventure','Drama'],source:'Pluto TV'},
+    {id:'vampire-knight',title:'VAMPIRE KNIGHT',year:2008,genres:['Drama','Fantasy','Romance'],source:'Pluto TV'},
+    {id:'speed-racer',title:'SPEED RACER',year:1967,genres:['Action','Adventure','Sports'],source:'Pluto TV'}
+  ];
+  freeAnimeAdds.forEach(function(entry){
+    if(!catalog.some(function(item){return item.id===entry.id;})){
+      catalog.push({id:entry.id,title:entry.title,type:'Anime',year:entry.year,genres:entry.genres,rating:'TV-14',
+        description:'Browse this anime in a free, ad-supported catalog. Exact seasons and episode availability can change by region and date.',
+        poster:'',popularity:70,freeSources:[{name:entry.source,url:entry.source==='Tubi'?freeTubiUrl:freePlutoUrl,mode:entry.source==='Pluto TV'?'Scheduled channel / rotating on-demand':'On-demand catalog'}]});
+    }
+  });
+  var freeSourceIds={
+    'hunter-x-hunter':['Tubi','Pluto TV'],'death-note':['Tubi','Pluto TV'],'jojo':['Tubi','Pluto TV'],
+    'naruto':['Tubi','Pluto TV'],'inuyasha':['Tubi','Pluto TV'],'sailor-moon':['Tubi'],
+    'ghost-in-the-shell-sac':['Tubi'],'blood-plus':['Tubi'],'terror-in-resonance':['Tubi'],
+    'kabaneri':['Tubi'],'twelve-kingdoms':['Tubi'],'ranma-half':['Tubi'],
+    'one-piece':['Pluto TV'],'boruto':['Pluto TV'],'dororo':['Pluto TV'],
+    'vinland-saga':['Pluto TV'],'vampire-knight':['Pluto TV'],'speed-racer':['Pluto TV']
+  };
+  catalog.forEach(function(item){
+    var names=freeSourceIds[item.id];
+    if(names&&!item.freeSources)item.freeSources=names.map(function(name){return {name:name,url:name==='Tubi'?freeTubiUrl:freePlutoUrl,mode:name==='Pluto TV'?'Scheduled channel / rotating on-demand':'On-demand catalog'};});
+  });
+
   var jjkDriveEpisodes=[{"number":1,"url":"https://drive.google.com/file/d/1-gzkX3g1uOBO7VIDZrDn3BQXOEWKWQuM/view"},{"number":2,"url":"https://drive.google.com/file/d/1lbd0WDaCAfILZh6KNvp5v7ybj4wCZNv7/view"},{"number":3,"url":"https://drive.google.com/file/d/1Pc1IS4P1XSSK8nHykEmKMI62TRE2u2ME/view"},{"number":4,"url":"https://drive.google.com/file/d/1krlsytMsDMa6oeUJdvd_vrRj8rNN7OYu/view"},{"number":5,"url":"https://drive.google.com/file/d/1nsrF9TYEmwXzmAGSTlRqKD5BsyPcKzyN/view"},{"number":6,"url":"https://drive.google.com/file/d/1NRKr-sqdVuv-Mv1UpwowHOeJykwox_AN/view"},{"number":7,"url":"https://drive.google.com/file/d/1VxzDrXKB-OPibQAHlMZTrI9A2AJZxdXS/view"},{"number":8,"url":"https://drive.google.com/file/d/1RKbzpBoFa-TXaJ0ULmPkNrXropFSM2HB/view"},{"number":9,"url":"https://drive.google.com/file/d/1jdMorrNIUXC4lCnUKmbBblkLuOK2CnPc/view"},{"number":10,"url":"https://drive.google.com/file/d/1_jXKGMXE1iMRqXVMq-xslI1NOYUHG9n8/view"},{"number":11,"url":"https://drive.google.com/file/d/1oAm5hRpWPEW_Xz-jRuGuPWFM8lc-6qU/view"},{"number":12,"url":"https://drive.google.com/file/d/1SO-Irr557UIWxf_otvxJ3DXU5ijDhIlJ/view"},{"number":13,"url":"https://drive.google.com/file/d/1cMHBLHeZIExD7ycKJ2_cKoWDmY5oHupM/view"},{"number":14,"url":"https://drive.google.com/file/d/1eQhWkAF289v_6VI7SZ2agXJE-gr8rWeU/view"},{"number":15,"url":"https://drive.google.com/file/d/1PxEnaR4-pIjRAuU6eqY6h8bTK2j-CPiZ/view"},{"number":16,"url":"https://drive.google.com/file/d/1wtM1epoqmGLA1NEz6p_CowoVwUV-tdd3/view"},{"number":17,"url":"https://drive.google.com/file/d/1mviA7Ss3_WP06Cfi9qm0yLvcBDiMTTf_/view"},{"number":18,"url":"https://drive.google.com/file/d/1LFiA_fR4pJRt5VS7CVkT_KlYoRqnU7E9/view"},{"number":19,"url":"https://drive.google.com/file/d/1TGuJlLasdJ44Q0p23vQKpq4IjvjWkXds/view"},{"number":20,"url":"https://drive.google.com/file/d/1cWzGlGX3fLSGYKIb3w280cv6aHyI7ZHj/view"},{"number":21,"url":"https://drive.google.com/file/d/1TNmN3GcPtG5Nh8agqLLybWdlXWmV4YAI/view"},{"number":22,"url":"https://drive.google.com/file/d/1hGsLPV2HVo30uxZYvIkVoWf5VcvL-Zy6/view"},{"number":23,"url":"https://drive.google.com/file/d/1r0bYF72DZ_jLTIOZUPn0Uk-pxraVoy71/view"}];
   var soloSeason1Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-1-english-dub.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-2-english.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-3-english-dub.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-4-english-dub.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-5-english-dub.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-7-english-dub.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-8-english-dub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-9-english-dub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-10-english-dub.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-11-english-dub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-12-english-dub.html'}];
   var soloSeason2Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-1-eng.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-2-eng-sub.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-3-english-subbed.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-4-english.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-5-eng.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-7-eng.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-8-english-sub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-9-eng-sub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/03/solo-leveling-season-2-episode-10-english.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/10/solo-leveling-season-2-episode-11-eng-sub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-12-english.html'},{number:13,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-13-english.html'}];
@@ -201,13 +238,14 @@
     $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').onerror=function(){this.style.display='none';};$('detail-image').onload=function(){this.style.display='';};
     $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  ANIMORA TITLE PAGE';$('detail-title').textContent=item.title;
     var detailCopy=item.description||'Add details for this title in your personal catalog.';
-    if(item.providers&&item.providers.length){detailCopy+='\n\nUS viewing sources checked November 10, 2026: '+item.providers.join(', ')+'. Availability, seasons, and audio can vary by plan; confirm on the provider page.';}
-    else if(item.official){detailCopy+='\n\nNo US subscription source was confirmed in our current check. Use the legal availability search to see current options.';}
+    if(item.freeSources&&item.freeSources.length){detailCopy+='\n\nFREE SOURCES TO CHECK: '+item.freeSources.map(function(source){return source.name+' ('+source.mode+')';}).join(', ')+'. Free catalogs rotate; this opens the service catalog, so confirm the title is currently available.';}
+    else if(item.providers&&item.providers.length){detailCopy+='\n\nPreviously listed providers are not being used as free sources. Check only the free catalogs linked in ANIMORA.';}
+    else if(item.official){detailCopy+='\n\nNo free source is confirmed for this title yet. It is not marked as free-to-watch.';}
     $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
-    $('detail-watch').textContent=item.id==='jjk'?'CHOOSE GOOGLE DRIVE EPISODE ↓':item.id==='solo'?'GO TO EPISODES ↓':(item.id==='naruto'||item.id==='fmab')?'OPEN OFFICIAL STREAM ↗':item.streamUrl||sessionStreams[item.id]?'PLAY IN ANIMORA':item.official?'FIND LEGAL STREAMS ↗':'SOURCE NOT ADDED';
-    $('detail-watch').disabled=item.id==='jjk'?false:!item.official&&!item.streamUrl&&!sessionStreams[item.id];
-    $('detail-watch').onclick=function(){if(item.id==='jjk'||item.id==='solo'){$('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});return;}var url=item.streamUrl||sessionStreams[item.id];if(url){playMedia(item,url,'');return;}if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('Add a source you are authorized to use in your personal catalog.');};
+    $('detail-watch').textContent=item.id==='jjk'?'CHOOSE GOOGLE DRIVE EPISODE ↓':item.id==='solo'?'GO TO EPISODES ↓':item.freeSources&&item.freeSources.length?'OPEN FREE SOURCE ↗':(item.id==='naruto'||item.id==='fmab')?'OPEN SOURCE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY IN ANIMORA':item.official?'CHECK SOURCE ↗':'SOURCE NOT ADDED';
+    $('detail-watch').disabled=item.id==='jjk'?false:!item.freeSources?.length&& !item.official&&!item.streamUrl&&!sessionStreams[item.id];
+    $('detail-watch').onclick=function(){if(item.id==='jjk'||item.id==='solo'){$('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});return;}if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}var url=item.streamUrl||sessionStreams[item.id];if(url){playMedia(item,url,'');return;}if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('No free source is listed for this title yet.');};
     updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
     renderDetailSeasons(item);openModal('detail-modal');
   }
