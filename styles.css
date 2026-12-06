@@ -225,3 +225,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Anime-only edition: keep the shared shell, hide non-anime destinations. */
 #movies-view,#series-view,#live-view,#sports-view,#calendar-view{display:none!important}
 #movies-view.active,#series-view.active,#live-view.active,#sports-view.active,#calendar-view.active{display:none!important}
+
+/* ANIMORA identity refresh */
+.brand{padding:0 5px 34px;gap:0}
+.brand-logo{display:block;width:178px;height:auto;max-width:100%}
+.mobile-brand{display:none;align-items:center}
+.mobile-brand img{display:block;width:132px;height:auto}
+.footer-brand{display:inline-flex;align-items:center}
+.footer-brand img{display:block;width:112px;height:auto}
+.brand-mark{display:none}
+.brand-name{display:none}
+@media(max-width:760px){
+  .mobile-brand{display:flex}
+  .mobile-brand img{width:126px}
+}
