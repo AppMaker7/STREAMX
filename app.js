@@ -88,7 +88,15 @@
     {id:"beyblade",title:"BEYBLADE",type:'Anime',year:2001,genres:["Action","Adventure","Sports"],rating:'TV-14',description:"Explore BEYBLADE, a action, adventure, sports anime series.",poster:'',popularity:72.7,official:''},
     {id:"doraemon",title:"DORAEMON",type:'Anime',year:1979,genres:["Comedy","Family","Sci-Fi"],rating:'TV-14',description:"Explore DORAEMON, a comedy, family, sci-fi anime series.",poster:'',popularity:72.6,official:''},
     {id:"initial-d",title:"INITIAL D",type:'Anime',year:1998,genres:["Drama","Sports"],rating:'TV-14',description:"Explore INITIAL D, a drama, sports anime series.",poster:'',popularity:72.5,official:''},
-    {id:"trigun-stampede",title:"TRIGUN STAMPEDE",type:'Anime',year:2023,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore TRIGUN STAMPEDE, a action, adventure, sci-fi anime series.",poster:'',popularity:72.2,official:''}
+    {id:"trigun-stampede",title:"TRIGUN STAMPEDE",type:'Anime',year:2023,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore TRIGUN STAMPEDE, a action, adventure, sci-fi anime series.",poster:'',popularity:72.2,official:''},
+    {id:"one-punch-man",title:"ONE-PUNCH MAN",type:'Anime',year:2015,genres:["Action","Comedy","Superhero"],rating:"TV-14",description:"Saitama becomes a hero for fun and searches for an opponent who can challenge him. Pluto TV announced this series as a free English-dub offering.",poster:'',popularity:95,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced free English-dub availability.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"kenichi",title:"KENICHI: THE MIGHTIEST DISCIPLE",type:'Anime',year:2006,genres:["Action","Comedy","Martial Arts"],rating:"TV-14",description:"A bullied student trains under a group of eccentric martial-arts masters. Pluto TV announced this series as a free English-dub offering.",poster:'',popularity:83,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced free English-dub availability.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"vinland-saga",title:"VINLAND SAGA",type:'Anime',year:2019,genres:["Action","Adventure","Drama"],rating:"TV-14",description:"A young warrior is shaped by conflict and a search for purpose. Pluto TV announced English-dubbed and subtitled availability.",poster:'',popularity:94,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced English-dubbed and subtitled availability.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"dororo",title:"DORORO",type:'Anime',year:2019,genres:["Action","Adventure","Supernatural"],rating:"TV-14",description:"A young warrior travels with a child thief while reclaiming what was taken from him. Pluto TV announced English-dubbed and subtitled availability.",poster:'',popularity:86,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced English-dubbed and subtitled availability.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"inuyashiki",title:"INUYASHIKI: LAST HERO",type:'Anime',year:2017,genres:["Action","Drama","Sci-Fi"],rating:"TV-MA",description:"An ordinary man receives extraordinary abilities and faces a life-changing choice. Pluto TV announced this title in its free anime expansion; confirm the audio track in the listing.",poster:'',popularity:77,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced free streaming availability; confirm audio track.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"kabaneri",title:"KABANERI OF THE IRON FORTRESS",type:'Anime',year:2016,genres:["Action","Horror","Fantasy"],rating:"TV-14",description:"Survivors travel between fortified stations in a world threatened by dangerous creatures. Pluto TV announced this title in its free anime expansion; confirm the audio track in the listing.",poster:'',popularity:79,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced free streaming availability; confirm audio track.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"zom-100",title:"ZOM 100: BUCKET LIST OF THE DEAD",type:'Anime',year:2023,genres:["Comedy","Horror","Supernatural"],rating:"TV-14",description:"A young office worker rediscovers life after a zombie outbreak changes everything. Pluto TV announced broader English-dub access.",poster:'',popularity:85,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced broader English-dub access.",url:'https://pluto.tv/us/shows/category/anime/'}]},
+    {id:"captain-tsubasa",title:"CAPTAIN TSUBASA",type:'Anime',year:2018,genres:["Sports","Drama"],rating:"TV-Y7",description:"A young football player pursues his dream of reaching the top of the sport. Pluto TV announced broader English-dub access.",poster:'',popularity:80,freeSources:[{name:'Pluto TV Anime',mode:"Pluto TV announced broader English-dub access.",url:'https://pluto.tv/us/shows/category/anime/'}]}
   ]);
 
   // Free-source anime additions. Provider links open the service's anime catalog;
@@ -330,7 +338,7 @@
       .then(function(data){
         episodeMetadataCache[item.id]=data||[];
         episodeMetadataCache[item.id+'_loading']=false;
-        if(data&&data.length>4&&item.seasons){
+        if(data&&data.length>0){
           var grouped={};data.forEach(function(ep){var sn=Number(ep.season)||1;(grouped[sn]||(grouped[sn]=[])).push(ep);});
           var seasonKeys=Object.keys(grouped).sort(function(a,b){return Number(a)-Number(b);});
           if(seasonKeys.length){item.seasons=seasonKeys.map(function(sn){return {name:'Season '+sn, tvmazeSeason:Number(sn), episodes:grouped[sn].map(function(ep){return ep.name||('Episode '+ep.number);})};});}
@@ -372,7 +380,10 @@
   }
   function renderDetailSeasons(item){
     var wrap=$('detail-season-area');wrap.innerHTML='';
-    if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>Episode guide</h3><p class="fine-print">This anime is in the catalog. Its episode guide and authorized viewing source have not been connected yet.</p>';return;}
+    if(!item.seasons||!item.seasons.length){
+      wrap.innerHTML='<h3>Episode guide</h3><p class="fine-print">Loading the complete season and episode guide when metadata is available. Playback links are shown only when an authorized episode URL is verified.</p>';
+      loadEpisodeMetadata(item);return;
+    }
     loadEpisodeMetadata(item);
     var episodeData=episodeMetadataCache[item.id]||[];
     var heading=document.createElement('h3');heading.textContent='Seasons & episodes';
