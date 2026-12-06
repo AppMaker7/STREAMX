@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="STREAMX — your personal media hub.">
+  <meta name="description" content="STREAMX — your personal anime library, episode guide, and watchlist.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
-  <title>STREAMX</title>
+  <title>STREAMX — Anime</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,16 +18,15 @@
 <div class="app-shell">
   <aside class="sidebar" aria-label="Main navigation">
     <button class="brand" data-view="home" aria-label="STREAMX home"><span class="brand-mark">S<span>X</span></span><span class="brand-name">STREAM<span>X</span></span></button>
-    <div class="nav-label">DISCOVER</div>
+    <div class="nav-label">ANIME LIBRARY</div>
     <nav class="main-nav">
       <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
       <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span></button>
       <button class="nav-item" data-view="anime"><span class="nav-icon">✦</span><span>Anime</span></button>
-      <button class="nav-item" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
-      <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>Series & VOD</span></button>
+      
       
       <button class="nav-item" data-view="mylist"><span class="nav-icon">♡</span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
-      <button class="nav-item" data-view="sports"><span class="nav-icon">◈</span><span>Sports Center</span></button>
+      
     </nav>
     <div class="sidebar-bottom">
       <div class="nav-label">YOUR SPACE</div>
@@ -39,7 +38,7 @@
   <main class="main-area">
     <header class="topbar">
       <div class="mobile-brand">STREAM<span>X</span></div>
-      <div class="page-heading"><span class="eyebrow">YOUR PERSONAL MEDIA SPACE</span><h1 id="page-title">Home</h1></div>
+      <div class="page-heading"><span class="eyebrow">YOUR ANIME SPACE</span><h1 id="page-title">Home</h1></div>
       <div class="top-actions">
         <label class="global-search" for="global-search-input"><span>⌕</span><input id="global-search-input" type="search" placeholder="Search titles, genres…" autocomplete="off"><kbd>/</kbd></label>
         <button class="icon-button" id="open-profile" aria-label="Open profiles"><span class="avatar avatar-small" id="top-avatar">S</span></button>
@@ -51,7 +50,7 @@
         <img class="hero-image" id="hero-image" src="https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29" alt="Jujutsu Kaisen artwork" fetchpriority="high">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <div class="hero-meta"><span class="live-dot"></span><span>STREAMX FEATURED</span><span class="meta-divider"></span><span id="hero-kind">ANIME SERIES</span></div>
+          <div class="hero-meta"><span class="live-dot"></span><span>ANIME FEATURED</span><span class="meta-divider"></span><span id="hero-kind">ANIME SERIES</span></div>
           <h2 id="hero-title">JUJUTSU KAISEN</h2>
           <p id="hero-description">Discover your next favorite and build your personal watchlist.</p>
           <div class="hero-buttons"><button class="btn btn-light" id="hero-details">VIEW TITLE <span>↗</span></button><button class="btn btn-ghost" id="hero-add">＋ MY LIST</button></div>
@@ -71,10 +70,10 @@
     </section>
 
     <section class="view" id="discover-view">
-      <div class="page-intro"><div><span class="eyebrow">FIND YOUR NEXT FAVORITE</span><h2>Explore the library</h2><p>Search titles, narrow by genre, and open a title for its seasons, episodes, and official viewing options.</p></div></div>
+      <div class="page-intro"><div><span class="eyebrow">FIND YOUR NEXT FAVORITE</span><h2>Explore anime</h2><p>Search anime by title or genre, then open a series for seasons, episodes, and viewing options.</p></div></div>
       <div class="filter-bar">
-        <label class="filter-search" for="discover-search"><span>⌕</span><input id="discover-search" type="search" placeholder="Search everything…"></label>
-        <select id="type-filter" aria-label="Filter by type"><option value="all">All types</option><option value="Anime">Anime</option><option value="Movie">Movies</option><option value="Series">Series</option></select>
+        <label class="filter-search" for="discover-search"><span>⌕</span><input id="discover-search" type="search" placeholder="Search anime…"></label>
+        <select id="type-filter" aria-label="Content type" hidden><option value="Anime" selected>Anime</option></select>
         <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
         <select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select>
         <button class="btn btn-outline btn-small" id="clear-filters">CLEAR</button>
@@ -84,9 +83,9 @@
     </section>
 
     <section class="view" id="anime-view">
-      <div class="category-hero anime-category"><div><span class="eyebrow">ANIMATION, EVERY MOOD</span><h2>Anime universe</h2><p>Discover series, browse seasons, and keep your watch history together.</p></div><span class="category-mark">アニメ</span></div>
+      <div class="category-hero anime-category"><div><span class="eyebrow">ANIMATION, EVERY MOOD</span><h2>Anime library</h2><p>Browse anime, explore seasons, and keep your watch history together.</p></div><span class="category-mark">アニメ</span></div>
       <div class="chip-row" id="anime-chips"><button class="chip selected" data-genre="all">ALL ANIME</button></div>
-      <div class="section-heading standalone"><div><span class="eyebrow">FEATURED COLLECTION</span><h2>Anime to explore</h2></div></div>
+      <div class="section-heading standalone"><div><span class="eyebrow">FEATURED COLLECTION</span><h2>Explore anime</h2></div></div>
       <div class="poster-grid" id="anime-grid"></div>
     </section>
 
@@ -113,10 +112,10 @@
     </section>
 
     <section class="view" id="mylist-view">
-      <div class="page-intro"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2><p>Your saved titles and personal collections stay with this browser profile.</p></div><button class="btn btn-outline" id="new-collection">＋ NEW COLLECTION</button></div>
+      <div class="page-intro"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2><p>Your saved anime and personal collections stay with this browser profile.</p></div><button class="btn btn-outline" id="new-collection">＋ NEW COLLECTION</button></div>
       <div class="collection-tabs" id="collection-tabs"><button class="collection-tab selected" data-collection="all">ALL SAVED</button></div>
       <div class="poster-grid" id="mylist-grid"></div>
-      <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small><button class="btn btn-light" data-view="discover">EXPLORE TITLES</button></div>
+      <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small><button class="btn btn-light" data-view="anime">EXPLORE ANIME</button></div>
     </section>
 
     <section class="view removed-feature" id="live-view">
