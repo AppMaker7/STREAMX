@@ -69,10 +69,11 @@
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
     document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
+    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
     $('page-title').textContent=labels[view];
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
-    if(view==='movies')renderByType('movies-grid','Movie');if(view==='series')renderByType('series-grid','Series');
+    if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
+    if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
     if(view==='mylist')renderMyList();if(view==='live')renderChannels();if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
@@ -489,8 +490,10 @@
   function savePlaylistLibrary(){try{localStorage.setItem(PLAYLIST_STORAGE_KEY,JSON.stringify(playlistSources.map(function(s){return {id:s.id,name:s.name,url:s.url||'',text:s.text||''};})));}catch(e){notify('Playlist could not be saved. The playlist may be too large for browser storage.');}}
   function restorePlaylistLibrary(){try{var saved=JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY)||'[]');if(!Array.isArray(saved))return;saved.forEach(function(s){if(!s||!s.text)return;var entries=parseM3U(s.text,s.id||uid('source'),s.name||'Saved playlist');if(!entries.length)return;var source={id:s.id||entries[0].sourceId,name:s.name||'Saved playlist',url:s.url||'',count:entries.length,text:s.text};playlistSources.push(source);channels=channels.concat(entries);});}catch(e){notify('A saved playlist could not be restored. Re-import it in Settings.');}}
   function addPlaylistSource(name,url,text){
-    var id=uid('source'),entries=parseM3U(text,id,name);if(!entries.length)throw new Error('No channel entries were found in that M3U file.');
-    playlistSources.push({id:id,name:name,url:url,count:entries.length,text:text});channels=channels.concat(entries);savePlaylistLibrary();renderChannels();renderSourceManager();renderHome();notify('Loaded '+entries.length+' channels from '+name+'.');
+    var id=uid('source'),entries=parseM3U(text,id,name);if(!entries.length)throw new Error('No playlist entries were found in that M3U file.');
+    playlistSources.push({id:id,name:name,url:url,count:entries.length,text:text});channels=channels.concat(entries);savePlaylistLibrary();renderChannels();renderSourceManager();renderHome();renderPlaylistVod('movie');renderPlaylistVod('series');
+    var liveCount=entries.filter(function(x){return playlistEntryKind(x)==='live';}).length,vodCount=entries.length-liveCount;
+    notify('Loaded '+entries.length+' entries · '+liveCount+' live · '+vodCount+' VOD.');
   }
   async function loadPlaylistUrl(url){
     if(!/^https?:\/\//i.test(url)){notify('Enter a valid http or https playlist URL.');return;}
@@ -503,20 +506,50 @@
       var pill=document.createElement('div');pill.className='source-pill';var label=document.createElement('span');label.textContent=source.name+' · '+source.count+' channels';
       var remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE';remove.addEventListener('click',function(){
         channels=channels.filter(function(c){return c.sourceId!==source.id;});playlistSources=playlistSources.filter(function(s){return s.id!==source.id;});savePlaylistLibrary();
-        if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}if($('stat-sources'))$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();
+        if(selectedChannel&&selectedChannel.sourceId===source.id){stopLive();selectedChannel=null;}if($('stat-sources'))$('stat-sources').textContent=playlistSources.length;renderChannels();renderSourceManager();renderHome();renderPlaylistVod('movie');renderPlaylistVod('series');
       });
       pill.appendChild(label);pill.appendChild(remove);el.appendChild(pill);
     });
   }
+  function playlistEntryKind(entry){
+    var group=String(entry.group||'').toLowerCase(),name=String(entry.name||'').toLowerCase(),url=String(entry.url||'').toLowerCase();
+    if(group.indexOf('movie')!==-1||group.indexOf('film')!==-1)return 'movie';
+    if(group.indexOf('anime')!==-1)return 'series';
+    if(group.indexOf('series')!==-1||group.indexOf('show')!==-1||name.indexOf('s01e')!==-1||name.indexOf('s02e')!==-1||name.indexOf('episode ')!==-1||name.indexOf('ep ')!==-1)return 'series';
+    if(['.mp4','.mkv','.avi','.mov','.webm','.m4v'].some(function(ext){return url.indexOf(ext)!==-1;}))return 'movie';
+    return 'live';
+  }
+  function playlistVodItems(kind){
+    return channels.filter(function(entry){return playlistEntryKind(entry)===kind;});
+  }
+  function renderPlaylistVod(kind){
+    var isSeries=kind==='series',items=playlistVodItems(kind),search=$(isSeries?'playlist-series-search':'playlist-movie-search'),list=$(isSeries?'playlist-series-list':'playlist-movie-list'),count=$(isSeries?'playlist-series-count':'playlist-movie-count');
+    if(!list||!search||!count)return;
+    var query=search.value.toLowerCase().trim(),visible=items.filter(function(item){return !query||(item.name+' '+item.group+' '+item.tvgName).toLowerCase().indexOf(query)!==-1;});
+    count.textContent=items.length+(isSeries?' episodes':' titles');list.innerHTML='';
+    if(!visible.length){
+      var empty=document.createElement('div');empty.className='empty-state compact';var b=document.createElement('b');b.textContent=items.length?'No matches':'No playlist '+(isSeries?'episodes':'movies')+' yet';var small=document.createElement('small');small.textContent=items.length?'Try another search.':'Import an authorized playlist with '+(isSeries?'series or anime':'movie')+' VOD entries.';empty.appendChild(b);empty.appendChild(small);list.appendChild(empty);return;
+    }
+    visible.slice(0,250).forEach(function(item){
+      var row=document.createElement('div');row.className='vod-row';
+      var art=document.createElement('span');art.className='vod-art';if(item.logo){var image=document.createElement('img');image.src=item.logo;image.alt='';image.loading='lazy';image.onerror=function(){image.remove();};art.appendChild(image);}else{art.textContent=isSeries?'S':'▶';}
+      var info=document.createElement('span');info.className='vod-info';var title=document.createElement('b');title.textContent=item.name;var meta=document.createElement('small');meta.textContent=[item.group||'Playlist VOD',item.sourceName||'Connected source'].join(' · ');info.appendChild(title);info.appendChild(meta);
+      var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN STREAMX';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
+      row.appendChild(art);row.appendChild(info);row.appendChild(play);list.appendChild(row);
+    });
+    if(visible.length>250){var limit=document.createElement('p');limit.className='fine-print';limit.textContent='Showing the first 250 matches. Narrow your search to find more.';list.appendChild(limit);}
+  }
   function renderChannels(){
-    $('channel-total').textContent=channels.length+' channel'+(channels.length===1?'':'s');
-    var groups={};channels.forEach(function(c){groups[c.group||'Other']=true;});
+    var liveChannels=channels.filter(function(c){return playlistEntryKind(c)==='live';});
+    $('channel-total').textContent=liveChannels.length+' live channels · '+playlistVodItems('movie').length+' movies · '+playlistVodItems('series').length+' episodes';
+    var groups={};liveChannels.forEach(function(c){groups[c.group||'Other']=true;});
     var cats=$('channel-categories');cats.innerHTML='';var all=document.createElement('button');all.className='chip'+(selectedChannelCategory==='all'?' selected':'');all.dataset.channelCategory='all';all.textContent='ALL';cats.appendChild(all);
     Object.keys(groups).sort().forEach(function(g){var b=document.createElement('button');b.className='chip'+(selectedChannelCategory===g?' selected':'');b.dataset.channelCategory=g;b.textContent=g.toUpperCase();cats.appendChild(b);});
-    var q=$('channel-search').value.toLowerCase().trim(),rows=channels.filter(function(c){return(selectedChannelCategory==='all'||c.group===selectedChannelCategory)&&(!q||c.name.toLowerCase().indexOf(q)!==-1);});
+    var q=$('channel-search').value.toLowerCase().trim(),rows=liveChannels.filter(function(c){return(selectedChannelCategory==='all'||c.group===selectedChannelCategory)&&(!q||c.name.toLowerCase().indexOf(q)!==-1);});
     var list=$('channel-list');list.innerHTML='';
     if(!rows.length){
-      list.innerHTML='<div class="empty-state"><span class="empty-symbol">◉</span><b>'+(channels.length?'No channels match':'No channels connected')+'</b><small>'+(channels.length?'Try another category or search.':'Import an M3U/M3U8 playlist you are authorized to use.')+'</small><button class="btn btn-light" id="empty-live-import">IMPORT M3U</button></div>';
+      var message=channels.length?'No live channels match. Your playlist may contain VOD entries only.':'No channels connected';
+      list.innerHTML='<div class="empty-state"><span class="empty-symbol">◉</span><b>'+message+'</b><small>'+(channels.length?'Open Movies or Series & VOD to browse imported videos.':'Import an authorized M3U playlist to build your guide.')+'</small><button class="btn btn-light" id="empty-live-import">IMPORT M3U</button></div>';
       var btn=$('empty-live-import');if(btn)btn.addEventListener('click',importPlaylistFile);return;
     }
     rows.forEach(function(c,index){
@@ -652,6 +685,8 @@
   $('sports-refresh').addEventListener('click',function(){loadSportsEvents(sportsActive,true);});
   document.querySelectorAll('[data-sport]').forEach(function(button){button.addEventListener('click',function(){loadSportsEvents(button.dataset.sport,true);});});
   $('channel-refresh').addEventListener('click',renderChannels);$('channel-search').addEventListener('input',renderChannels);
+  $('playlist-movie-search').addEventListener('input',function(){renderPlaylistVod('movie');});
+  $('playlist-series-search').addEventListener('input',function(){renderPlaylistVod('series');});
   $('empty-live-import').addEventListener('click',importPlaylistFile);
   $('add-playlist-url').addEventListener('click',function(){var url=$('playlist-url').value.trim();if(url)loadPlaylistUrl(url);else notify('Enter a playlist URL first.');});
   $('playlist-file').addEventListener('change',function(e){
