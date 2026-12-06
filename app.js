@@ -344,7 +344,7 @@
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:exactEpisodeUrl?'FREE · Exact episode link on Pluto TV':item.id==='naruto'?'Episode '+(index+1)+' · No exact free link verified yet':item.id==='fmab'?'English dub · Existing episode source':item.id==='solo'?(activeSeason===1?'English Dub · Season 2':'English Dub · Season 1'):'Episode entry · Exact free source not verified';
+      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='jjk'?'Your supplied episode link':item.id==='one-piece'?'Existing episode catalog entry':exactEpisodeUrl?'FREE · Exact episode link on Pluto TV':item.id==='naruto'?'Episode '+(index+1)+' · No exact free link verified yet':item.id==='fmab'?'English dub · Existing episode source':item.id==='solo'?(activeSeason===1?'English Dub · Season 2':'English Dub · Season 1'):'Episode entry · Exact free source not verified';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
@@ -360,7 +360,7 @@
         action.addEventListener('click',function(){
           window.open(directEpisodeUrl,'_blank','noopener,noreferrer');
         });
-      } else if(item.id!=='jjk'&&item.id!=='solo'&&item.id!=='fmab'&&item.id!=='naruto'){
+      } else if(item.id!=='jjk'&&item.id!=='solo'&&item.id!=='fmab'&&item.id!=='naruto'&&item.id!=='one-piece'){
         action.disabled=true;action.textContent='FREE LINK NOT VERIFIED';
       }
       if(!directEpisodeUrl)action.addEventListener('click',function(){
