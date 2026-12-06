@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206-animora-navlift-1">
+  <link rel="stylesheet" href="styles.css?v=20261206-animora-search-v2">
 </head>
 <body>
 <div class="app-shell">
@@ -41,6 +41,7 @@
       <div class="page-heading"><span class="eyebrow">YOUR ANIME SPACE</span><h1 id="page-title">Home</h1></div>
       <div class="top-actions">
         <label class="global-search" for="global-search-input"><span>⌕</span><input id="global-search-input" type="search" placeholder="Search titles, genres…" autocomplete="off"><kbd>/</kbd></label>
+        <div class="search-suggestions hidden" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
         <button class="icon-button" id="open-profile" aria-label="Open profiles"><span class="avatar avatar-small" id="top-avatar">S</span></button>
       </div>
     </header>
@@ -76,6 +77,8 @@
         <select id="type-filter" aria-label="Content type" hidden><option value="Anime" selected>Anime</option></select>
         <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
         <select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select>
+        <select id="sort-filter" aria-label="Sort anime"><option value="popular">Most popular</option><option value="relevance">Best match</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">A to Z</option></select>
+        <button class="btn btn-outline btn-small" id="surprise-anime">SURPRISE ME</button>
         <button class="btn btn-outline btn-small" id="clear-filters">CLEAR</button>
       </div>
       <div class="results-line"><span id="results-count">0 titles</span><span>SELECT A TITLE FOR DETAILS</span></div>
@@ -243,7 +246,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261206-more-episode-links-6" defer></script>
+<script src="app.js?v=20261206-animora-search-v2" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
