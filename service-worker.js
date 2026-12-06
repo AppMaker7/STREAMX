@@ -1,5 +1,5 @@
-const CACHE_NAME = "streamx-shell-playlist-1";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261205-playlist-1", "./app.js?v=20261205-playlist-1", "./manifest.json"];
+const CACHE_NAME = "streamx-shell-mega-1";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261205-mega-1", "./app.js?v=20261205-mega-1", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
