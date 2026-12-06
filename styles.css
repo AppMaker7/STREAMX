@@ -43,3 +43,19 @@ body.large-controls button,body.large-controls input,body.large-controls select{
 .vod-info small{color:var(--muted,#9a9a9a);font-size:11px}
 .vod-row .btn{flex:0 0 auto;min-height:42px}
 @media(max-width:620px){.vod-row{gap:9px;padding:9px}.vod-art{flex-basis:42px;width:42px;height:42px}.vod-info b{font-size:12px}.vod-row .btn{padding:0 9px;font-size:10px}}
+
+/* Full-width XMLTV guide */
+.epg-guide-panel{margin-top:28px;padding:22px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;background:rgba(255,255,255,.02)}
+.epg-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.epg-guide-row{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;text-align:left;color:inherit;background:rgba(255,255,255,.025);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;cursor:pointer}
+.epg-guide-row:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
+.epg-guide-logo{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.08);font-size:12px;font-weight:800}
+.epg-guide-logo img{width:100%;height:100%;object-fit:contain}
+.epg-guide-info{display:grid;gap:5px;flex:1;min-width:0}
+.epg-guide-info b,.epg-guide-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.epg-guide-info b{font-size:13px}
+.epg-guide-info small{color:var(--muted,#999);font-size:11px}
+.epg-guide-info .epg-next{opacity:.72}
+.epg-progress{height:3px;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.12)}
+.epg-progress i{display:block;height:100%;background:var(--accent,#e8d44b)}
+@media(max-width:760px){.epg-guide-grid{grid-template-columns:1fr}.epg-guide-panel{padding:14px}}
