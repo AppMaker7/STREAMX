@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-playlist-1">
+  <link rel="stylesheet" href="styles.css?v=20261205-mega-1">
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,8 @@
       <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span></button>
       <button class="nav-item" data-view="anime"><span class="nav-icon">✦</span><span>Anime</span></button>
       <button class="nav-item" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
+      <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>Series & VOD</span></button>
+      <button class="nav-item" data-view="live"><span class="nav-icon">◉</span><span>Live TV</span></button>
       <button class="nav-item" data-view="mylist"><span class="nav-icon">♡</span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
       <button class="nav-item" data-view="sports"><span class="nav-icon">◈</span><span>Sports Center</span></button>
     </nav>
@@ -91,11 +93,23 @@
     <section class="view" id="movies-view">
       <div class="category-hero movie-category"><div><span class="eyebrow">MOVIE NIGHT STARTS HERE</span><h2>Movies</h2><p>Build a watchlist of the films you want to see next.</p></div><span class="category-mark">FILM</span></div>
       <div class="poster-grid" id="movies-grid"></div>
+      <section class="content-section playlist-vod-section">
+        <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist movies</h2></div><span class="vod-count" id="playlist-movie-count">0 titles</span></div>
+        <label class="vod-search-label" for="playlist-movie-search">SEARCH YOUR MOVIES</label>
+        <input class="vod-search" id="playlist-movie-search" type="search" placeholder="Search imported movie titles…">
+        <div class="vod-list" id="playlist-movie-list"><div class="empty-state compact"><b>No playlist movies yet</b><small>Import an authorized playlist with VOD entries in Settings or Live TV.</small></div></div>
+      </section>
     </section>
 
     <section class="view" id="series-view">
       <div class="category-hero series-category"><div><span class="eyebrow">ONE MORE EPISODE</span><h2>Series</h2><p>Keep your shows, seasons, and episode progress organized.</p></div><span class="category-mark">S01</span></div>
       <div class="poster-grid" id="series-grid"></div>
+      <section class="content-section playlist-vod-section">
+        <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist series & anime</h2></div><span class="vod-count" id="playlist-series-count">0 episodes</span></div>
+        <label class="vod-search-label" for="playlist-series-search">SEARCH YOUR EPISODES</label>
+        <input class="vod-search" id="playlist-series-search" type="search" placeholder="Search show, season, or episode…">
+        <div class="vod-list" id="playlist-series-list"><div class="empty-state compact"><b>No playlist episodes yet</b><small>Import an authorized playlist with series or anime VOD entries.</small></div></div>
+      </section>
     </section>
 
     <section class="view" id="mylist-view">
@@ -213,7 +227,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261205-player-2" defer></script>
+<script src="app.js?v=20261205-mega-1" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
