@@ -655,7 +655,7 @@
     notify(added?added+' Solo Leveling episode file(s) ready in STREAMX.':'No matching MP4 files found. Name files with Ep-1, Ep-2, etc.');
   });
   $('fullscreen-live').addEventListener('click',function(){var video=$('live-video');if(video.requestFullscreen)video.requestFullscreen();else notify('Fullscreen is not available in this browser.');});
-  $('media-fullscreen').addEventListener('click',function(){var stage=document.querySelector('#player-modal .modal-video');if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen();return;}if(stage&&stage.requestFullscreen){stage.requestFullscreen().catch(function(){ $('player-modal').classList.add('video-only'); });}else{$('player-modal').classList.add('video-only');}});
+  $('media-fullscreen').addEventListener('click',function(){$('player-modal').classList.add('video-only');});
   $('video-only-exit').addEventListener('click',function(){$('player-modal').classList.remove('video-only');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();});
   document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)$('player-modal').classList.remove('video-only');});
   $('party-button').addEventListener('click',toggleParty);
