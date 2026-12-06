@@ -331,8 +331,135 @@
       .then(function(payloads){var events=payloads.reduce(function(all,data){return all.concat(data.events||[]);},[]);if(category==='COLLEGE')events=events.filter(function(ev){return /college|ncaa|university/i.test(ev.strLeague||'');});sportsCache[category]={events:events,time:Date.now()};renderSportEvents(events,category);$('sports-updated').textContent='UPDATED '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});})
       .catch(function(){$('sports-events').innerHTML='<div class="empty-state compact"><b>Sports feed unavailable</b><small>The public provider may be rate-limited or blocking this browser request. Try again later.</small></div>';});
   }
+
+  var nflTeams=[
+    {id:'22',abbr:'ARI',name:'Arizona Cardinals'},{id:'1',abbr:'ATL',name:'Atlanta Falcons'},{id:'33',abbr:'BAL',name:'Baltimore Ravens'},{id:'2',abbr:'BUF',name:'Buffalo Bills'},
+    {id:'29',abbr:'CAR',name:'Carolina Panthers'},{id:'3',abbr:'CHI',name:'Chicago Bears'},{id:'4',abbr:'CIN',name:'Cincinnati Bengals'},{id:'5',abbr:'CLE',name:'Cleveland Browns'},
+    {id:'6',abbr:'DAL',name:'Dallas Cowboys'},{id:'7',abbr:'DEN',name:'Denver Broncos'},{id:'8',abbr:'DET',name:'Detroit Lions'},{id:'9',abbr:'GB',name:'Green Bay Packers'},
+    {id:'34',abbr:'HOU',name:'Houston Texans'},{id:'11',abbr:'IND',name:'Indianapolis Colts'},{id:'30',abbr:'JAX',name:'Jacksonville Jaguars'},{id:'12',abbr:'KC',name:'Kansas City Chiefs'},
+    {id:'13',abbr:'LV',name:'Las Vegas Raiders'},{id:'24',abbr:'LAC',name:'Los Angeles Chargers'},{id:'14',abbr:'LAR',name:'Los Angeles Rams'},{id:'15',abbr:'MIA',name:'Miami Dolphins'},
+    {id:'16',abbr:'MIN',name:'Minnesota Vikings'},{id:'17',abbr:'NE',name:'New England Patriots'},{id:'18',abbr:'NO',name:'New Orleans Saints'},{id:'19',abbr:'NYG',name:'New York Giants'},
+    {id:'20',abbr:'NYJ',name:'New York Jets'},{id:'21',abbr:'PHI',name:'Philadelphia Eagles'},{id:'23',abbr:'PIT',name:'Pittsburgh Steelers'},{id:'25',abbr:'SF',name:'San Francisco 49ers'},
+    {id:'26',abbr:'SEA',name:'Seattle Seahawks'},{id:'27',abbr:'TB',name:'Tampa Bay Buccaneers'},{id:'10',abbr:'TEN',name:'Tennessee Titans'},{id:'28',abbr:'WSH',name:'Washington Commanders'}
+  ];
+  var nflPlayers=[],nflPlayersLoading=false,nflPlayerFilter='ALL',nflPlayerSearch='';
+  function loadNflPlayers(force){
+    if(nflPlayersLoading)return;
+    if(nflPlayers.length&&!force){renderNflPlayers();return;}
+    nflPlayersLoading=true;
+    var wrap=$('nfl-player-grid'),count=$('nfl-player-count');
+    if(wrap)wrap.innerHTML='<div class="empty-state compact"><b>Loading all 32 NFL rosters…</b><small>Player photos and roster information are coming in.</small></div>';
+    if(count)count.textContent='LOADING PLAYER DIRECTORY';
+    var all=[],failed=0,index=0;
+    function worker(){
+      if(index>=nflTeams.length)return Promise.resolve();
+      var team=nflTeams[index++];
+      return fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/'+team.id+'/roster?limit=500')
+        .then(function(res){if(!res.ok)throw new Error('Roster unavailable');return res.json();})
+        .then(function(data){
+          var groups=Array.isArray(data.athletes)?data.athletes:[];
+          groups.forEach(function(group){
+            var list=Array.isArray(group.items)?group.items:(Array.isArray(group.athletes)?group.athletes:[]);
+            list.forEach(function(a){
+              var id=String(a.id||a.uid||'');if(!id)return;
+              var pos=a.position||{},status=a.status||{};
+              all.push({id:id,name:a.fullName||a.displayName||a.shortName||'NFL Player',team:team.name,abbr:team.abbr,teamId:team.id,jersey:a.jersey||'',position:pos.abbreviation||group.position||'NFL',positionName:pos.name||group.position||'Player',status:status.name||status.type||'',age:a.age||'',experience:a.experience&&a.experience.years!=null?a.experience.years:'',college:a.college&&a.college.name||a.college||'',headshot:(a.headshot&&a.headshot.href)||a.headshot||('https://a.espncdn.com/i/headshots/nfl/players/full/'+id+'.png'),href:'https://www.espn.com/nfl/player/_/id/'+id});
+            });
+          });
+        }).catch(function(){failed++;}).then(worker);
+    }
+    Promise.all(Array.from({length:5},worker)).then(function(){
+      var seen=Object.create(null);
+      nflPlayers=all.filter(function(p){if(seen[p.id])return false;seen[p.id]=true;return true;}).sort(function(a,b){return a.name.localeCompare(b.name);});
+      nflPlayersLoading=false;renderNflPlayers();
+      if(failed)notify('Loaded '+nflPlayers.length+' players. '+failed+' team roster(s) could not be reached.');
+      else if(!nflPlayers.length)notify('The NFL roster feed returned no players. Try refreshing.');
+    });
+  }
+  function renderNflPlayers(){
+    var wrap=$('nfl-player-grid'),count=$('nfl-player-count');if(!wrap)return;
+    var q=nflPlayerSearch.trim().toLowerCase();
+    var list=nflPlayers.filter(function(p){
+      var teamOk=nflPlayerFilter==='ALL'||p.abbr===nflPlayerFilter;
+      var searchOk=!q||[p.name,p.team,p.position,p.positionName,p.college].join(' ').toLowerCase().indexOf(q)>=0;
+      return teamOk&&searchOk;
+    });
+    if(count)count.textContent=list.length.toLocaleString()+' PLAYERS · '+(nflPlayers.length.toLocaleString())+' IN DIRECTORY';
+    wrap.innerHTML='';
+    if(!list.length){wrap.innerHTML='<div class="empty-state compact"><b>No players found</b><small>Try another name or team.</small></div>';return;}
+    var frag=document.createDocumentFragment();
+    list.forEach(function(p){
+      var card=document.createElement('button');card.type='button';card.className='nfl-player-card';card.dataset.nflPlayer=p.id;
+      var art=document.createElement('span');art.className='nfl-player-photo';
+      var initials=document.createElement('span');initials.className='nfl-player-initials';initials.textContent=p.name.split(/\s+/).map(function(v){return v[0]||'';}).join('').slice(0,2).toUpperCase();art.appendChild(initials);
+      var img=document.createElement('img');img.src=p.headshot;img.alt=p.name+' player photo';img.loading='lazy';img.decoding='async';img.onerror=function(){img.remove();};img.onload=function(){initials.style.display='none';};art.appendChild(img);
+      var meta=document.createElement('span');meta.className='nfl-player-meta';
+      var name=document.createElement('b');name.textContent=p.name;
+      var details=document.createElement('small');details.textContent=(p.position||'NFL')+' · '+p.team;
+      var jersey=document.createElement('span');jersey.className='nfl-player-jersey';jersey.textContent=p.jersey?'#'+p.jersey:'VIEW PLAYER';
+      meta.appendChild(name);meta.appendChild(details);card.appendChild(art);card.appendChild(meta);card.appendChild(jersey);frag.appendChild(card);
+    });
+    wrap.appendChild(frag);
+  }
+  function collectNflStats(payload){
+    var rows=[],seen=Object.create(null);
+    function add(label,value,group){
+      if(value===undefined||value===null||value==='')return;
+      var textValue=typeof value==='object'?(value.displayValue||value.value||''):value;
+      if(textValue===undefined||textValue===null||textValue==='')return;
+      var key=(group||'')+'|'+label+'|'+String(textValue);if(seen[key])return;seen[key]=true;
+      rows.push({label:label||'Stat',value:String(textValue),group:group||'SEASON'});
+    }
+    function walk(node,group,depth){
+      if(!node||typeof node!=='object'||depth>9)return;
+      if(Array.isArray(node)){node.slice(0,120).forEach(function(v){walk(v,group,depth+1);});return;}
+      var localGroup=node.displayName||node.name||node.abbreviation||group||'SEASON';
+      if(Array.isArray(node.stats)){
+        node.stats.forEach(function(st){if(st&&typeof st==='object')add(st.displayName||st.name||st.abbreviation,st.displayValue!==undefined?st.displayValue:st.value,localGroup);});
+      }
+      if(Array.isArray(node.categories))node.categories.forEach(function(cat){walk(cat,cat.displayName||cat.name||localGroup,depth+1);});
+      ['statistics','splits','leaders','events','seasonTypes','categories','items','athletes'].forEach(function(k){if(node[k]&&node[k]!==node.stats&&node[k]!==node.categories)walk(node[k],localGroup,depth+1);});
+    }
+    walk(payload,'SEASON',0);
+    return rows.slice(0,36);
+  }
+  function openNflPlayer(id){
+    var p=nflPlayers.find(function(player){return player.id===String(id);});if(!p)return;
+    var modal=$('nfl-player-modal');if(!modal)return;
+    $('nfl-player-name').textContent=p.name;
+    $('nfl-player-subtitle').textContent=p.team+' · '+p.positionName+' ('+p.position+')'+(p.jersey?' · #'+p.jersey:'');
+    $('nfl-player-team').textContent=p.team;
+    $('nfl-player-status').textContent=[p.status,p.age?'Age '+p.age:'',p.experience!==''?p.experience+' yrs experience':'',p.college].filter(Boolean).join(' · ')||'NFL roster';
+    var photo=$('nfl-player-detail-photo');photo.src=p.headshot;photo.alt=p.name+' player photo';photo.onerror=function(){photo.style.display='none';};photo.onload=function(){photo.style.display='block';};
+    $('nfl-player-stats').innerHTML='<div class="empty-state compact"><b>Loading player stats…</b><small>Fetching this season’s recorded performance and game log.</small></div>';
+    $('nfl-player-espn').href=p.href;modal.classList.remove('hidden');document.body.style.overflow='hidden';
+    var year=new Date().getFullYear();
+    var base='https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/'+p.id+'/';
+    Promise.allSettled([
+      fetch(base+'overview?region=us&lang=en&contentorigin=espn').then(function(r){if(!r.ok)throw new Error('Overview unavailable');return r.json();}),
+      fetch(base+'gamelog?region=us&lang=en&contentorigin=espn').then(function(r){if(!r.ok)throw new Error('Game log unavailable');return r.json();})
+    ]).then(function(results){
+      if(!$('nfl-player-modal')||$('nfl-player-modal').classList.contains('hidden')||$('nfl-player-name').textContent!==p.name)return;
+      var rows=[];
+      results.forEach(function(result){if(result.status==='fulfilled')rows=rows.concat(collectNflStats(result.value));});
+      var unique=[],seen=Object.create(null);rows.forEach(function(row){var k=row.group+'|'+row.label+'|'+row.value;if(!seen[k]){seen[k]=true;unique.push(row);}});
+      var target=$('nfl-player-stats');target.innerHTML='';
+      if(unique.length){
+        var heading=document.createElement('h4');heading.textContent='RECORDED PLAYER STATS';target.appendChild(heading);
+        var grid=document.createElement('div');grid.className='nfl-stat-grid';
+        unique.slice(0,24).forEach(function(row){var cell=document.createElement('div');cell.className='nfl-stat-cell';var val=document.createElement('b');val.textContent=row.value;var label=document.createElement('small');label.textContent=row.label;cell.appendChild(val);cell.appendChild(label);grid.appendChild(cell);});
+        target.appendChild(grid);
+      }else{
+        var empty=document.createElement('div');empty.className='empty-state compact';var b=document.createElement('b');b.textContent='No season stats posted yet';var small=document.createElement('small');small.textContent='This player’s ESPN profile is available, but this feed has not returned a stat line for the current season or position.';empty.appendChild(b);empty.appendChild(small);target.appendChild(empty);
+      }
+      if(results.every(function(r){return r.status==='rejected';})){var err=document.createElement('p');err.className='fine-print';err.textContent='The stats provider could not be reached. Try opening the player profile or refresh later.';target.appendChild(err);}
+    });
+  }
+  function closeNflPlayer(){var modal=$('nfl-player-modal');if(modal)modal.classList.add('hidden');document.body.style.overflow='';}
+
   function renderSports(){
     renderFantasyRoster();
+    if(!nflPlayers.length&&!nflPlayersLoading)loadNflPlayers(false);
     if(!$('fantasy-format').dataset.ready){$('fantasy-format').dataset.ready='1';$('fantasy-format').value=localStorage.getItem('streamx-fantasy-format')||'ppr';}
     if(!$('fantasy-alerts-enabled').dataset.ready){$('fantasy-alerts-enabled').dataset.ready='1';$('fantasy-alerts-enabled').checked=localStorage.getItem('streamx-fantasy-alerts')!=='off';}
     loadSportsEvents(sportsActive,false);
@@ -748,6 +875,14 @@
   $('fantasy-test-alert').addEventListener('click',function(){var p=fantasyRoster[0]||{name:'Fantasy player'};showFantasyAlert(p.name,p.name+' gained 1 yard — sample preview only.',false);});
   $('fantasy-alert-dismiss').addEventListener('click',function(){$('fantasy-alert-overlay').classList.add('hidden');clearTimeout(fantasyAlertTimer);});
   $('sports-refresh').addEventListener('click',function(){loadSportsEvents(sportsActive,true);});
+  $('nfl-player-search').addEventListener('input',function(){nflPlayerSearch=this.value;renderNflPlayers();});
+  $('nfl-team-filter').addEventListener('change',function(){nflPlayerFilter=this.value;renderNflPlayers();});
+  $('nfl-player-refresh').addEventListener('click',function(){nflPlayers=[];loadNflPlayers(true);});
+  $('nfl-player-grid').addEventListener('click',function(e){var card=e.target.closest('[data-nfl-player]');if(card)openNflPlayer(card.dataset.nflPlayer);});
+  $('nfl-player-close').addEventListener('click',closeNflPlayer);
+  $('nfl-player-modal').addEventListener('click',function(e){if(e.target===$('nfl-player-modal'))closeNflPlayer();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('nfl-player-modal')&&!$('nfl-player-modal').classList.contains('hidden'))closeNflPlayer();});
+
   document.querySelectorAll('[data-sport]').forEach(function(button){button.addEventListener('click',function(){loadSportsEvents(button.dataset.sport,true);});});
   $('channel-refresh').addEventListener('click',renderChannels);$('channel-search').addEventListener('input',renderChannels);
   $('playlist-movie-search').addEventListener('input',function(){renderPlaylistVod('movie');});
