@@ -1,7 +1,7 @@
 {
   "name": "STREAMX",
   "short_name": "STREAMX",
-  "description": "Your personal media hub",
+  "description": "Live TV, movies, series, anime, and your connected media sources",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
