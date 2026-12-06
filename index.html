@@ -25,7 +25,7 @@
       <button class="nav-item" data-view="anime"><span class="nav-icon">✦</span><span>Anime</span></button>
       <button class="nav-item" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
       <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>Series & VOD</span></button>
-      <button class="nav-item" data-view="live"><span class="nav-icon">◉</span><span>Live TV</span></button>
+      
       <button class="nav-item" data-view="mylist"><span class="nav-icon">♡</span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
       <button class="nav-item" data-view="sports"><span class="nav-icon">◈</span><span>Sports Center</span></button>
     </nav>
@@ -53,7 +53,7 @@
         <div class="hero-content">
           <div class="hero-meta"><span class="live-dot"></span><span>STREAMX FEATURED</span><span class="meta-divider"></span><span id="hero-kind">ANIME SERIES</span></div>
           <h2 id="hero-title">JUJUTSU KAISEN</h2>
-          <p id="hero-description">Discover your next favorite. Build your library, connect your own sources, and keep watching.</p>
+          <p id="hero-description">Discover your next favorite and build your personal watchlist.</p>
           <div class="hero-buttons"><button class="btn btn-light" id="hero-details">VIEW TITLE <span>↗</span></button><button class="btn btn-ghost" id="hero-add">＋ MY LIST</button></div>
         </div>
         <div class="hero-index"><span>FEATURED</span><b>01</b><i></i><small>04</small></div>
@@ -93,7 +93,7 @@
     <section class="view" id="movies-view">
       <div class="category-hero movie-category"><div><span class="eyebrow">MOVIE NIGHT STARTS HERE</span><h2>Movies</h2><p>Build a watchlist of the films you want to see next.</p></div><span class="category-mark">FILM</span></div>
       <div class="poster-grid" id="movies-grid"></div>
-      <section class="content-section playlist-vod-section">
+      <section class="content-section playlist-vod-section removed-feature">
         <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist movies</h2></div><span class="vod-count" id="playlist-movie-count">0 titles</span></div>
         <label class="vod-search-label" for="playlist-movie-search">SEARCH YOUR MOVIES</label>
         <input class="vod-search" id="playlist-movie-search" type="search" placeholder="Search imported movie titles…">
@@ -119,7 +119,7 @@
       <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small><button class="btn btn-light" data-view="discover">EXPLORE TITLES</button></div>
     </section>
 
-    <section class="view" id="live-view">
+    <section class="view removed-feature" id="live-view">
       <div class="page-intro"><div><span class="eyebrow">YOUR AUTHORIZED CHANNELS</span><h2>Live TV</h2><p>Import an M3U/M3U8 playlist you are authorized to use. STREAMX does not provide channels or paid subscriptions.</p></div><button class="btn btn-light" id="live-import">＋ IMPORT PLAYLIST</button></div>
       <div class="live-layout">
         <div class="channel-panel">
@@ -190,12 +190,12 @@
     </section>
 
     <section class="view" id="settings-view">
-      <div class="page-intro"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2><p>Manage profiles, personal content, playback sources, and device preferences.</p></div></div>
+      <div class="page-intro"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2><p>Manage profiles, personal content, and device preferences.</p></div></div>
       <div class="settings-grid">
         <div class="settings-card"><span class="eyebrow">PROFILES</span><h3>Who's watching?</h3><p>Create separate profiles with their own lists and viewing history.</p><div id="settings-profiles" class="settings-profile-list"></div><button class="btn btn-outline" id="add-profile">＋ ADD PROFILE</button></div>
-        <div class="settings-card"><span class="eyebrow">PLAYBACK SOURCES</span><h3>Connect your media</h3><p>Load a local M3U/M3U8 file or a playlist URL from a provider you are authorized to use. Playlist data stays in this page session.</p><div class="file-actions"><button class="btn btn-light" id="settings-import">IMPORT M3U / M3U8</button><label class="source-url-label" for="playlist-url">PLAYLIST URL</label><input id="playlist-url" type="url" placeholder="https://provider.example/playlist.m3u"><button class="btn btn-outline" id="add-playlist-url">LOAD URL</button></div><p class="fine-print">Some servers block browser access (CORS). Do not paste private login credentials into public pages.</p></div>
+        <div class="settings-card removed-feature"><span class="eyebrow">PLAYBACK SOURCES</span><h3>Connect your media</h3><p>Load a local M3U/M3U8 file or a playlist URL from a provider you are authorized to use. Playlist data stays in this page session.</p><div class="file-actions"><button class="btn btn-light" id="settings-import">IMPORT M3U / M3U8</button><label class="source-url-label" for="playlist-url">PLAYLIST URL</label><input id="playlist-url" type="url" placeholder="https://provider.example/playlist.m3u"><button class="btn btn-outline" id="add-playlist-url">LOAD URL</button></div><p class="fine-print">Some servers block browser access (CORS). Do not paste private login credentials into public pages.</p></div>
         <div class="settings-card"><span class="eyebrow">YOUR CATALOG</span><h3>Personal titles</h3><p>Add titles to your profile, including a stream URL you are authorized to use. Custom titles are stored only in this browser.</p><button class="btn btn-outline" id="add-custom-title">＋ ADD A TITLE</button><button class="btn btn-outline" id="export-data">EXPORT PROFILE DATA</button></div>
-        <div class="settings-card"><span class="eyebrow">DEVICE & ACCESSIBILITY</span><h3>Playback preferences</h3><div class="setting-row"><div><b>Reduce motion</b><small>Use calmer transitions throughout STREAMX.</small></div><input type="checkbox" id="reduce-motion"></div><div class="setting-row"><div><b>Large controls</b><small>Increase touch target sizes for TV and remote navigation.</small></div><input type="checkbox" id="large-controls"></div><p class="fine-print">STREAMX is a browser app. Video formats, captions, and audio tracks depend on your playlist and device browser.</p></div>
+        <div class="settings-card"><span class="eyebrow">DEVICE & ACCESSIBILITY</span><h3>Playback preferences</h3><div class="setting-row"><div><b>Reduce motion</b><small>Use calmer transitions throughout STREAMX.</small></div><input type="checkbox" id="reduce-motion"></div><div class="setting-row"><div><b>Large controls</b><small>Increase touch target sizes for TV and remote navigation.</small></div><input type="checkbox" id="large-controls"></div><p class="fine-print">STREAMX is a browser app. Video formats, captions, and audio tracks depend on the source and device browser.</p></div>
         <div class="settings-card full-width"><span class="eyebrow">WHAT'S LOCAL</span><h3>Your data and this build</h3><p>Profiles, lists, calendar reminders, and watch history are stored in this browser. They do not automatically sync to another device. This static version has no account server, payment system, cross-device watch party service, or offline downloads.</p><button class="btn btn-outline" id="clear-profile-data">CLEAR THIS PROFILE'S DATA</button></div>
       </div>
     </section>
