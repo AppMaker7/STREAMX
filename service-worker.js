@@ -1,5 +1,5 @@
-const CACHE_NAME = "streamx-shell-premium-ui-1";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-premium-ui-1", "./app.js?v=20261206-solo-season2-dub", "./manifest.json"];
+const CACHE_NAME = "streamx-shell-episode-buttons-1";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-premium-ui-1", "./app.js?v=20261206-episode-buttons-1", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
