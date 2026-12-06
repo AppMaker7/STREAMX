@@ -20,7 +20,7 @@
     {id:'bleach',title:'BLEACH',type:'Anime',year:2004,genres:['Action','Adventure','Supernatural'],rating:'TV-14',description:'Ichigo Kurosaki gains the powers of a Soul Reaper and is pulled into battles that cross the worlds of the living and the dead.',poster:'',official:'',popularity:93,seasons:[{name:'Original Series',episodes:['Agent of the Shinigami','Soul Society','Arrancar','The Lost Substitute']},{name:'Thousand-Year Blood War',episodes:['The Blood Warfare','The Separation','The Conflict']}]},
     {id:'demon-slayer',title:'DEMON SLAYER',type:'Anime',year:2019,genres:['Action','Fantasy'],rating:'TV-14',description:'Tanjiro joins the Demon Slayer Corps and searches for a way to help his sister while protecting others from demons.',poster:'https://image.tmdb.org/t/p/original/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg',official:'',popularity:90,seasons:[{name:'Season 1',episodes:['Final Selection','Asakusa','Tsuzumi Mansion','Natagumo Mountain']},{name:'Mugen Train',episodes:['Mugen Train Arc']},{name:'Entertainment District',episodes:['Entertainment District Arc']}]},
     {id:'fmab',title:'FULLMETAL ALCHEMIST: BROTHERHOOD',type:'Anime',year:2009,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Edward and Alphonse Elric search for the Philosopher’s Stone after a forbidden alchemy experiment changes their lives. English dub. 64 episodes.',poster:'https://d2gpx7np84fwh1.cloudfront.net/external/hls-mh.ondemandkorea.com/prod/season_None/season_posters/en-landscape-fullmetal-alchemist-brotherhood_0e50614e.jpg?width=1920',official:'https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub',popularity:89,seasons:[{name:'English Dub · 64 Episodes',episodes:Array.from({length:64},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}]},
-    {id:'naruto',title:'NARUTO',type:'Anime',year:2002,genres:['Action','Adventure'],rating:'TV-14',description:'The original Naruto series. Open the Roku listing to check playback options; Roku playback opens outside STREAMX, which does not host or embed the video.',poster:'https://naruto-official.com/special/anime_gallery/anime-gallery1.webp',official:'https://app.roku.com/watch/c2b7d71fe3e45a4ab40e80d3efbae50d',popularity:88,seasons:[{name:'All 220 Episodes',episodes:Array.from({length:220},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+    {id:'naruto',title:'NARUTO',type:'Anime',year:2002,genres:['Action','Adventure'],rating:'TV-14',description:'The original Naruto series. Open the Roku listing to check playback options; Roku playback opens outside ANIMORA, which does not host or embed the video.',poster:'https://naruto-official.com/special/anime_gallery/anime-gallery1.webp',official:'https://app.roku.com/watch/c2b7d71fe3e45a4ab40e80d3efbae50d',popularity:88,seasons:[{name:'All 220 Episodes',episodes:Array.from({length:220},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
 
     {id:'boruto',title:'BORUTO: NARUTO NEXT GENERATIONS',type:'Anime',year:2017,genres:['Action','Adventure'],rating:'TV-14',description:'Boruto Uzumaki and the next generation of shinobi take on new missions and challenges.',poster:'',official:'',popularity:83,seasons:[{name:'Episodes 001–293',episodes:Array.from({length:293},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
     {id:'pokemon',title:'POKÉMON',type:'Anime',year:1997,genres:['Adventure','Comedy','Fantasy'],rating:'TV-Y7',description:'Ash, Pikachu, and their friends travel across regions, meet Pokémon, and take on new challenges.',poster:'',official:'',popularity:82,seasons:[{name:'Original Series · 276 Episodes',episodes:Array.from({length:276},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
@@ -41,6 +41,89 @@
     {id:'planet-earth',title:'PLANET EARTH',type:'Series',year:2006,genres:['Documentary','Nature'],rating:'TV-G',description:'A documentary journey through remarkable habitats and the wildlife that lives in them.',poster:'https://occ-0-3012-33.1.nflxso.net/dnm/api/v6/MgXQGyNr1xbI8tJSYiMWv5kXg5g/AAAABVqksNlrFE78D5yFKX4t1oWnBWHEZ7yVvV0FKV3mnGjlUszLEkeCJM9ek5vyk_zdfxRdi3lCl8bftr6BGSM6xqDViKHk8PnGgxc_e6opuNHl20MpvgHHYn7QFQ.jpg?r=3c5',popularity:78,seasons:[{name:'Season 1',episodes:['From Pole to Pole','Mountains','Fresh Water']}]}
   ];
 
+
+  // Expanded anime catalog: 79 additional titles. Sources are added only when authorized viewing options are available.
+  catalog = catalog.concat([
+    {id:"my-hero-academia",title:"MY HERO ACADEMIA",type:'Anime',year:2016,genres:["Action","Adventure","Superhero"],rating:'TV-14',description:"Explore MY HERO ACADEMIA, a action, adventure, superhero anime series.",poster:'',popularity:80},
+    {id:"black-clover",title:"BLACK CLOVER",type:'Anime',year:2017,genres:["Action","Fantasy"],rating:'TV-14',description:"Explore BLACK CLOVER, a action, fantasy anime series.",poster:'',popularity:79.9},
+    {id:"one-punch-man",title:"ONE-PUNCH MAN",type:'Anime',year:2015,genres:["Action","Comedy","Superhero"],rating:'TV-14',description:"Explore ONE-PUNCH MAN, a action, comedy, superhero anime series.",poster:'',popularity:79.8},
+    {id:"mob-psycho-100",title:"MOB PSYCHO 100",type:'Anime',year:2016,genres:["Action","Comedy","Supernatural"],rating:'TV-14',description:"Explore MOB PSYCHO 100, a action, comedy, supernatural anime series.",poster:'',popularity:79.7},
+    {id:"dr-stone",title:"DR. STONE",type:'Anime',year:2019,genres:["Adventure","Sci-Fi"],rating:'TV-14',description:"Explore DR. STONE, a adventure, sci-fi anime series.",poster:'',popularity:79.6},
+    {id:"kaiju-no-8",title:"KAIJU NO. 8",type:'Anime',year:2024,genres:["Action","Sci-Fi"],rating:'TV-14',description:"Explore KAIJU NO. 8, a action, sci-fi anime series.",poster:'',popularity:79.5},
+    {id:"wind-breaker",title:"WIND BREAKER",type:'Anime',year:2024,genres:["Action","School"],rating:'TV-14',description:"Explore WIND BREAKER, a action, school anime series.",poster:'',popularity:79.4},
+    {id:"mashle",title:"MASHLE: MAGIC AND MUSCLES",type:'Anime',year:2023,genres:["Action","Comedy","Fantasy"],rating:'TV-14',description:"Explore MASHLE: MAGIC AND MUSCLES, a action, comedy, fantasy anime series.",poster:'',popularity:79.3},
+    {id:"blue-exorcist",title:"BLUE EXORCIST",type:'Anime',year:2011,genres:["Action","Fantasy","Supernatural"],rating:'TV-14',description:"Explore BLUE EXORCIST, a action, fantasy, supernatural anime series.",poster:'',popularity:79.2},
+    {id:"noragami",title:"NORAGAMI",type:'Anime',year:2014,genres:["Action","Fantasy","Supernatural"],rating:'TV-14',description:"Explore NORAGAMI, a action, fantasy, supernatural anime series.",poster:'',popularity:79.1},
+    {id:"soul-eater",title:"SOUL EATER",type:'Anime',year:2008,genres:["Action","Fantasy"],rating:'TV-14',description:"Explore SOUL EATER, a action, fantasy anime series.",poster:'',popularity:79},
+    {id:"fire-force",title:"FIRE FORCE",type:'Anime',year:2019,genres:["Action","Sci-Fi","Supernatural"],rating:'TV-14',description:"Explore FIRE FORCE, a action, sci-fi, supernatural anime series.",poster:'',popularity:78.9},
+    {id:"bungo-stray-dogs",title:"BUNGO STRAY DOGS",type:'Anime',year:2016,genres:["Action","Mystery","Supernatural"],rating:'TV-14',description:"Explore BUNGO STRAY DOGS, a action, mystery, supernatural anime series.",poster:'',popularity:78.8},
+    {id:"world-trigger",title:"WORLD TRIGGER",type:'Anime',year:2014,genres:["Action","Sci-Fi"],rating:'TV-14',description:"Explore WORLD TRIGGER, a action, sci-fi anime series.",poster:'',popularity:78.7},
+    {id:"assassination-classroom",title:"ASSASSINATION CLASSROOM",type:'Anime',year:2015,genres:["Action","Comedy","School"],rating:'TV-14',description:"Explore ASSASSINATION CLASSROOM, a action, comedy, school anime series.",poster:'',popularity:78.6},
+    {id:"promised-neverland",title:"THE PROMISED NEVERLAND",type:'Anime',year:2019,genres:["Mystery","Thriller","Fantasy"],rating:'TV-14',description:"Explore THE PROMISED NEVERLAND, a mystery, thriller, fantasy anime series.",poster:'',popularity:78.5},
+    {id:"tower-of-god",title:"TOWER OF GOD",type:'Anime',year:2020,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore TOWER OF GOD, a action, adventure, fantasy anime series.",poster:'',popularity:78.4},
+    {id:"god-of-high-school",title:"THE GOD OF HIGH SCHOOL",type:'Anime',year:2020,genres:["Action","Fantasy","Martial Arts"],rating:'TV-14',description:"Explore THE GOD OF HIGH SCHOOL, a action, fantasy, martial arts anime series.",poster:'',popularity:78.3},
+    {id:"d-gray-man",title:"D.GRAY-MAN",type:'Anime',year:2006,genres:["Action","Fantasy","Supernatural"],rating:'TV-14',description:"Explore D.GRAY-MAN, a action, fantasy, supernatural anime series.",poster:'',popularity:78.2},
+    {id:"fairy-tail",title:"FAIRY TAIL",type:'Anime',year:2009,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore FAIRY TAIL, a action, adventure, fantasy anime series.",poster:'',popularity:78.1},
+    {id:"magi",title:"MAGI: THE LABYRINTH OF MAGIC",type:'Anime',year:2012,genres:["Adventure","Fantasy"],rating:'TV-14',description:"Explore MAGI: THE LABYRINTH OF MAGIC, a adventure, fantasy anime series.",poster:'',popularity:78},
+    {id:"yona-of-dawn",title:"YONA OF THE DAWN",type:'Anime',year:2014,genres:["Adventure","Fantasy","Drama"],rating:'TV-14',description:"Explore YONA OF THE DAWN, a adventure, fantasy, drama anime series.",poster:'',popularity:77.9},
+    {id:"ranking-of-kings",title:"RANKING OF KINGS",type:'Anime',year:2021,genres:["Adventure","Fantasy","Drama"],rating:'TV-14',description:"Explore RANKING OF KINGS, a adventure, fantasy, drama anime series.",poster:'',popularity:77.8},
+    {id:"delicious-in-dungeon",title:"DELICIOUS IN DUNGEON",type:'Anime',year:2024,genres:["Adventure","Comedy","Fantasy"],rating:'TV-14',description:"Explore DELICIOUS IN DUNGEON, a adventure, comedy, fantasy anime series.",poster:'',popularity:77.7},
+    {id:"rezero",title:"RE:ZERO - STARTING LIFE IN ANOTHER WORLD",type:'Anime',year:2016,genres:["Adventure","Drama","Fantasy"],rating:'TV-14',description:"Explore RE:ZERO - STARTING LIFE IN ANOTHER WORLD, a adventure, drama, fantasy anime series.",poster:'',popularity:77.6},
+    {id:"slime",title:"THAT TIME I GOT REINCARNATED AS A SLIME",type:'Anime',year:2018,genres:["Adventure","Comedy","Fantasy"],rating:'TV-14',description:"Explore THAT TIME I GOT REINCARNATED AS A SLIME, a adventure, comedy, fantasy anime series.",poster:'',popularity:77.5},
+    {id:"sao",title:"SWORD ART ONLINE",type:'Anime',year:2012,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore SWORD ART ONLINE, a action, adventure, sci-fi anime series.",poster:'',popularity:77.4},
+    {id:"log-horizon",title:"LOG HORIZON",type:'Anime',year:2013,genres:["Adventure","Fantasy","Sci-Fi"],rating:'TV-14',description:"Explore LOG HORIZON, a adventure, fantasy, sci-fi anime series.",poster:'',popularity:77.3},
+    {id:"shield-hero",title:"THE RISING OF THE SHIELD HERO",type:'Anime',year:2019,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore THE RISING OF THE SHIELD HERO, a action, adventure, fantasy anime series.",poster:'',popularity:77.2},
+    {id:"ancient-magus-bride",title:"THE ANCIENT MAGUS' BRIDE",type:'Anime',year:2017,genres:["Fantasy","Drama","Supernatural"],rating:'TV-14',description:"Explore THE ANCIENT MAGUS' BRIDE, a fantasy, drama, supernatural anime series.",poster:'',popularity:77.1},
+    {id:"to-your-eternity",title:"TO YOUR ETERNITY",type:'Anime',year:2021,genres:["Adventure","Drama","Fantasy"],rating:'TV-14',description:"Explore TO YOUR ETERNITY, a adventure, drama, fantasy anime series.",poster:'',popularity:77},
+    {id:"faraway-paladin",title:"THE FARAWAY PALADIN",type:'Anime',year:2021,genres:["Adventure","Fantasy"],rating:'TV-14',description:"Explore THE FARAWAY PALADIN, a adventure, fantasy anime series.",poster:'',popularity:76.9},
+    {id:"case-study-vanitas",title:"THE CASE STUDY OF VANITAS",type:'Anime',year:2021,genres:["Fantasy","Mystery","Supernatural"],rating:'TV-14',description:"Explore THE CASE STUDY OF VANITAS, a fantasy, mystery, supernatural anime series.",poster:'',popularity:76.8},
+    {id:"apothecary-diaries",title:"THE APOTHECARY DIARIES",type:'Anime',year:2023,genres:["Drama","Mystery"],rating:'TV-14',description:"Explore THE APOTHECARY DIARIES, a drama, mystery anime series.",poster:'',popularity:76.7},
+    {id:"link-click",title:"LINK CLICK",type:'Anime',year:2021,genres:["Drama","Mystery","Supernatural"],rating:'TV-14',description:"Explore LINK CLICK, a drama, mystery, supernatural anime series.",poster:'',popularity:76.6},
+    {id:"erased",title:"ERASED",type:'Anime',year:2016,genres:["Drama","Mystery","Thriller"],rating:'TV-14',description:"Explore ERASED, a drama, mystery, thriller anime series.",poster:'',popularity:76.5},
+    {id:"steins-gate",title:"STEINS;GATE",type:'Anime',year:2011,genres:["Drama","Sci-Fi","Thriller"],rating:'TV-14',description:"Explore STEINS;GATE, a drama, sci-fi, thriller anime series.",poster:'',popularity:76.4},
+    {id:"hyouka",title:"HYOUKA",type:'Anime',year:2012,genres:["Mystery","School","Slice of Life"],rating:'TV-14',description:"Explore HYOUKA, a mystery, school, slice of life anime series.",poster:'',popularity:76.3},
+    {id:"moriarty-patriot",title:"MORIARTY THE PATRIOT",type:'Anime',year:2020,genres:["Drama","Mystery"],rating:'TV-14',description:"Explore MORIARTY THE PATRIOT, a drama, mystery anime series.",poster:'',popularity:76.2},
+    {id:"detective-conan",title:"DETECTIVE CONAN",type:'Anime',year:1996,genres:["Adventure","Mystery"],rating:'TV-14',description:"Explore DETECTIVE CONAN, a adventure, mystery anime series.",poster:'',popularity:76.1},
+    {id:"classroom-elite",title:"CLASSROOM OF THE ELITE",type:'Anime',year:2017,genres:["Drama","Mystery","School"],rating:'TV-14',description:"Explore CLASSROOM OF THE ELITE, a drama, mystery, school anime series.",poster:'',popularity:76},
+    {id:"tomodachi-game",title:"TOMODACHI GAME",type:'Anime',year:2022,genres:["Drama","Mystery","Thriller"],rating:'TV-14',description:"Explore TOMODACHI GAME, a drama, mystery, thriller anime series.",poster:'',popularity:75.9},
+    {id:"spy-family",title:"SPY X FAMILY",type:'Anime',year:2022,genres:["Action","Comedy","Family"],rating:'TV-14',description:"Explore SPY X FAMILY, a action, comedy, family anime series.",poster:'',popularity:75.8},
+    {id:"kaguya-sama",title:"KAGUYA-SAMA: LOVE IS WAR",type:'Anime',year:2019,genres:["Comedy","Romance","School"],rating:'TV-14',description:"Explore KAGUYA-SAMA: LOVE IS WAR, a comedy, romance, school anime series.",poster:'',popularity:75.7},
+    {id:"komi-cant-communicate",title:"KOMI CAN'T COMMUNICATE",type:'Anime',year:2021,genres:["Comedy","School","Slice of Life"],rating:'TV-14',description:"Explore KOMI CAN'T COMMUNICATE, a comedy, school, slice of life anime series.",poster:'',popularity:75.6},
+    {id:"bocchi",title:"BOCCHI THE ROCK!",type:'Anime',year:2022,genres:["Comedy","Music","Slice of Life"],rating:'TV-14',description:"Explore BOCCHI THE ROCK!, a comedy, music, slice of life anime series.",poster:'',popularity:75.5},
+    {id:"saiki-k",title:"THE DISASTROUS LIFE OF SAIKI K.",type:'Anime',year:2016,genres:["Comedy","Supernatural"],rating:'TV-14',description:"Explore THE DISASTROUS LIFE OF SAIKI K., a comedy, supernatural anime series.",poster:'',popularity:75.4},
+    {id:"nichijou",title:"NICHIJOU",type:'Anime',year:2011,genres:["Comedy","Slice of Life"],rating:'TV-14',description:"Explore NICHIJOU, a comedy, slice of life anime series.",poster:'',popularity:75.3},
+    {id:"barakamon",title:"BARAKAMON",type:'Anime',year:2014,genres:["Comedy","Slice of Life"],rating:'TV-14',description:"Explore BARAKAMON, a comedy, slice of life anime series.",poster:'',popularity:75.2},
+    {id:"silver-spoon",title:"SILVER SPOON",type:'Anime',year:2013,genres:["Comedy","Drama","Slice of Life"],rating:'TV-14',description:"Explore SILVER SPOON, a comedy, drama, slice of life anime series.",poster:'',popularity:75.1},
+    {id:"toradora",title:"TORADORA!",type:'Anime',year:2008,genres:["Comedy","Romance","School"],rating:'TV-14',description:"Explore TORADORA!, a comedy, romance, school anime series.",poster:'',popularity:75},
+    {id:"fruits-basket",title:"FRUITS BASKET",type:'Anime',year:2019,genres:["Drama","Fantasy","Romance"],rating:'TV-14',description:"Explore FRUITS BASKET, a drama, fantasy, romance anime series.",poster:'',popularity:74.9},
+    {id:"violet-evergarden",title:"VIOLET EVERGARDEN",type:'Anime',year:2018,genres:["Drama","Slice of Life"],rating:'TV-14',description:"Explore VIOLET EVERGARDEN, a drama, slice of life anime series.",poster:'',popularity:74.8},
+    {id:"your-lie-in-april",title:"YOUR LIE IN APRIL",type:'Anime',year:2014,genres:["Drama","Music","Romance"],rating:'TV-14',description:"Explore YOUR LIE IN APRIL, a drama, music, romance anime series.",poster:'',popularity:74.7},
+    {id:"sound-euphonium",title:"SOUND! EUPHONIUM",type:'Anime',year:2015,genres:["Drama","Music","School"],rating:'TV-14',description:"Explore SOUND! EUPHONIUM, a drama, music, school anime series.",poster:'',popularity:74.6},
+    {id:"march-comes-in-like-a-lion",title:"MARCH COMES IN LIKE A LION",type:'Anime',year:2016,genres:["Drama","Slice of Life"],rating:'TV-14',description:"Explore MARCH COMES IN LIKE A LION, a drama, slice of life anime series.",poster:'',popularity:74.5},
+    {id:"natsume",title:"NATSUME'S BOOK OF FRIENDS",type:'Anime',year:2008,genres:["Drama","Fantasy","Slice of Life"],rating:'TV-14',description:"Explore NATSUME'S BOOK OF FRIENDS, a drama, fantasy, slice of life anime series.",poster:'',popularity:74.4},
+    {id:"laid-back-camp",title:"LAID-BACK CAMP",type:'Anime',year:2018,genres:["Comedy","Slice of Life"],rating:'TV-14',description:"Explore LAID-BACK CAMP, a comedy, slice of life anime series.",poster:'',popularity:74.3},
+    {id:"skip-and-loafer",title:"SKIP AND LOAFER",type:'Anime',year:2023,genres:["Comedy","Drama","School"],rating:'TV-14',description:"Explore SKIP AND LOAFER, a comedy, drama, school anime series.",poster:'',popularity:74.2},
+    {id:"horimiya",title:"HORIMIYA",type:'Anime',year:2021,genres:["Comedy","Romance","School"],rating:'TV-14',description:"Explore HORIMIYA, a comedy, romance, school anime series.",poster:'',popularity:74.1},
+    {id:"haikyu",title:"HAIKYU!!",type:'Anime',year:2014,genres:["Comedy","Drama","Sports"],rating:'TV-14',description:"Explore HAIKYU!!, a comedy, drama, sports anime series.",poster:'',popularity:74},
+    {id:"blue-lock",title:"BLUE LOCK",type:'Anime',year:2022,genres:["Drama","Sports"],rating:'TV-14',description:"Explore BLUE LOCK, a drama, sports anime series.",poster:'',popularity:73.9},
+    {id:"kuroko-basketball",title:"KUROKO'S BASKETBALL",type:'Anime',year:2012,genres:["Comedy","Drama","Sports"],rating:'TV-14',description:"Explore KUROKO'S BASKETBALL, a comedy, drama, sports anime series.",poster:'',popularity:73.8},
+    {id:"slam-dunk",title:"SLAM DUNK",type:'Anime',year:1993,genres:["Comedy","Drama","Sports"],rating:'TV-14',description:"Explore SLAM DUNK, a comedy, drama, sports anime series.",poster:'',popularity:73.7},
+    {id:"run-with-wind",title:"RUN WITH THE WIND",type:'Anime',year:2018,genres:["Drama","Sports"],rating:'TV-14',description:"Explore RUN WITH THE WIND, a drama, sports anime series.",poster:'',popularity:73.6},
+    {id:"yowamushi-pedal",title:"YOWAMUSHI PEDAL",type:'Anime',year:2013,genres:["Drama","Sports"],rating:'TV-14',description:"Explore YOWAMUSHI PEDAL, a drama, sports anime series.",poster:'',popularity:73.5},
+    {id:"dragon-ball",title:"DRAGON BALL",type:'Anime',year:1986,genres:["Action","Adventure","Comedy"],rating:'TV-14',description:"Explore DRAGON BALL, a action, adventure, comedy anime series.",poster:'',popularity:73.4},
+    {id:"dragon-ball-z",title:"DRAGON BALL Z",type:'Anime',year:1989,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore DRAGON BALL Z, a action, adventure, fantasy anime series.",poster:'',popularity:73.3},
+    {id:"dragon-ball-super",title:"DRAGON BALL SUPER",type:'Anime',year:2015,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore DRAGON BALL SUPER, a action, adventure, fantasy anime series.",poster:'',popularity:73.2},
+    {id:"sailor-moon",title:"SAILOR MOON",type:'Anime',year:1992,genres:["Adventure","Fantasy","Romance"],rating:'TV-14',description:"Explore SAILOR MOON, a adventure, fantasy, romance anime series.",poster:'',popularity:73.1},
+    {id:"yu-yu-hakusho",title:"YU YU HAKUSHO",type:'Anime',year:1992,genres:["Action","Adventure","Supernatural"],rating:'TV-14',description:"Explore YU YU HAKUSHO, a action, adventure, supernatural anime series.",poster:'',popularity:73},
+    {id:"cardcaptor-sakura",title:"CARDCAPTOR SAKURA",type:'Anime',year:1998,genres:["Adventure","Comedy","Fantasy"],rating:'TV-14',description:"Explore CARDCAPTOR SAKURA, a adventure, comedy, fantasy anime series.",poster:'',popularity:72.9},
+    {id:"digimon",title:"DIGIMON ADVENTURE",type:'Anime',year:1999,genres:["Action","Adventure","Fantasy"],rating:'TV-14',description:"Explore DIGIMON ADVENTURE, a action, adventure, fantasy anime series.",poster:'',popularity:72.8},
+    {id:"beyblade",title:"BEYBLADE",type:'Anime',year:2001,genres:["Action","Adventure","Sports"],rating:'TV-14',description:"Explore BEYBLADE, a action, adventure, sports anime series.",poster:'',popularity:72.7},
+    {id:"doraemon",title:"DORAEMON",type:'Anime',year:1979,genres:["Comedy","Family","Sci-Fi"],rating:'TV-14',description:"Explore DORAEMON, a comedy, family, sci-fi anime series.",poster:'',popularity:72.6},
+    {id:"initial-d",title:"INITIAL D",type:'Anime',year:1998,genres:["Drama","Sports"],rating:'TV-14',description:"Explore INITIAL D, a drama, sports anime series.",poster:'',popularity:72.5},
+    {id:"cowboy-bebop",title:"COWBOY BEBOP",type:'Anime',year:1998,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore COWBOY BEBOP, a action, adventure, sci-fi anime series.",poster:'',popularity:72.4},
+    {id:"samurai-champloo",title:"SAMURAI CHAMPLOO",type:'Anime',year:2004,genres:["Action","Adventure","Comedy"],rating:'TV-14',description:"Explore SAMURAI CHAMPLOO, a action, adventure, comedy anime series.",poster:'',popularity:72.3},
+    {id:"trigun-stampede",title:"TRIGUN STAMPEDE",type:'Anime',year:2023,genres:["Action","Adventure","Sci-Fi"],rating:'TV-14',description:"Explore TRIGUN STAMPEDE, a action, adventure, sci-fi anime series.",poster:'',popularity:72.2}
+  ]);
   var jjkDriveEpisodes=[{"number":1,"url":"https://drive.google.com/file/d/1-gzkX3g1uOBO7VIDZrDn3BQXOEWKWQuM/view"},{"number":2,"url":"https://drive.google.com/file/d/1lbd0WDaCAfILZh6KNvp5v7ybj4wCZNv7/view"},{"number":3,"url":"https://drive.google.com/file/d/1Pc1IS4P1XSSK8nHykEmKMI62TRE2u2ME/view"},{"number":4,"url":"https://drive.google.com/file/d/1krlsytMsDMa6oeUJdvd_vrRj8rNN7OYu/view"},{"number":5,"url":"https://drive.google.com/file/d/1nsrF9TYEmwXzmAGSTlRqKD5BsyPcKzyN/view"},{"number":6,"url":"https://drive.google.com/file/d/1NRKr-sqdVuv-Mv1UpwowHOeJykwox_AN/view"},{"number":7,"url":"https://drive.google.com/file/d/1VxzDrXKB-OPibQAHlMZTrI9A2AJZxdXS/view"},{"number":8,"url":"https://drive.google.com/file/d/1RKbzpBoFa-TXaJ0ULmPkNrXropFSM2HB/view"},{"number":9,"url":"https://drive.google.com/file/d/1jdMorrNIUXC4lCnUKmbBblkLuOK2CnPc/view"},{"number":10,"url":"https://drive.google.com/file/d/1_jXKGMXE1iMRqXVMq-xslI1NOYUHG9n8/view"},{"number":11,"url":"https://drive.google.com/file/d/1oAm5hRpWPEW_Xz-jRuGuPWFM8lc-6qU/view"},{"number":12,"url":"https://drive.google.com/file/d/1SO-Irr557UIWxf_otvxJ3DXU5ijDhIlJ/view"},{"number":13,"url":"https://drive.google.com/file/d/1cMHBLHeZIExD7ycKJ2_cKoWDmY5oHupM/view"},{"number":14,"url":"https://drive.google.com/file/d/1eQhWkAF289v_6VI7SZ2agXJE-gr8rWeU/view"},{"number":15,"url":"https://drive.google.com/file/d/1PxEnaR4-pIjRAuU6eqY6h8bTK2j-CPiZ/view"},{"number":16,"url":"https://drive.google.com/file/d/1wtM1epoqmGLA1NEz6p_CowoVwUV-tdd3/view"},{"number":17,"url":"https://drive.google.com/file/d/1mviA7Ss3_WP06Cfi9qm0yLvcBDiMTTf_/view"},{"number":18,"url":"https://drive.google.com/file/d/1LFiA_fR4pJRt5VS7CVkT_KlYoRqnU7E9/view"},{"number":19,"url":"https://drive.google.com/file/d/1TGuJlLasdJ44Q0p23vQKpq4IjvjWkXds/view"},{"number":20,"url":"https://drive.google.com/file/d/1cWzGlGX3fLSGYKIb3w280cv6aHyI7ZHj/view"},{"number":21,"url":"https://drive.google.com/file/d/1TNmN3GcPtG5Nh8agqLLybWdlXWmV4YAI/view"},{"number":22,"url":"https://drive.google.com/file/d/1hGsLPV2HVo30uxZYvIkVoWf5VcvL-Zy6/view"},{"number":23,"url":"https://drive.google.com/file/d/1r0bYF72DZ_jLTIOZUPn0Uk-pxraVoy71/view"}];
   var soloSeason1Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-1-english-dub.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-2-english.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-3-english-dub.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-4-english-dub.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-5-english-dub.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-7-english-dub.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-8-english-dub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-9-english-dub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-10-english-dub.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-11-english-dub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-12-english-dub.html'}];
   var soloSeason2Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-1-eng.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-2-eng-sub.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-3-english-subbed.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-4-english.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-5-eng.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-7-eng.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-8-english-sub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-9-eng-sub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/03/solo-leveling-season-2-episode-10-english.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/10/solo-leveling-season-2-episode-11-eng-sub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-12-english.html'},{number:13,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-13-english.html'}];
@@ -154,9 +237,9 @@
     var item=getItem(id);if(!item){notify('That title is no longer in this profile.');return;}
     activeDetail=item;activeSeason=0;
     $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').onerror=function(){this.style.display='none';};$('detail-image').onload=function(){this.style.display='';};
-    $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  STREAMX TITLE PAGE';$('detail-title').textContent=item.title;$('detail-description').textContent=item.description||'Add details for this title in your personal catalog.';
+    $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  ANIMORA TITLE PAGE';$('detail-title').textContent=item.title;$('detail-description').textContent=item.description||'Add details for this title in your personal catalog.';
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
-    $('detail-watch').textContent=item.id==='jjk'?'CHOOSE GOOGLE DRIVE EPISODE ↓':item.id==='solo'?'GO TO EPISODES ↓':(item.id==='naruto'||item.id==='fmab')?'OPEN OFFICIAL STREAM ↗':item.streamUrl||sessionStreams[item.id]?'PLAY IN STREAMX':item.official?'OPEN OFFICIAL PAGE ↗':'SOURCE NOT ADDED';
+    $('detail-watch').textContent=item.id==='jjk'?'CHOOSE GOOGLE DRIVE EPISODE ↓':item.id==='solo'?'GO TO EPISODES ↓':(item.id==='naruto'||item.id==='fmab')?'OPEN OFFICIAL STREAM ↗':item.streamUrl||sessionStreams[item.id]?'PLAY IN ANIMORA':item.official?'OPEN OFFICIAL PAGE ↗':'SOURCE NOT ADDED';
     $('detail-watch').disabled=item.id==='jjk'?false:!item.official&&!item.streamUrl&&!sessionStreams[item.id];
     $('detail-watch').onclick=function(){if(item.id==='jjk'||item.id==='solo'){$('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});return;}var url=item.streamUrl||sessionStreams[item.id];if(url){playMedia(item,url,'');return;}if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('Add a source you are authorized to use in your personal catalog.');};
     updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
@@ -229,7 +312,7 @@
   }
   function renderDetailSeasons(item){
     var wrap=$('detail-season-area');wrap.innerHTML='';
-    if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>About this title</h3><p class="fine-print">This is a movie entry. Open its official provider page for viewing availability. STREAMX does not host the film.</p>';return;}
+    if(!item.seasons||!item.seasons.length){wrap.innerHTML='<h3>Episode guide</h3><p class="fine-print">This anime is in the catalog. Its episode guide and authorized viewing source have not been connected yet.</p>';return;}
     loadEpisodeMetadata(item);
     var episodeData=episodeMetadataCache[item.id]||[];
     var heading=document.createElement('h3');heading.textContent='Seasons & episodes';
@@ -304,7 +387,7 @@
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent=item.id==='solo'?'Your supplied Solo Leveling episode links are assigned to Season 1.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Open the Naruto Roku listing to check available viewing options.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Jujutsu Kaisen uses your 23 supplied Google Drive episode links. Other titles open their saved viewing pages when available.';
+    note.textContent=item.id==='solo'?'Your supplied Solo Leveling episode links are assigned to Season 1.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Open the Naruto Roku listing to check available viewing options.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. ANIMORA links out; it does not host or embed the video.':'Jujutsu Kaisen uses your 23 supplied Google Drive episode links. Other titles open their saved viewing pages when available.';
     wrap.appendChild(note);
     var credit=document.createElement('span');credit.textContent=' Episode artwork and metadata: ';
     var creditLink=document.createElement('a');creditLink.href='https://www.tvmaze.com/api';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='TVmaze (CC BY-SA)';
@@ -499,14 +582,32 @@
     loadSportsEvents(sportsActive,false);
   }
   function loadCatalogArtwork(){
-    catalog.filter(function(item){return item.type==='Anime';}).forEach(function(item){
-      if(item.anilistLoading||item.anilistLoaded)return;item.anilistLoading=true;
-      var query='query ($search:String){Media(search:$search,type:ANIME){coverImage{extraLarge large}bannerImage}}';
-      fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query,variables:{search:item.title}})})
-        .then(function(response){if(!response.ok)throw new Error('Artwork lookup unavailable');return response.json();})
-        .then(function(payload){var media=payload&&payload.data&&payload.data.Media;if(media){if(media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large))item.poster=media.coverImage.extraLarge||media.coverImage.large;if(media.bannerImage)item.banner=media.bannerImage;}item.anilistLoaded=true;item.anilistLoading=false;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=item.poster||'';renderDetailSeasons(item);}if(activeView==='home')renderHome();if(activeView==='anime')renderAnime();if(activeView==='discover')renderDiscover();if(activeView==='mylist')renderMyList();})
-        .catch(function(){item.anilistLoading=false;});
-    });
+    var items=catalog.filter(function(item){return item.type==='Anime'&&!item.anilistLoaded;});
+    var cursor=0;
+    var query='query ($search:String){Media(search:$search,type:ANIME){coverImage{extraLarge large}bannerImage}}';
+    async function worker(){
+      while(cursor<items.length){
+        var item=items[cursor++];
+        if(item.anilistLoading||item.anilistLoaded)continue;
+        item.anilistLoading=true;
+        try{
+          var response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query,variables:{search:item.title}})});
+          if(!response.ok)throw new Error('Artwork lookup unavailable');
+          var payload=await response.json(),media=payload&&payload.data&&payload.data.Media;
+          if(media){
+            if(media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large))item.poster=media.coverImage.extraLarge||media.coverImage.large;
+            if(media.bannerImage)item.banner=media.bannerImage;
+          }
+          item.anilistLoaded=true;
+          if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=item.poster||'';renderDetailSeasons(item);}
+          if(activeView==='home')renderHome();
+          if(activeView==='anime')renderAnime();
+          if(activeView==='discover')renderDiscover();
+          if(activeView==='mylist')renderMyList();
+        }catch(error){item.anilistLoading=false;}
+      }
+    }
+    Promise.all([worker(),worker(),worker(),worker()]);
   }
   function parseXmltvDate(value){
     var m=String(value||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/);
@@ -748,7 +849,7 @@
       var row=document.createElement('div');row.className='vod-row';
       var art=document.createElement('span');art.className='vod-art';if(item.logo){var image=document.createElement('img');image.src=item.logo;image.alt='';image.loading='lazy';image.onerror=function(){image.remove();};art.appendChild(image);}else{art.textContent=isSeries?'S':'▶';}
       var info=document.createElement('span');info.className='vod-info';var title=document.createElement('b');title.textContent=item.name;var meta=document.createElement('small');meta.textContent=[item.group||'Playlist VOD',item.sourceName||'Connected source'].join(' · ');info.appendChild(title);info.appendChild(meta);
-      var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN STREAMX';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
+      var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN ANIMORA';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
       row.appendChild(art);row.appendChild(info);row.appendChild(play);return row;
     }
     if(isSeries){
@@ -863,7 +964,7 @@
       if(isFinite(message.time)&&Math.abs((video.currentTime||0)-message.time)>2){try{video.currentTime=message.time;}catch(e){}}
       if(message.state==='play')video.play().catch(function(){});if(message.state==='pause')video.pause();setTimeout(function(){syncingParty=false;},250);
     };
-    partyActive=true;$('party-button').textContent='STOP PARTY SYNC';$('party-note').classList.remove('hidden');sendPartySync('play');notify('Party sync is active in this browser. Open STREAMX in another tab to test it.');
+    partyActive=true;$('party-button').textContent='STOP PARTY SYNC';$('party-note').classList.remove('hidden');sendPartySync('play');notify('Party sync is active in this browser. Open ANIMORA in another tab to test it.');
   }
   function sendPartySync(action){
     if(!partyActive||!partyChannel||syncingParty||!currentMedia)return;var video=$('media-video');
@@ -943,7 +1044,7 @@
   $('skip-credits').addEventListener('click',function(){if(currentMedia&&currentMedia.creditsStart)$('media-video').currentTime=currentMedia.creditsStart;});
   $('export-data').addEventListener('click',function(){
     var safeProfile=clone(profile());var blob=new Blob([JSON.stringify({profile:safeProfile,preferences:state.preferences},null,2)],{type:'application/json'});
-    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='streamx-profile.json';a.click();URL.revokeObjectURL(url);notify('Profile data exported.');
+    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='animora-profile.json';a.click();URL.revokeObjectURL(url);notify('Profile data exported.');
   });
   $('clear-profile-data').addEventListener('click',function(){
     if(!window.confirm('Clear this profile’s saved list, watch history, collections, personal titles, and reminders?'))return;
