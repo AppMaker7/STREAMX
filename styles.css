@@ -239,3 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .mobile-brand{display:flex}
   .mobile-brand img{width:126px}
 }
+
+
+/* Lift mobile navigation above the phone's bottom system controls. */
+@media(max-width:720px){.sidebar{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}.main-area{padding-bottom:105px}}
