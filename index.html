@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-mega-3">
+  <link rel="stylesheet" href="styles.css?v=20261206-nfl-players-1">
 </head>
 <body>
 <div class="app-shell">
@@ -176,7 +176,13 @@
           <p class="fine-print" id="sports-data-note">Schedule and event artwork: <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a>. Free-feed coverage and update frequency vary by league.</p>
         </div>
       </div>
-    </section>
+
+      <section class="sports-panel nfl-directory-panel">
+        <div class="panel-title"><div><span class="eyebrow">NFL PLAYER DATABASE</span><h3>Every player. Every team.</h3><p class="nfl-directory-sub">Player headshots, roster details, and available season performance stats.</p></div><button class="btn btn-outline btn-small" id="nfl-player-refresh">↻ REFRESH ROSTERS</button></div>
+        <div class="nfl-directory-controls"><label class="nfl-search-wrap"><span class="eyebrow">SEARCH PLAYERS</span><input id="nfl-player-search" type="search" placeholder="Search a player, position, team, or college" autocomplete="off"></label><label class="nfl-team-wrap"><span class="eyebrow">FILTER TEAM</span><select id="nfl-team-filter"><option value="ALL">ALL 32 TEAMS</option><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL">Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WSH">Washington Commanders</option></select></label><span id="nfl-player-count" class="nfl-player-count">ROSTER DIRECTORY READY</span></div>
+        <div id="nfl-player-grid" class="nfl-player-grid"><div class="empty-state compact"><b>NFL player directory ready</b><small>Open Sports Center to load all 32 team rosters.</small></div></div>
+        <p class="fine-print">Roster, player photos, and available statistics are provided by ESPN’s public data feeds. Coverage and stat availability vary by player and season.</p>
+      </section>    </section>
 
     <section class="view" id="calendar-view">
       <div class="page-intro"><div><span class="eyebrow">PLAN WHAT'S NEXT</span><h2>Release calendar</h2><p>Keep track of titles and release dates you add to your personal calendar.</p></div><button class="btn btn-light" id="add-release">＋ ADD DATE</button></div>
@@ -225,13 +231,20 @@
   <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">STREAMX PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected video will play here.</small></div><button class="video-only-exit hidden" id="video-only-exit" type="button">EXIT VIDEO</button></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">VIDEO ONLY / FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across STREAMX tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
 </div>
 
+<div class="modal-backdrop hidden nfl-player-modal" id="nfl-player-modal" role="dialog" aria-modal="true" aria-labelledby="nfl-player-name">
+  <div class="nfl-player-dialog"><button class="modal-close" id="nfl-player-close" aria-label="Close player details">×</button>
+    <div class="nfl-player-profile"><img id="nfl-player-detail-photo" src="" alt=""><div><span class="eyebrow">NFL PLAYER PROFILE</span><h2 id="nfl-player-name">Player</h2><p id="nfl-player-subtitle"></p><small id="nfl-player-status"></small></div></div>
+    <div class="nfl-player-stat-area" id="nfl-player-stats"><div class="empty-state compact"><b>Player stats</b><small>Season performance will appear here.</small></div></div>
+    <a class="btn btn-outline nfl-espn-link" id="nfl-player-espn" href="https://www.espn.com/nfl/" target="_blank" rel="noopener noreferrer">OPEN FULL ESPN PLAYER PROFILE ↗</a>
+  </div>
+</div>
 <div class="fantasy-alert-overlay hidden" id="fantasy-alert-overlay" role="status" aria-live="polite">
   <div class="fantasy-alert-mark">SX</div><div class="fantasy-alert-copy"><span id="fantasy-alert-tag">FANTASY ALERT · PREVIEW</span><b id="fantasy-alert-player">Jayden Daniels</b><small id="fantasy-alert-message">Sample player update</small></div>
   <button id="fantasy-alert-dismiss" aria-label="Dismiss fantasy alert">×</button>
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261205-mega-3" defer></script>
+<script src="app.js?v=20261206-nfl-players-1" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
