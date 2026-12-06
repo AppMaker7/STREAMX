@@ -1,4 +1,4 @@
-const CACHE_NAME = "animora-shell-episode-links-fixed-5";
+const CACHE_NAME = "animora-shell-more-episode-links-6";
 const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-1", "./app.js?v=20261206-remove-crunchyroll-1", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
