@@ -294,6 +294,7 @@
       }
       return (b.popularity||0)-(a.popularity||0)||a.title.localeCompare(b.title);
     });
+    if(sort==='top50')items=items.slice(0,50);
     lastDiscoverItems=items.slice();
     $('results-count').textContent=items.length+(items.length===1?' title':' titles');
     fillGrid('discover-grid',items);
