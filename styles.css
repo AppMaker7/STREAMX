@@ -98,3 +98,6 @@ body.large-controls button,body.large-controls input,body.large-controls select{
 .nfl-espn-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none}
 @media(max-width:1000px){.nfl-player-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nfl-directory-controls{grid-template-columns:1fr 1fr}.nfl-player-count{grid-column:1/-1}}
 @media(max-width:650px){.nfl-directory-panel{padding:13px}.nfl-player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.nfl-player-card{gap:7px;padding:7px;min-height:68px}.nfl-player-photo{flex-basis:43px;width:43px;height:49px}.nfl-player-meta b{font-size:9px}.nfl-player-meta small{font-size:7px}.nfl-player-jersey{font-size:8px}.nfl-directory-controls{grid-template-columns:1fr}.nfl-player-count{grid-column:auto}.nfl-player-dialog{padding:18px}.nfl-player-profile{gap:12px}.nfl-player-profile img{width:82px;height:98px}.nfl-player-profile h2{font-size:20px}.nfl-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Removed M3U playlist interface */
+.removed-feature{display:none!important}
