@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-mega-1">
+  <link rel="stylesheet" href="styles.css?v=20261205-player-2">
 </head>
 <body>
 <div class="app-shell">
@@ -204,7 +204,7 @@
 </div>
 
 <div class="modal-backdrop hidden" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
-  <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">STREAMX PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected authorized source will play here.</small></div></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across STREAMX tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
+  <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">STREAMX PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected video will play here.</small></div><button class="video-only-exit hidden" id="video-only-exit" type="button">EXIT VIDEO</button></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">VIDEO ONLY / FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across STREAMX tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
 </div>
 
 <div class="fantasy-alert-overlay hidden" id="fantasy-alert-overlay" role="status" aria-live="polite">
@@ -212,10 +212,11 @@
   <button id="fantasy-alert-dismiss" aria-label="Dismiss fantasy alert">×</button>
 </div>
 
+<input type="file" id="solo-files-input" accept="video/mp4,video/*" multiple hidden>
 <input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261205-mega-1" defer></script>
+<script src="app.js?v=20261205-player-2" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
