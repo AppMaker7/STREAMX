@@ -220,3 +220,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .hero-content h2{font-size:clamp(27px,8vw,36px)}
  .section-heading h2,.page-intro h2{font-size:21px}
 }
+
+
+/* Anime-only edition: keep the shared shell, hide non-anime destinations. */
+#movies-view,#series-view,#live-view,#sports-view,#calendar-view{display:none!important}
+#movies-view.active,#series-view.active,#live-view.active,#sports-view.active,#calendar-view.active{display:none!important}
