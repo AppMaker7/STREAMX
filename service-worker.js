@@ -1,10 +1,10 @@
-const CACHE_NAME = "streamx-shell-anime-only-1";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-anime-only-1", "./app.js?v=20261206-anime-only-1", "./manifest.json"];
+const CACHE_NAME = "animora-shell-anime-1";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-1", "./app.js?v=20261206-animora-1", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("streamx-shell-") && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith("streamx-shell-") || key.startsWith("animora-shell-")) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
