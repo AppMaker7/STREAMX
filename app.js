@@ -65,7 +65,7 @@
   var state=loadState();
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
   function profile(){var found=state.profiles.find(function(p){return p.id===state.activeProfileId;});if(!found){found=state.profiles[0];state.activeProfileId=found.id;}return found;}
-  function allItems(){return catalog.concat(profile().custom||[]);}
+  function allItems(){return catalog.concat(profile().custom||[]).filter(function(item){return item.type==='Anime';});}
   function getItem(id){return allItems().find(function(x){return x.id===id;})||null;}
   function uid(prefix){return(prefix||'id')+'-'+Math.random().toString(36).slice(2,9);}
   function notify(message){var el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2800);}
@@ -76,7 +76,7 @@
     document.body.style.overflow='';
   }
   function setView(view){
-    var allowed=['home','discover','anime','movies','series','mylist','live','sports','calendar','settings'];
+    var allowed=['home','discover','anime','mylist','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
@@ -139,7 +139,7 @@
     var q=$('discover-search').value.toLowerCase().trim(),type=$('type-filter').value,genre=$('genre-filter').value,year=$('year-filter').value;
     var items=allItems().filter(function(it){
       var text=[it.title,it.description,(it.genres||[]).join(' ')].join(' ').toLowerCase();
-      return(!q||text.indexOf(q)!==-1)&&(type==='all'||it.type===type)&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
+      return it.type==='Anime'&&(!q||text.indexOf(q)!==-1)&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
     });
     $('results-count').textContent=items.length+(items.length===1?' title':' titles');fillGrid('discover-grid',items);
   }
@@ -625,9 +625,8 @@
   }
   function renderAll(){renderProfileHeader();renderHome();renderDiscover();renderAnime();renderByType('movies-grid','Movie');renderByType('series-grid','Series');renderMyList();renderSettings();renderCalendar();}
   function addCustomTitle(){
-    openForm('Add a personal title',[
+    openForm('Add anime to your library',[
       {name:'title',label:'Title',placeholder:'My saved title',required:true,maxlength:65},
-      {name:'type',label:'Type',type:'select',options:[{value:'Anime',label:'Anime'},{value:'Movie',label:'Movie'},{value:'Series',label:'Series'}]},
       {name:'year',label:'Year',type:'number',placeholder:'2026'},
       {name:'genres',label:'Genres',placeholder:'Action, Adventure'},
       {name:'description',label:'Description',type:'textarea',placeholder:'A short note about this title'},
@@ -637,8 +636,8 @@
       {name:'introEnd',label:'Skip intro at (seconds, optional)',type:'number',placeholder:'0'},
       {name:'creditsStart',label:'Skip credits at (seconds, optional)',type:'number',placeholder:'0'}
     ],function(v){
-      var id=uid('custom'),item={id:id,title:v.title.toUpperCase(),type:v.type||'Movie',year:Number(v.year)||new Date().getFullYear(),genres:v.genres.split(',').map(function(x){return x.trim();}).filter(Boolean),description:v.description,poster:v.poster,official:v.official,popularity:1,introEnd:Number(v.introEnd)||0,creditsStart:Number(v.creditsStart)||0};
-      if(item.type!=='Movie')item.seasons=[{name:'Season 1',episodes:['Episode 01','Episode 02','Episode 03']}];
+      var id=uid('custom'),item={id:id,title:v.title.toUpperCase(),type:'Anime',year:Number(v.year)||new Date().getFullYear(),genres:v.genres.split(',').map(function(x){return x.trim();}).filter(Boolean),description:v.description,poster:v.poster,official:v.official,popularity:1,introEnd:Number(v.introEnd)||0,creditsStart:Number(v.creditsStart)||0};
+      item.seasons=[{name:'Season 1',episodes:['Episode 01','Episode 02','Episode 03']}];
       profile().custom.push(item);if(v.streamUrl)sessionStreams[id]=v.streamUrl;
       saveState();renderAll();notify('Personal title added.');return true;
     });
