@@ -561,9 +561,9 @@
       else{audio.disabled=false;arr.forEach(function(track,i){var op=document.createElement('option');op.value=String(i);op.textContent=track.label||track.language||('Track '+(i+1));audio.appendChild(op);});audio.onchange=function(){for(var k=0;k<arr.length;k++)arr[k].enabled=String(k)===audio.value;};}
     }
   }
-  function playMedia(item,url,episode,isLocalFile){
+  function playMedia(item,url,episode){
     if(!url){notify('There is no authorized source attached to this title.');return;}
-    currentMedia={id:item.id,name:item.title||item.name,type:item.type||'Video',episode:episode||'Now playing',url:url,localFile:!!isLocalFile,introEnd:item.introEnd||0,creditsStart:item.creditsStart||0,resumeAt:0};
+    currentMedia={id:item.id,name:item.title||item.name,type:item.type||'Video',episode:episode||'Now playing',url:url,introEnd:item.introEnd||0,creditsStart:item.creditsStart||0,resumeAt:0};
     var prior=profile().history.find(function(h){return h.id===item.id&&h.episode===currentMedia.episode;});currentMedia.resumeAt=prior&&prior.position>5?prior.position:0;
     $('player-modal-title').textContent=currentMedia.name+(episode?' · '+episode:'');$('media-video-empty').classList.remove('hidden');$('media-video').style.display='block';
     $('player-status').textContent=currentMedia.resumeAt?'Resume from '+formatTime(currentMedia.resumeAt):'Progress saves to this browser profile.';
@@ -580,12 +580,11 @@
     if(!isFinite(video.duration)||video.duration<=0||!isFinite(video.currentTime))return;
     if(!force&&Date.now()-lastProgressWrite<8000)return;lastProgressWrite=Date.now();
     var p=profile(),progress=Math.min(1,video.currentTime/video.duration),existing=p.history.find(function(h){return h.id===currentMedia.id&&h.episode===currentMedia.episode;});
-    var entry={id:currentMedia.id,name:currentMedia.name,type:currentMedia.type,episode:currentMedia.episode,url:currentMedia.localFile?'':currentMedia.url,localFile:!!currentMedia.localFile,position:video.currentTime,duration:video.duration,progress:progress,updated:Date.now(),poster:(getItem(currentMedia.id)||{}).poster||''};
+    var entry={id:currentMedia.id,name:currentMedia.name,type:currentMedia.type,episode:currentMedia.episode,url:currentMedia.url,position:video.currentTime,duration:video.duration,progress:progress,updated:Date.now(),poster:(getItem(currentMedia.id)||{}).poster||''};
     if(existing)Object.assign(existing,entry);else p.history.unshift(entry);p.history.sort(function(a,b){return(b.updated||0)-(a.updated||0);});p.history=p.history.slice(0,30);saveState();if(activeView==='home')renderHome();
   }
   function resumeHistory(id){
     var entry=profile().history.find(function(h){return h.id===id;});if(!entry)return;var item=getItem(id);
-    if(entry.localFile){if(item){closeModals();openDetail(id);}notify('Choose your episode files again to resume local playback. Files are kept on this device only.');return;}
     if(entry.url){playMedia(item||{id:entry.id,title:entry.name,type:entry.type,poster:entry.poster},entry.url,entry.episode);return;}
     if(item&&(item.streamUrl||sessionStreams[id])){playMedia(item,item.streamUrl||sessionStreams[id],entry.episode);return;}
     if(item){closeModals();openDetail(id);notify('Open the official provider page or reconnect your source to continue.');return;}
