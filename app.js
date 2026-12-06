@@ -564,6 +564,18 @@
   function playlistVodItems(kind){
     return channels.filter(function(entry){return playlistEntryKind(entry)===kind;});
   }
+  function playlistSeriesName(item){
+    var name=String(item.name||'').trim(),lower=name.toLowerCase(),marker=-1;
+    for(var i=0;i<lower.length-3;i++){
+      if(lower.charAt(i)==='s'&&lower.charAt(i+1)>='0'&&lower.charAt(i+1)<='9'){
+        var j=i+1;while(j<lower.length&&lower.charAt(j)>='0'&&lower.charAt(j)<='9')j++;
+        if(lower.charAt(j)==='e'&&lower.charAt(j+1)>='0'&&lower.charAt(j+1)<='9'){marker=i;break;}
+      }
+    }
+    if(marker>0)return name.slice(0,marker).replace(/[ ._\-]+$/,'').trim();
+    var group=String(item.group||'').trim(),generic=['series','anime','shows','vod','tv shows'];
+    return group&&generic.indexOf(group.toLowerCase())===-1?group:name;
+  }
   function renderPlaylistVod(kind){
     var isSeries=kind==='series',items=playlistVodItems(kind),search=$(isSeries?'playlist-series-search':'playlist-movie-search'),list=$(isSeries?'playlist-series-list':'playlist-movie-list'),count=$(isSeries?'playlist-series-count':'playlist-movie-count');
     if(!list||!search||!count)return;
@@ -572,13 +584,24 @@
     if(!visible.length){
       var empty=document.createElement('div');empty.className='empty-state compact';var b=document.createElement('b');b.textContent=items.length?'No matches':'No playlist '+(isSeries?'episodes':'movies')+' yet';var small=document.createElement('small');small.textContent=items.length?'Try another search.':'Import an authorized playlist with '+(isSeries?'series or anime':'movie')+' VOD entries.';empty.appendChild(b);empty.appendChild(small);list.appendChild(empty);return;
     }
-    visible.slice(0,250).forEach(function(item){
+    function makeVodRow(item){
       var row=document.createElement('div');row.className='vod-row';
       var art=document.createElement('span');art.className='vod-art';if(item.logo){var image=document.createElement('img');image.src=item.logo;image.alt='';image.loading='lazy';image.onerror=function(){image.remove();};art.appendChild(image);}else{art.textContent=isSeries?'S':'▶';}
       var info=document.createElement('span');info.className='vod-info';var title=document.createElement('b');title.textContent=item.name;var meta=document.createElement('small');meta.textContent=[item.group||'Playlist VOD',item.sourceName||'Connected source'].join(' · ');info.appendChild(title);info.appendChild(meta);
       var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN STREAMX';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
-      row.appendChild(art);row.appendChild(info);row.appendChild(play);list.appendChild(row);
-    });
+      row.appendChild(art);row.appendChild(info);row.appendChild(play);return row;
+    }
+    if(isSeries){
+      var grouped=Object.create(null);
+      visible.forEach(function(item){var name=playlistSeriesName(item);(grouped[name]||(grouped[name]=[])).push(item);});
+      Object.keys(grouped).sort(function(a,b){return a.localeCompare(b);}).forEach(function(name,index){
+        var details=document.createElement('details');details.className='vod-series-group';if(index===0)details.open=true;
+        var summary=document.createElement('summary');summary.textContent=name+' · '+grouped[name].length+' episode'+(grouped[name].length===1?'':'s');details.appendChild(summary);
+        var episodes=document.createElement('div');episodes.className='vod-series-episodes';grouped[name].forEach(function(item){episodes.appendChild(makeVodRow(item));});details.appendChild(episodes);list.appendChild(details);
+      });
+    }else{
+      visible.slice(0,250).forEach(function(item){list.appendChild(makeVodRow(item));});
+    }
     if(visible.length>250){var limit=document.createElement('p');limit.className='fine-print';limit.textContent='Showing the first 250 matches. Narrow your search to find more.';list.appendChild(limit);}
   }
   function renderChannels(){
