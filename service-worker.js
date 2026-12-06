@@ -1,5 +1,5 @@
-const CACHE_NAME = "animora-shell-purple-2";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-brand-1", "./app.js?v=20261206-verified-episode-links-3", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
+const CACHE_NAME = "animora-shell-navlift-1";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-navlift-1", "./app.js?v=20261206-verified-episode-links-3", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
