@@ -74,7 +74,7 @@
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
     if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
     if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
-    if(view==='mylist')renderMyList();if(view==='live')renderChannels();if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
+    if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
   function makePoster(item){
@@ -361,8 +361,39 @@
       .then(function(xml){var doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Invalid XMLTV document');
         epgChannels=Array.from(doc.querySelectorAll('channel')).map(function(ch){return {id:ch.getAttribute('id')||'',name:(ch.querySelector('display-name')||{}).textContent||''};});
         epgPrograms=Array.from(doc.querySelectorAll('programme')).map(function(p){return {channel:p.getAttribute('channel')||'',start:parseXmltvDate(p.getAttribute('start')),stop:parseXmltvDate(p.getAttribute('stop')),title:(p.querySelector('title')||{}).textContent||'Untitled programme',description:(p.querySelector('desc')||{}).textContent||''};}).filter(function(p){return !isNaN(p.start.getTime())&&!isNaN(p.stop.getTime());});
-        epgSourceUrl=url;renderCurrentEpg();$('epg-note').textContent='Loaded '+epgChannels.length+' channels and '+epgPrograms.length+' programmes. Channel matching uses tvg-id first.';notify('XMLTV guide loaded.');
-      }).catch(function(){epgChannels=[];epgPrograms=[];$('epg-note').textContent='Could not load this EPG. The host may block browser access (CORS), or the XMLTV URL may be unavailable.';notify('Could not load EPG.');});
+        epgSourceUrl=url;renderCurrentEpg();renderEpgGuide();$('epg-note').textContent='Loaded '+epgChannels.length+' channels and '+epgPrograms.length+' programmes. Channel matching uses tvg-id first.';notify('XMLTV guide loaded.');
+      }).catch(function(){epgChannels=[];epgPrograms=[];renderEpgGuide();$('epg-note').textContent='Could not load this EPG. The host may block browser access (CORS), or the XMLTV URL may be unavailable.';notify('Could not load EPG.');});
+  }
+  function renderEpgGuide(){
+    var wrap=$('epg-guide-grid'),count=$('epg-guide-count');if(!wrap||!count)return;
+    var live=channels.filter(function(c){return playlistEntryKind(c)==='live';});
+    count.textContent=live.length+' channels';wrap.innerHTML='';
+    if(!epgPrograms.length){
+      var empty=document.createElement('div');empty.className='empty-state compact';var b=document.createElement('b');b.textContent='No programme guide loaded';var small=document.createElement('small');small.textContent='Load an XMLTV URL above. Matching uses tvg-id first, then channel names.';empty.appendChild(b);empty.appendChild(small);wrap.appendChild(empty);return;
+    }
+    var normalize=function(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
+    var now=new Date(),shown=0;
+    live.forEach(function(channel){
+      var match=channel.tvgId?epgChannels.find(function(item){return item.id===channel.tvgId;}):null;
+      if(!match){
+        var target=normalize(channel.tvgName||channel.name);
+        match=epgChannels.find(function(item){return normalize(item.name)===target;});
+      }
+      if(!match)return;
+      var programs=epgPrograms.filter(function(p){return p.channel===match.id;}).sort(function(a,b){return a.start-b.start;});
+      var current=programs.find(function(p){return p.start<=now&&p.stop>now;}),next=programs.find(function(p){return p.start>now;});
+      if(!current&&!next)return;
+      var row=document.createElement('button');row.type='button';row.className='epg-guide-row';
+      var logo=document.createElement('span');logo.className='epg-guide-logo';logo.textContent=(channel.name||'TV').slice(0,2).toUpperCase();
+      if(channel.logo){var image=document.createElement('img');image.src=channel.logo;image.alt='';image.onerror=function(){image.remove();};logo.textContent='';logo.appendChild(image);}
+      var info=document.createElement('span');info.className='epg-guide-info';var title=document.createElement('b');title.textContent=channel.name;var nowText=document.createElement('small');nowText.textContent=current?'NOW · '+current.title+' · '+current.start.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'No current programme';info.appendChild(title);info.appendChild(nowText);
+      if(current){
+        var track=document.createElement('span');track.className='epg-progress';var fill=document.createElement('i');var pct=Math.max(0,Math.min(100,((now-current.start)/(current.stop-current.start))*100));fill.style.width=pct+'%';track.appendChild(fill);info.appendChild(track);
+      }
+      if(next){var nextText=document.createElement('small');nextText.className='epg-next';nextText.textContent='NEXT · '+next.title+' · '+next.start.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});info.appendChild(nextText);}
+      row.appendChild(logo);row.appendChild(info);row.addEventListener('click',function(){playChannel(channel);});wrap.appendChild(row);shown++;
+    });
+    if(!shown){var none=document.createElement('div');none.className='empty-state compact';none.textContent='No channels matched this guide. Check playlist tvg-id values and the XMLTV channel IDs.';wrap.appendChild(none);}
   }
   function renderCurrentEpg(){
     if(!selectedChannel||!epgPrograms.length){if($('epg-note')&&!epgPrograms.length)$('epg-note').textContent='Load an XMLTV URL to show current and next programmes for channels with matching tvg-id values.';return;}
@@ -491,7 +522,7 @@
   function restorePlaylistLibrary(){try{var saved=JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY)||'[]');if(!Array.isArray(saved))return;saved.forEach(function(s){if(!s||!s.text)return;var entries=parseM3U(s.text,s.id||uid('source'),s.name||'Saved playlist');if(!entries.length)return;var source={id:s.id||entries[0].sourceId,name:s.name||'Saved playlist',url:s.url||'',count:entries.length,text:s.text};playlistSources.push(source);channels=channels.concat(entries);});}catch(e){notify('A saved playlist could not be restored. Re-import it in Settings.');}}
   function addPlaylistSource(name,url,text){
     var id=uid('source'),entries=parseM3U(text,id,name);if(!entries.length)throw new Error('No playlist entries were found in that M3U file.');
-    playlistSources.push({id:id,name:name,url:url,count:entries.length,text:text});channels=channels.concat(entries);savePlaylistLibrary();renderChannels();renderSourceManager();renderHome();renderPlaylistVod('movie');renderPlaylistVod('series');
+    playlistSources.push({id:id,name:name,url:url,count:entries.length,text:text});channels=channels.concat(entries);savePlaylistLibrary();renderChannels();renderSourceManager();renderHome();renderPlaylistVod('movie');renderPlaylistVod('series');renderEpgGuide();
     var liveCount=entries.filter(function(x){return playlistEntryKind(x)==='live';}).length,vodCount=entries.length-liveCount;
     notify('Loaded '+entries.length+' entries · '+liveCount+' live · '+vodCount+' VOD.');
   }
@@ -511,11 +542,22 @@
       pill.appendChild(label);pill.appendChild(remove);el.appendChild(pill);
     });
   }
+  function hasSeasonEpisodePattern(value){
+    var s=String(value||'').toLowerCase();
+    for(var i=0;i<s.length-3;i++){
+      if(s.charAt(i)==='s'&&s.charAt(i+1)>='0'&&s.charAt(i+1)<='9'){
+        var j=i+1;while(j<s.length&&s.charAt(j)>='0'&&s.charAt(j)<='9')j++;
+        if(s.charAt(j)==='e'&&s.charAt(j+1)>='0'&&s.charAt(j+1)<='9')return true;
+      }
+    }
+    return false;
+  }
   function playlistEntryKind(entry){
     var group=String(entry.group||'').toLowerCase(),name=String(entry.name||'').toLowerCase(),url=String(entry.url||'').toLowerCase();
     if(group.indexOf('movie')!==-1||group.indexOf('film')!==-1)return 'movie';
     if(group.indexOf('anime')!==-1)return 'series';
-    if(group.indexOf('series')!==-1||group.indexOf('show')!==-1||name.indexOf('s01e')!==-1||name.indexOf('s02e')!==-1||name.indexOf('episode ')!==-1||name.indexOf('ep ')!==-1)return 'series';
+    if(group.indexOf('series')!==-1||group.indexOf('show')!==-1||hasSeasonEpisodePattern(name)||name.indexOf('episode ')!==-1||name.indexOf('ep ')!==-1)return 'series';
+    if(group.indexOf('vod')!==-1)return 'movie';
     if(['.mp4','.mkv','.avi','.mov','.webm','.m4v'].some(function(ext){return url.indexOf(ext)!==-1;}))return 'movie';
     return 'live';
   }
