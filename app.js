@@ -255,10 +255,21 @@
       sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='naruto'?'Episode '+(index+1)+' · Roku listing':item.id==='fmab'?'English dub · Direct Amasian episode':item.id==='solo'?'In-app playback · Connected playlist':'Episode entry · Uses the title’s available provider';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
-      var action=document.createElement('button');action.type='button';
-      action.textContent='PLAY EPISODE';
-      action.addEventListener('click',function(){
-        if(item.id==='jjk'){var driveEpisode=jjkDriveEpisodes[index];if(driveEpisode){window.open(driveEpisode.url,'_blank','noopener,noreferrer');}else{notify('Drive link not added yet for this episode.');}return;}
+      var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
+      var action;
+      if(driveEpisode){
+        action=document.createElement('a');
+        action.href=driveEpisode.url;
+        action.target='_blank';
+        action.rel='noopener noreferrer';
+        action.className='episode-play-link';
+        action.textContent='PLAY EPISODE';
+      }else{
+        action=document.createElement('button');
+        action.type='button';
+        action.textContent='PLAY EPISODE';
+      }
+      if(!driveEpisode)action.addEventListener('click',function(){
         if(item.id==='solo'){var soloStream=findPlaylistEpisode(item,activeSeason+1,index+1,ep);if(soloStream&&soloStream.url){playMedia(item,soloStream.url,episodeKey);return;}notify('This episode is not in your connected playlist. Import an authorized M3U playlist that includes Solo Leveling VOD episodes in Settings.');return;}
         var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
         if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
