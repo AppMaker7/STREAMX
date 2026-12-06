@@ -21,6 +21,15 @@
     {id:'demon-slayer',title:'DEMON SLAYER',type:'Anime',year:2019,genres:['Action','Fantasy'],rating:'TV-14',description:'Tanjiro joins the Demon Slayer Corps and searches for a way to help his sister while protecting others from demons.',poster:'https://image.tmdb.org/t/p/original/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg',official:'',popularity:90,seasons:[{name:'Season 1',episodes:['Final Selection','Asakusa','Tsuzumi Mansion','Natagumo Mountain']},{name:'Mugen Train',episodes:['Mugen Train Arc']},{name:'Entertainment District',episodes:['Entertainment District Arc']}]},
     {id:'fmab',title:'FULLMETAL ALCHEMIST: BROTHERHOOD',type:'Anime',year:2009,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Edward and Alphonse Elric search for the Philosopher’s Stone after a forbidden alchemy experiment changes their lives. English dub. 64 episodes.',poster:'https://d2gpx7np84fwh1.cloudfront.net/external/hls-mh.ondemandkorea.com/prod/season_None/season_posters/en-landscape-fullmetal-alchemist-brotherhood_0e50614e.jpg?width=1920',official:'https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub',popularity:89,seasons:[{name:'English Dub · 64 Episodes',episodes:Array.from({length:64},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}]},
     {id:'naruto',title:'NARUTO',type:'Anime',year:2002,genres:['Action','Adventure'],rating:'TV-14',description:'The original Naruto series. Open the Roku listing to check playback options; Roku playback opens outside STREAMX, which does not host or embed the video.',poster:'https://naruto-official.com/special/anime_gallery/anime-gallery1.webp',official:'https://app.roku.com/details/ff0f42f687ed526e9a784dfbf122c9a6/enter-naruto-uzumaki',popularity:88,seasons:[{name:'All 220 Episodes',episodes:Array.from({length:220},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+
+    {id:'boruto',title:'BORUTO: NARUTO NEXT GENERATIONS',type:'Anime',year:2017,genres:['Action','Adventure'],rating:'TV-14',description:'Boruto Uzumaki and the next generation of shinobi take on new missions and challenges.',poster:'',official:'',popularity:83,seasons:[{name:'Episodes 001–293',episodes:Array.from({length:293},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+    {id:'pokemon',title:'POKÉMON',type:'Anime',year:1997,genres:['Adventure','Comedy','Fantasy'],rating:'TV-Y7',description:'Ash, Pikachu, and their friends travel across regions, meet Pokémon, and take on new challenges.',poster:'',official:'',popularity:82,seasons:[{name:'Original Series · 276 Episodes',episodes:Array.from({length:276},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+    {id:'yugioh',title:'YU-GI-OH!',type:'Anime',year:2000,genres:['Adventure','Fantasy'],rating:'TV-Y7',description:'Yugi and his friends face rivals and challenges through the game of Duel Monsters.',poster:'',official:'',popularity:80,seasons:[{name:'Duel Monsters · 224 Episodes',episodes:Array.from({length:224},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+    {id:'sonic-x',title:'SONIC X',type:'Anime',year:2003,genres:['Action','Adventure','Comedy'],rating:'TV-Y7',description:'Sonic and his friends find themselves on Earth and race to protect it from danger.',poster:'',official:'',popularity:76,seasons:[{name:'Season 1–3 · 78 Episodes',episodes:Array.from({length:78},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}]},
+    {id:'hunter-x-hunter',title:'HUNTER × HUNTER',type:'Anime',year:2011,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Gon Freecss sets out to become a Hunter and find his father, meeting friends and formidable challenges along the way.',poster:'',official:'',popularity:87,seasons:[{name:'2011 Series · 148 Episodes',episodes:Array.from({length:148},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}]},
+    {id:'death-note',title:'DEATH NOTE',type:'Anime',year:2006,genres:['Mystery','Thriller','Supernatural'],rating:'TV-14',description:'A student discovers a mysterious notebook with extraordinary powers, setting off a battle of strategy and morality.',poster:'',official:'',popularity:85,seasons:[{name:'All 37 Episodes',episodes:Array.from({length:37},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}]},
+    {id:'jojo',title:'JOJO’S BIZARRE ADVENTURE',type:'Anime',year:2012,genres:['Action','Adventure','Supernatural'],rating:'TV-14',description:'Across generations, the Joestar family faces unusual enemies and supernatural battles.',poster:'',official:'',popularity:81,seasons:[{name:'Phantom Blood & Battle Tendency',episodes:Array.from({length:26},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})},{name:'Stardust Crusaders',episodes:Array.from({length:48},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})},{name:'Diamond Is Unbreakable',episodes:Array.from({length:39},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})},{name:'Golden Wind',episodes:Array.from({length:39},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}]},
+    {id:'inuyasha',title:'INUYASHA',type:'Anime',year:2000,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Kagome travels between modern Japan and the past, joining Inuyasha on a quest to recover the Shikon Jewel shards.',poster:'',official:'',popularity:78,seasons:[{name:'Original Series · 167 Episodes',episodes:Array.from({length:167},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})},{name:'The Final Act · 26 Episodes',episodes:Array.from({length:26},function(_,i){return 'Final Act Episode '+String(i+1).padStart(2,'0');})}]},
     {id:'attack-titan',title:'ATTACK ON TITAN',type:'Anime',year:2013,genres:['Action','Drama','Fantasy'],rating:'TV-MA',description:'Humanity fights for survival behind massive walls in a world where enormous threats roam beyond them.',poster:'https://images.justwatch.com/poster/8589253/s718/attack-on-titan.jpg',official:'',popularity:86,seasons:[{name:'Season 1',episodes:['To You, in 2000 Years','That Day','A Dim Light Amid Despair']},{name:'Final Season',episodes:['The Other Side of the Sea','The Final Chapters']}]},
     {id:'frieren',title:'FRIEREN: BEYOND JOURNEY’S END',type:'Anime',year:2023,genres:['Adventure','Drama','Fantasy'],rating:'TV-14',description:'After a heroic journey ends, an elven mage begins a quieter journey to understand the people and moments she once traveled past.',poster:'https://images.justwatch.com/poster/309935156/s718/frieren-beyond-journeys-end.jpg',official:'',popularity:84,seasons:[{name:'Season 1',episodes:['The End of the Journey','It Didn’t Have to Be Magic','Killing Magic']}]},
     {id:'dune2',title:'DUNE: PART TWO',type:'Movie',year:2024,genres:['Adventure','Drama','Sci-Fi'],rating:'PG-13',description:'Paul Atreides joins Chani and the Fremen while facing the choices that could shape the future of Arrakis.',poster:'https://occ-0-3012-2433.1.nflxso.net/dnm/api/v6/MgXQGyNr1xbI8tJSYiMWv5kXg5g/AAAABXxnf0m3-sygIdjExwlejdRzQ5d6MqTeaQaPsLfvam1Hh6cU-y83NDMS8Xcz6BgvWJsEvfHFY1skLv1-8uYhq6D0EU3daGOGUlEPoGI3DsaMbH73mxFn1U06UA.jpg?r=1ab',popularity:92},
@@ -184,22 +193,29 @@
       .catch(function(){episodeMetadataCache[item.id+'_loading']=false;});
   }
   function findPlaylistEpisode(item,seasonNumber,episodeNumber,episodeTitle){
-    if(item.id!=='solo')return null;
     var normalize=function(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
     var titleNeedle=normalize(episodeTitle);
+    var aliases={
+      'solo':['sololeveling'],'one-piece':['onepiece'],'jjk':['jujutsukaisen','jjk'],'naruto':['naruto'],'boruto':['boruto'],
+      'pokemon':['pokemon'],'yugioh':['yugioh'],'sonic-x':['sonicx'],'hunter-x-hunter':['hunterxhunter','hunterhunter'],
+      'death-note':['deathnote'],'jojo':['jojo','jojosbizarreadventure'],'inuyasha':['inuyasha'],
+      'bleach':['bleach'],'demon-slayer':['demonslayer','kimetsunoyaiba'],'attack-titan':['attackontitan','shingekinokyojin'],
+      'frieren':['frieren','sousounofrieren'],'fmab':['fullmetalalchemistbrotherhood','fmab']
+    };
+    var needles=aliases[item.id]||[normalize(item.title)];
     var candidates=channels.filter(function(channel){
-      var label=String(channel.name||'')+' '+String(channel.tvgName||'')+' '+String(channel.group||'');
-      return /solo\s*leveling/i.test(label);
+      var label=normalize(String(channel.name||'')+' '+String(channel.tvgName||'')+' '+String(channel.group||''));
+      return needles.some(function(needle){return needle&&label.indexOf(needle)!==-1;});
     });
     var numberPatterns=[
       new RegExp('s0?'+seasonNumber+'e0?'+episodeNumber+'(?![0-9])','i'),
       new RegExp('0?'+seasonNumber+'x0?'+episodeNumber+'(?![0-9])','i'),
       new RegExp('season\\s*0?'+seasonNumber+'\\s*(?:episode|ep)\\s*0?'+episodeNumber+'(?![0-9])','i'),
-      new RegExp('(?:episode|ep)\\s*0?'+episodeNumber+'(?![0-9])','i')
+      new RegExp('(?:episode|ep|e)\\s*0?'+episodeNumber+'(?![0-9])','i')
     ];
     var exact=candidates.find(function(channel){
       var label=String(channel.name||'')+' '+String(channel.tvgName||'');
-      return numberPatterns.slice(0,seasonNumber===1?4:3).some(function(pattern){return pattern.test(label);});
+      return numberPatterns.some(function(pattern){return pattern.test(label);});
     });
     if(exact)return exact;
     return candidates.find(function(channel){
@@ -244,6 +260,8 @@
       action.addEventListener('click',function(){
         if(item.id==='jjk'){var driveEpisode=jjkDriveEpisodes[index];if(driveEpisode){window.open(driveEpisode.url,'_blank','noopener,noreferrer');}else{notify('Drive link not added yet for this episode.');}return;}
         if(item.id==='solo'){var soloStream=findPlaylistEpisode(item,activeSeason+1,index+1,ep);if(soloStream&&soloStream.url){playMedia(item,soloStream.url,episodeKey);return;}notify('This episode is not in your connected playlist. Import an authorized M3U playlist that includes Solo Leveling VOD episodes in Settings.');return;}
+        var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
+        if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
         var url=item.streamUrl||sessionStreams[item.id];
         if(item.id==='fmab'){
           var episodeNumber=index+1;
@@ -269,7 +287,7 @@
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent=item.id==='solo'?'STREAMX searches your connected M3U playlist for each Solo Leveling episode and plays matching streams in the built-in player. If an episode is missing, connect a playlist that includes that VOD episode.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Each episode has its own watched status. Playback uses the authorized source attached to this title, when available.';
+    note.textContent=item.id==='solo'?'STREAMX searches your connected M3U playlist for each Solo Leveling episode and plays matching streams in the built-in player. If an episode is missing, connect a playlist that includes that VOD episode.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Episode artwork and episode titles load from TVmaze when available. Roku’s public listing does not expose direct per-episode URLs, so the Roku button opens its Naruto listing.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. STREAMX links out; it does not host or embed the video.':'Your connected playlist is checked for a matching title and episode first. Jujutsu Kaisen uses your 23 supplied Google Drive episode links; other anime can play when present in your connected playlist.';
     wrap.appendChild(note);
     var credit=document.createElement('span');credit.textContent=' Episode artwork and metadata: ';
     var creditLink=document.createElement('a');creditLink.href='https://www.tvmaze.com/api';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='TVmaze (CC BY-SA)';
