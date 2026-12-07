@@ -194,11 +194,45 @@
     if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
+  var artworkLookupCache=Object.create(null),artworkLookupPending=Object.create(null);
+  function findAnimeArtwork(item,done){
+    var key=String(item.title||'').toLowerCase();
+    if(artworkLookupCache[key]){done(artworkLookupCache[key]);return;}
+    if(artworkLookupPending[key]){artworkLookupPending[key].push(done);return;}
+    artworkLookupPending[key]=[done];
+    var query=encodeURIComponent(String(item.title||'').replace(/[:：]/g,' ').trim());
+    fetch('https://api.jikan.moe/v4/anime?q='+query+'&limit=1&sfw=true')
+      .then(function(response){if(!response.ok)throw new Error('Artwork lookup unavailable');return response.json();})
+      .then(function(data){
+        var entry=data&&data.data&&data.data[0],url=entry&&entry.images&&entry.images.webp&&(entry.images.webp.large_image_url||entry.images.webp.image_url)||entry&&entry.images&&entry.images.jpg&&entry.images.jpg.large_image_url||'';
+        artworkLookupCache[key]=url;
+        var callbacks=artworkLookupPending[key]||[];delete artworkLookupPending[key];callbacks.forEach(function(callback){callback(url);});
+      }).catch(function(){
+        var callbacks=artworkLookupPending[key]||[];delete artworkLookupPending[key];callbacks.forEach(function(callback){callback('');});
+      });
+  }
+  function attachPosterImage(img,item,fallback,primary){
+    var attemptedLookup=false;
+    img.onload=function(){fallback.style.display='none';img.classList.add('is-loaded');};
+    img.onerror=function(){
+      if(!attemptedLookup&&item.type==='Anime'){
+        attemptedLookup=true;
+        findAnimeArtwork(item,function(url){
+          if(url&&url!==img.src){img.src=url;return;}
+          img.remove();fallback.classList.add('is-visible');
+        });
+      }else{img.remove();fallback.classList.add('is-visible');}
+    };
+    if(primary)img.src=primary;
+    else if(item.type==='Anime'){
+      findAnimeArtwork(item,function(url){if(url)img.src=url;else fallback.classList.add('is-visible');});
+    }else fallback.classList.add('is-visible');
+  }
   function makePoster(item){
     var button=document.createElement('button');button.type='button';button.className='poster-card';button.dataset.itemId=item.id;button.setAttribute('aria-label','Open details for '+item.title);
     var art=document.createElement('span');art.className='poster-art';
-    var fallback=document.createElement('span');fallback.className='poster-fallback';fallback.textContent=(item.title||'SX').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('');art.appendChild(fallback);
-    if(item.poster){var img=document.createElement('img');img.src=item.poster;img.alt=item.title+' artwork';img.loading='lazy';img.decoding='async';img.onerror=function(){img.remove();};img.onload=function(){fallback.style.display='none';};art.appendChild(img);}
+    var fallback=document.createElement('span');fallback.className='poster-fallback';fallback.textContent=(item.title||'AN').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('');art.appendChild(fallback);
+    var img=document.createElement('img');img.alt=item.title+' artwork';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';art.appendChild(img);attachPosterImage(img,item,fallback,item.poster||'');
     var shade=document.createElement('span');shade.className='poster-gradient';art.appendChild(shade);
     var badge=document.createElement('span');badge.className='poster-badge';badge.textContent=item.type.toUpperCase();art.appendChild(badge);
     var info=document.createElement('span');info.className='poster-info';var title=document.createElement('b');title.textContent=item.title;var meta=document.createElement('small');meta.textContent=String(item.year||'—')+'  ·  '+(item.genres||[]).slice(0,2).join(' / ');
