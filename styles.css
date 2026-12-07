@@ -502,7 +502,7 @@ body{
 /* Mobile bottom navigation overlap fix */
 @media(max-width:720px){
   .sidebar>.nav-label{display:none!important}
-  .sidebar{height:66px;bottom:calc(env(safe-area-inset-bottom,0px) + 1px);padding:5px 8px;}
+  .sidebar{height:66px;bottom:calc(env(safe-area-inset-bottom,0px) - 4px);padding:5px 8px;}
   .main-nav{width:100%;min-width:0;justify-content:space-evenly;}
   .nav-item{min-width:0;flex:1 1 0;}
   .main-area{padding-bottom:calc(66px + 54px + env(safe-area-inset-bottom,0px));}
