@@ -486,3 +486,14 @@ body{
 .mobile-brand img{width:88px;height:auto;}
 .footer-brand img{width:82px;height:auto;}
 @media(max-width:760px){.mobile-brand img{width:84px;}}
+
+
+/* Artwork recovery + crisp navigation glyphs */
+.poster-art img{opacity:0;transition:opacity .25s ease,transform .55s cubic-bezier(.2,.75,.2,1)}
+.poster-art img.is-loaded{opacity:1}
+.poster-fallback{opacity:0;transition:opacity .2s ease}
+.poster-fallback.is-visible{opacity:1}
+.nav-icon{width:21px;height:21px;display:grid;place-items:center;flex:none;color:#8e9bb5}
+.nav-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active .nav-icon{color:#c2b7ff}
+.nav-item:hover .nav-icon{color:#fff}
