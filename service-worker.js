@@ -1,5 +1,5 @@
-const CACHE_NAME = "animora-shell-anime-library-v6";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-search-v2", "./app.js?v=20261206-anime-library-v6", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
+const CACHE_NAME = "animora-shell-onepunch-dub-v7";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261206-animora-search-v2", "./app.js?v=20261206-onepunch-dub-v7", "./manifest.json", "./assets/animora-logo.svg", "./assets/animora-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
