@@ -46,6 +46,47 @@
   ];
 
 
+
+  // Expanded anime discovery set. Season and episode details are fetched on demand;
+  // titles are not marked as playable unless a verified source is attached.
+  catalog = catalog.concat([
+    {id:'worlds-best-martial-artist',title:"WORLD'S BEST MARTIAL ARTIST",type:'Anime',year:2024,genres:['Action','Fantasy','Martial Arts'],rating:'TV-14',description:'Fang Ping is reborn in a parallel world and discovers a martial-arts system that drives his growth. Chinese animated series (全球高武), also known as Global Martial Arts.',poster:'',popularity:88,seasons:[{name:'Season 1 · 16 Episodes',episodes:Array.from({length:16},function(_,i){return 'Episode '+String(i+1).padStart(2,'0');})}],metadataSource:'Moviefone / Tencent Video listing · 1 season · 16 episodes'} ,
+    {id:'my-hero-academia',title:'MY HERO ACADEMIA',type:'Anime',year:2016,genres:['Action','Superhero','School'],rating:'TV-14',description:'Izuku Midoriya dreams of becoming a hero in a world where superpowers are common.',poster:'',popularity:91},
+    {id:'dragon-ball-z',title:'DRAGON BALL Z',type:'Anime',year:1989,genres:['Action','Adventure','Martial Arts'],rating:'TV-14',description:'Goku and his friends defend Earth against powerful foes.',poster:'',popularity:93},
+    {id:'dragon-ball-super',title:'DRAGON BALL SUPER',type:'Anime',year:2015,genres:['Action','Adventure','Martial Arts'],rating:'TV-14',description:'Goku encounters new rivals and powerful universes.',poster:'',popularity:89},
+    {id:'fairy-tail',title:'FAIRY TAIL',type:'Anime',year:2009,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'The mages of the Fairy Tail guild take on dangerous missions together.',poster:'',popularity:87},
+    {id:'tokyo-ghoul',title:'TOKYO GHOUL',type:'Anime',year:2014,genres:['Action','Horror','Supernatural'],rating:'TV-MA',description:'A college student is drawn into the hidden world of ghouls.',poster:'',popularity:86},
+    {id:'mob-psycho-100',title:'MOB PSYCHO 100',type:'Anime',year:2016,genres:['Action','Comedy','Supernatural'],rating:'TV-14',description:'A quiet student with extraordinary psychic abilities tries to live an ordinary life.',poster:'',popularity:89},
+    {id:'blue-lock',title:'BLUE LOCK',type:'Anime',year:2022,genres:['Sports','Drama'],rating:'TV-14',description:'Strikers compete in an intense program designed to create Japan’s ultimate forward.',poster:'',popularity:88},
+    {id:'haikyu',title:'HAIKYU!!',type:'Anime',year:2014,genres:['Sports','Comedy','Drama'],rating:'TV-14',description:'Shoyo Hinata works to become a great volleyball player.',poster:'',popularity:90},
+    {id:'dr-stone',title:'DR. STONE',type:'Anime',year:2019,genres:['Adventure','Sci-Fi'],rating:'TV-14',description:'Senku sets out to rebuild civilization through science.',poster:'',popularity:87},
+    {id:'fire-force',title:'FIRE FORCE',type:'Anime',year:2019,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Special fire soldiers investigate spontaneous human combustion.',poster:'',popularity:85},
+    {id:'chainsaw-man',title:'CHAINSAW MAN',type:'Anime',year:2022,genres:['Action','Horror','Supernatural'],rating:'TV-MA',description:'Denji becomes a devil hunter after a life-changing encounter.',poster:'',popularity:92},
+    {id:'spy-family',title:'SPY × FAMILY',type:'Anime',year:2022,genres:['Action','Comedy','Family'],rating:'TV-14',description:'A spy, an assassin, and a telepath form an unusual family.',poster:'',popularity:91},
+    {id:'vinland-saga',title:'VINLAND SAGA',type:'Anime',year:2019,genres:['Action','Adventure','Drama'],rating:'TV-MA',description:'Thorfinn grows up amid conflict and journeys toward a life beyond war.',poster:'',popularity:90},
+    {id:'code-geass',title:'CODE GEASS',type:'Anime',year:2006,genres:['Action','Drama','Sci-Fi'],rating:'TV-14',description:'Lelouch gains a mysterious power and leads a rebellion.',poster:'',popularity:89},
+    {id:'steins-gate',title:'STEINS;GATE',type:'Anime',year:2011,genres:['Sci-Fi','Thriller'],rating:'TV-14',description:'A group of friends discover a way to send messages through time.',poster:'',popularity:90},
+    {id:'sao',title:'SWORD ART ONLINE',type:'Anime',year:2012,genres:['Action','Adventure','Sci-Fi'],rating:'TV-14',description:'Players become trapped inside a virtual reality game.',poster:'',popularity:86},
+    {id:'rezero',title:'RE:ZERO − STARTING LIFE IN ANOTHER WORLD',type:'Anime',year:2016,genres:['Adventure','Drama','Fantasy'],rating:'TV-14',description:'Subaru finds himself in a fantasy world with an unusual ability.',poster:'',popularity:88},
+    {id:'overlord',title:'OVERLORD',type:'Anime',year:2015,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'A player remains in a game world after its servers shut down.',poster:'',popularity:85},
+    {id:'slime',title:'THAT TIME I GOT REINCARNATED AS A SLIME',type:'Anime',year:2018,genres:['Adventure','Comedy','Fantasy'],rating:'TV-14',description:'A man is reincarnated as a slime and builds a new community.',poster:'',popularity:89},
+    {id:'seven-deadly-sins',title:'THE SEVEN DEADLY SINS',type:'Anime',year:2014,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'A group of legendary knights reunite to protect a kingdom.',poster:'',popularity:84},
+    {id:'assassination-classroom',title:'ASSASSINATION CLASSROOM',type:'Anime',year:2015,genres:['Action','Comedy','School'],rating:'TV-14',description:'A class of students trains under an extraordinary teacher.',poster:'',popularity:87},
+    {id:'soul-eater',title:'SOUL EATER',type:'Anime',year:2008,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Students at a special academy train to create powerful weapons and meister teams.',poster:'',popularity:84},
+    {id:'noragami',title:'NORAGAMI',type:'Anime',year:2014,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'A minor god seeks followers and takes on odd jobs.',poster:'',popularity:85},
+    {id:'bungo-stray-dogs',title:'BUNGO STRAY DOGS',type:'Anime',year:2016,genres:['Action','Mystery','Supernatural'],rating:'TV-14',description:'Gifted detectives and criminals clash in a supernatural city.',poster:'',popularity:86},
+    {id:'kuroko-basketball',title:'KUROKO’S BASKETBALL',type:'Anime',year:2012,genres:['Sports','Comedy','Drama'],rating:'TV-14',description:'A high-school basketball team aims for the national championship.',poster:'',popularity:85},
+    {id:'food-wars',title:'FOOD WARS! SHOKUGEKI NO SOMA',type:'Anime',year:2015,genres:['Comedy','Drama'],rating:'TV-14',description:'Young chefs compete at an elite culinary academy.',poster:'',popularity:84},
+    {id:'promised-neverland',title:'THE PROMISED NEVERLAND',type:'Anime',year:2019,genres:['Mystery','Thriller','Fantasy'],rating:'TV-14',description:'Children uncover a disturbing secret about the world they live in.',poster:'',popularity:86},
+    {id:'classroom-elite',title:'CLASSROOM OF THE ELITE',type:'Anime',year:2017,genres:['Drama','Mystery','School'],rating:'TV-14',description:'Students compete in a school system built around strategy and merit.',poster:'',popularity:85},
+    {id:'mashle',title:'MASHLE: MAGIC AND MUSCLES',type:'Anime',year:2023,genres:['Action','Comedy','Fantasy'],rating:'TV-14',description:'A boy without magic relies on physical strength in a magical society.',poster:'',popularity:84},
+    {id:'kaiju-no-8',title:'KAIJU NO. 8',type:'Anime',year:2024,genres:['Action','Sci-Fi'],rating:'TV-14',description:'Kafka Hibino joins a defense force that battles giant monsters.',poster:'',popularity:88},
+    {id:'black-butler',title:'BLACK BUTLER',type:'Anime',year:2008,genres:['Mystery','Supernatural','Drama'],rating:'TV-14',description:'A young earl and his mysterious butler investigate strange cases.',poster:'',popularity:83},
+    {id:'gintama',title:'GINTAMA',type:'Anime',year:2006,genres:['Action','Comedy','Sci-Fi'],rating:'TV-14',description:'An odd-jobs samurai navigates an alternate-history city.',poster:'',popularity:88},
+    {id:'initial-d',title:'INITIAL D',type:'Anime',year:1998,genres:['Action','Sports','Drama'],rating:'TV-14',description:'A young driver discovers a talent for competitive street racing.',poster:'',popularity:83}
+  ]);
+
+
   // Expanded anime catalog: 79 additional titles. Sources are added only when authorized viewing options are available.
   catalog = catalog.concat([
     {id:"black-clover",title:"BLACK CLOVER",type:'Anime',year:2017,genres:["Action","Fantasy"],rating:'TV-14',description:"Explore BLACK CLOVER, a action, fantasy anime series.",poster:'',popularity:79.9,official:''},
