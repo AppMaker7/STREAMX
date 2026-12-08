@@ -37,8 +37,6 @@ In GitHub, open Settings -> Pages, select Deploy from a branch, choose main and 
 
 ## Free anime source finder
 
-The Anime library includes a source-discovery panel for Tubi, Pluto TV, RetroCrush, and Anime-Planet. These are catalog/discovery links, not guarantees that a specific series, season, episode, language track, or region is currently available for free.
+ The Anime library source panel includes Cinera and Anime-Planet, which the user supplied, plus Tubi, Pluto TV, and RetroCrush. These links open the external websites directly.
 
-Episode buttons open a title-specific provider episode only when a known licensed provider URL is present, or use a stream from the user's own authorized playlist. Otherwise, the app opens the Anime-Planet watch-online directory as a discovery guide. It does not send users to unverified upload sites or paid-service search fallbacks.
-
-Provider catalogs and regional rights change. Confirm the provider's current listing and access requirements before watching.
+Episode buttons preserve and open the user's supplied title-specific links, including the Jujutsu Kaisen Google Drive episode links and Solo Leveling Season 1 and Season 2 episode links. They can also play matching entries from an imported playlist. If no episode-specific URL or playlist match exists, the episode row opens the Anime-Planet watch guide. External-site availability and playback are controlled by those sites. Crunchyroll is not used as a provider or fallback.
