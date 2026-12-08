@@ -1,5 +1,5 @@
-const CACHE_NAME = "animeshon-shell-episode-links-v27";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261207-fire-orange-gold-v24", "./app.js?v=20261207-episode-watch-links-v19", "./manifest.json", "./assets/animeshon-logo-v5.svg", "./assets/animeshon-icon-v3.svg"];
+const CACHE_NAME = "animeshon-shell-free-watch-v28";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261207-free-watch-finder-v25", "./app.js?v=20261207-free-watch-finder-v25", "./manifest.json", "./assets/animeshon-logo-v5.svg", "./assets/animeshon-icon-v3.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
