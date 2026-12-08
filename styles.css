@@ -868,3 +868,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 .watch-sources-note{margin-top:14px;font-size:11px}
 @media(max-width:900px){.watch-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.watch-sources-panel{padding:16px}.watch-source-grid{grid-template-columns:1fr}.watch-source-card{min-height:92px}}
+
+/* Clickable episode titles */
+.episode-title-link{color:var(--text);font-weight:700;text-decoration:none;line-height:1.4}
+.episode-title-link:hover,.episode-title-link:focus-visible{color:#ffad35;text-decoration:underline}
