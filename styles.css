@@ -760,3 +760,78 @@ body{background-image:radial-gradient(ellipse at 78% -15%,rgba(230,57,70,.13),tr
 .series-category{background:radial-gradient(ellipse at 80% 20%,#473044,#1b2230 52%,#101827)!important}
 .toast{background:#18263a!important;color:#fff!important;border-color:#e6394666!important}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#f2b84b!important}
+
+/* WARM FIRE PALETTE v21 — remove cyan/blue cast throughout the entire interface */
+:root{
+  color-scheme:dark!important;
+  --bg:#100b09!important;
+  --panel:#1a100d!important;
+  --panel2:#24140f!important;
+  --panel3:#30180f!important;
+  --line:#573020!important;
+  --text:#fff8f0!important;
+  --muted:#d0b7a4!important;
+  --soft:#a88770!important;
+  --accent:#ff3b24!important;
+  --accent2:#ff7417!important;
+  --accent-gold:#ffc52e!important;
+}
+html,body,.app-shell,.main-area,.view{
+  background-color:#100b09!important;
+  color:#fff8f0!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 82% -12%,rgba(255,59,36,.22),transparent 38%),
+    radial-gradient(ellipse at 12% 38%,rgba(255,197,46,.10),transparent 32%)!important;
+}
+.sidebar,.topbar{
+  background:#120c09!important;
+  border-color:#482719!important;
+}
+.nav-item:hover,.nav-item.active{
+  background:linear-gradient(100deg,rgba(255,59,36,.22),rgba(255,116,23,.12))!important;
+  border-color:rgba(255,116,23,.55)!important;
+  box-shadow:inset 3px 0 #ff3b24!important;
+}
+.nav-icon,.nav-item.active .nav-icon{color:#ffad35!important}
+.hero,.category-hero,.browse-tile,.stat-card,.continue-card,.poster-card,
+.channel-panel,.live-player-panel,.sources-strip,.settings-card,.calendar-card,
+.release-panel,.detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog,
+.episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card,
+.profile-switch,.source-pill,.settings-profile,.channel-search,.filter-search,
+.filter-bar select,.global-search,.channel-logo,.play-orb,.calendar-day{
+  background-color:#1a100d!important;
+  color:#fff8f0!important;
+  border-color:#573020!important;
+}
+.hero{background-color:#1b100b!important}
+.hero-overlay{
+  background:linear-gradient(90deg,#100b09f5 0%,#100b09d9 25%,#100b0970 58%,#100b0912 100%),
+             linear-gradient(0deg,#100b09 0%,transparent 55%)!important;
+}
+.hero-meta,.eyebrow,.text-button,.category-mark{color:#ffad35!important}
+.hero-index b,.stat-icon,.stat-card>b,.rank-number{color:#ffc52e!important}
+.live-dot,.live-label i{background:#ff7417!important;box-shadow:0 0 12px #ff741780!important}
+.btn-light,.episode-play-link,.chip.selected,.collection-tab.selected{
+  background:linear-gradient(110deg,#ff3b24,#ff7417 62%,#ffc52e)!important;
+  border-color:#ff7417!important;color:#190b06!important;
+}
+.btn-outline,.btn-ghost,.chip,.collection-tab{
+  background:#24140f!important;border-color:#70402a!important;color:#fff0df!important;
+}
+.btn-outline:hover,.btn-ghost:hover,.poster-card:hover,.continue-card:hover{
+  border-color:#ff7417!important;background-color:#30180f!important;
+}
+.progress-fill,.epg-progress i{
+  background:linear-gradient(90deg,#ff3b24,#ff7417,#ffc52e)!important;
+}
+.category-hero,.anime-category,.movie-category,.series-category{
+  background:radial-gradient(ellipse at 82% 12%,rgba(255,59,36,.28),transparent 46%),
+             linear-gradient(120deg,#30180f,#160d09 78%)!important;
+}
+.toast{background:#30180f!important;color:#fff8f0!important;border-color:#ff7417!important}
+.avatar{background:#ffc52e!important;color:#1a0d07!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid #ffc52e!important;outline-offset:2px;
+}
