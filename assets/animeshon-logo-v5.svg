@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2080 500" role="img" aria-labelledby="title desc">
+<title id="title">Animēshon</title><desc id="desc">Animēshon logo on black with a fiery red, orange, and gold crescent emblem and title-case wordmark.</desc>
+<defs><linearGradient id="fire" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff171f"/><stop offset=".48" stop-color="#ff4b16"/><stop offset="1" stop-color="#ffd329"/></linearGradient><linearGradient id="orb" x1="0" y1="1" x2=".9" y2="0"><stop stop-color="#ffbd18"/><stop offset=".55" stop-color="#ff7417"/><stop offset="1" stop-color="#ff321f"/></linearGradient></defs>
+<rect width="2080" height="500" fill="#000"/>
+<g transform="translate(78 62)"><path d="M278 5C159 5 61 100 61 220c0 119 97 216 216 216 42 0 81-12 114-33-25 9-51 14-79 14-113 0-204-91-204-204 0-96 67-177 157-198-7-4-15-8-23-10 12-1 24-1 36 0Z" fill="url(#fire)"/><path d="M279 59c-91 0-165 74-165 165s74 165 165 165c80 0 146-57 161-132-25 23-58 37-94 37-77 0-139-62-139-139 0-37 15-71 39-96 11-12 24-22 39-29-2 0-4 0-6 0Z" fill="url(#orb)"/><circle cx="348" cy="177" r="57" fill="#000"/></g>
+<text x="590" y="345" fill="url(#fire)" font-family="Arial,Helvetica,sans-serif" font-size="254" font-weight="800" letter-spacing="-9">Animēshon</text>
+</svg>
