@@ -107,13 +107,13 @@ body.large-controls button,body.large-controls input,body.large-controls select{
 :root{
   --bg:#080a10;--panel:#111622;--panel2:#171e2d;--panel3:#202a3b;
   --line:rgba(170,190,225,.14);--text:#f5f7fc;--muted:#a3aec2;--soft:#7e8aa1;
-  --accent:#7c5cff;--accent2:#26c6da;--radius:16px;
+  --accent:#e63946;--accent2:#f2b84b;--radius:16px;
   --shadow:0 24px 70px rgba(0,0,0,.48)
 }
 html{background:var(--bg)}
 body{
- background:radial-gradient(ellipse at 75% -20%,rgba(75,91,170,.18),transparent 42%),
- radial-gradient(ellipse at 0% 40%,rgba(32,145,175,.07),transparent 34%),var(--bg);
+ background:radial-gradient(ellipse at 75% -20%,rgba(230,57,70,.16),transparent 42%),
+ radial-gradient(ellipse at 0% 40%,rgba(242,184,75,.055),transparent 34%),var(--bg);
  color:var(--text);letter-spacing:.01em
 }
 .sidebar{
@@ -124,23 +124,23 @@ body{
 .brand{padding-bottom:38px}
 .brand-mark{
  width:39px;height:39px;border:0;border-radius:12px;
- background:linear-gradient(145deg,#8b72ff,#4b3cba);
- color:white;box-shadow:0 8px 24px #6751d944
+ background:linear-gradient(145deg,#ff6b35,#a91028);
+ color:white;box-shadow:0 8px 24px #e6394644
 }
-.brand-mark span,.brand-name span,.mobile-brand span,.footer-brand span{color:#a99aff}
+.brand-mark span,.brand-name span,.mobile-brand span,.footer-brand span{color:#ffb18c}
 .brand-name{letter-spacing:2px}
 .nav-label,.eyebrow{color:#8592ac;letter-spacing:1.8px}
 .nav-item{min-height:46px;color:#aeb8ca;border-radius:10px}
-.nav-item:hover{background:rgba(125,105,255,.10);border-color:rgba(144,125,255,.14);color:white}
+.nav-item:hover{background:rgba(230,57,70,.12);border-color:rgba(255,107,53,.18);color:white}
 .nav-item.active{
- background:linear-gradient(100deg,rgba(124,92,255,.22),rgba(124,92,255,.06));
- border-color:rgba(151,130,255,.28);color:white;
- box-shadow:inset 3px 0 #8c76ff
+ background:linear-gradient(100deg,rgba(230,57,70,.20),rgba(255,107,53,.07));
+ border-color:rgba(230,57,70,.32);color:white;
+ box-shadow:inset 3px 0 #e63946
 }
-.nav-item.active .nav-icon{color:#b5a6ff}
+.nav-item.active .nav-icon{color:#ffc1a5}
 .nav-icon{color:#8290aa}
 .profile-switch{background:#111827;border-color:var(--line);border-radius:12px}
-.avatar{background:linear-gradient(145deg,#9d8aff,#5d4cc5);color:white}
+.avatar{background:linear-gradient(145deg,#ff8a55,#a91028);color:white}
 .main-area{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}
 .topbar{border-bottom-color:var(--line);margin-bottom:28px}
 .page-heading h1{font-size:23px;letter-spacing:-.6px}
@@ -148,7 +148,7 @@ body{
  background:#111827;border-color:var(--line);border-radius:12px;height:43px;
  box-shadow:inset 0 1px rgba(255,255,255,.025)
 }
-.global-search:focus-within{border-color:#8d78ff;box-shadow:0 0 0 3px #7c5cff22}
+.global-search:focus-within{border-color:#ff6b35;box-shadow:0 0 0 3px #e6394622}
 .icon-button{background:#141c2b;border-color:var(--line);border-radius:11px}
 .hero{
  border:1px solid rgba(175,190,230,.19);border-radius:20px;
@@ -160,22 +160,22 @@ body{
  linear-gradient(0deg,#080a10 0%,transparent 56%)
 }
 .hero-meta{color:#d6dcef}
-.live-dot{background:#9b89ff;box-shadow:0 0 14px #8a75ff}
+.live-dot{background:#f2b84b;box-shadow:0 0 14px #8a75ff}
 .hero-content h2{letter-spacing:-2.8px;text-shadow:0 4px 25px #0008}
 .hero-content p{color:#d0d7e6}
 .btn{border-radius:10px;letter-spacing:.8px;min-height:44px}
 .btn-light{background:linear-gradient(135deg,#f8f8ff,#dcd7ff);color:#17122d;box-shadow:0 8px 24px #0003}
 .btn-light:hover{background:#fff;box-shadow:0 10px 30px #8d7aff38}
 .btn-ghost,.btn-outline{background:rgba(16,23,37,.76);border-color:rgba(190,202,230,.24);backdrop-filter:blur(10px)}
-.btn-ghost:hover,.btn-outline:hover{background:rgba(124,92,255,.18);border-color:#8d78ff}
+.btn-ghost:hover,.btn-outline:hover{background:rgba(230,57,70,.18);border-color:#ff6b35}
 .section-heading h2,.page-intro h2,.category-hero h2{font-size:25px;letter-spacing:-.8px}
-.text-button{color:#a99aff}
+.text-button{color:#ffb18c}
 .content-section{margin-top:39px}
 .continue-card,.poster-card{
  background:#111827;border-color:var(--line);border-radius:13px;
  box-shadow:0 8px 25px rgba(0,0,0,.13)
 }
-.continue-card:hover,.poster-card:hover{border-color:rgba(160,143,255,.65);box-shadow:0 15px 36px #0005}
+.continue-card:hover,.poster-card:hover{border-color:rgba(255,107,53,.7);box-shadow:0 15px 36px #0005}
 .poster-art{background:#171e2d}
 .poster-badge{border-radius:6px;background:rgba(10,13,22,.82);border-color:#ffffff30;backdrop-filter:blur(8px)}
 .poster-info{padding:11px}
@@ -188,18 +188,18 @@ body{
 }
 .category-hero{
  border:1px solid var(--line);border-radius:18px;
- background:radial-gradient(ellipse at 80% 10%,rgba(124,92,255,.22),transparent 45%),linear-gradient(120deg,#151c2c,#0d1320);
+ background:radial-gradient(ellipse at 80% 10%,rgba(230,57,70,.20),transparent 45%),linear-gradient(120deg,#151c2c,#0d1320);
  box-shadow:var(--shadow)
 }
-.category-mark{color:#9c8bff}
+.category-mark{color:#ff9b72}
 .page-intro p,.category-hero p{color:#aab5c9;line-height:1.75}
 .filter-bar select,.filter-search,.vod-search,.channel-search,.nfl-directory-controls input,.nfl-directory-controls select,
 .dialog-form input,.dialog-form select,.dialog-form textarea{
  background:#111827;border-color:var(--line);border-radius:10px;color:var(--text)
 }
-.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#8d78ff;outline:none;box-shadow:0 0 0 3px #7c5cff20}
+.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#ff6b35;outline:none;box-shadow:0 0 0 3px #e6394620}
 .chip,.collection-tab{border-color:var(--line);background:#121a29;color:#aeb9ce;border-radius:999px}
-.chip.selected,.collection-tab.selected{background:#7c5cff24;border-color:#8c76ff;color:#e5dfff}
+.chip.selected,.collection-tab.selected{background:#e6394624;border-color:#e63946;color:#ffe0ca}
 .detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog{
  background:#101725;border-color:var(--line);border-radius:18px;box-shadow:0 30px 100px #000b
 }
@@ -207,14 +207,14 @@ body{
 .episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card{
  background:#151e2e;border-color:var(--line);border-radius:11px
 }
-.episode-play-link{background:linear-gradient(135deg,#8a74ff,#5b48c7);border:0;border-radius:8px;color:#fff}
+.episode-play-link{background:linear-gradient(135deg,#ff6b35,#a91028);border:0;border-radius:8px;color:#fff}
 .episode-play-link:hover{filter:brightness(1.12)}
-.progress-fill,.epg-progress i{background:linear-gradient(90deg,#7c5cff,#26c6da)}
-.toast{background:#e9e7ff;color:#15122a;border:0;border-radius:12px}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a99aff;outline-offset:3px}
+.progress-fill,.epg-progress i{background:linear-gradient(90deg,#e63946,#f2b84b)}
+.toast{background:#ffe2c8;color:#241018;border:0;border-radius:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffb18c;outline-offset:3px}
 @media(max-width:720px){
  .sidebar{background:rgba(9,12,20,.97);border-top-color:var(--line);backdrop-filter:blur(18px)}
- .nav-item.active{box-shadow:inset 0 2px #8c76ff}
+ .nav-item.active{box-shadow:inset 0 2px #e63946}
  .hero{border-radius:15px}
  .hero-overlay{background:linear-gradient(90deg,#080a10eF,#080a10a0 75%),linear-gradient(0deg,#080a10 0%,transparent 72%)}
  .hero-content h2{font-size:clamp(27px,8vw,36px)}
@@ -261,8 +261,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 body{
   background:
-    radial-gradient(ellipse at 76% -12%,rgba(117,91,255,.16),transparent 34%),
-    radial-gradient(ellipse at 8% 36%,rgba(49,184,202,.055),transparent 28%),
+    radial-gradient(ellipse at 76% -12%,rgba(230,57,70,.16),transparent 34%),
+    radial-gradient(ellipse at 8% 36%,rgba(242,184,75,.05),transparent 28%),
     #070910;
   letter-spacing:.012em;
 }
@@ -692,3 +692,30 @@ body{background:#090e17}
  .hero{height:360px}
  .poster-grid{gap:8px}
 }
+
+
+/* FINAL BRAND PALETTE OVERRIDE — remove legacy violet/teal styling */
+:root{
+ --bg:#090e17!important;--panel:#111b2a!important;--panel2:#172337!important;--panel3:#202e43!important;
+ --line:rgba(190,202,225,.15)!important;--text:#f7f8fc!important;--muted:#aab6c8!important;--soft:#8290a5!important;
+ --accent:#e63946!important;--accent2:#f2b84b!important;--radius:12px!important;
+}
+html,body{background-color:#090e17!important;color:#f7f8fc}
+body{background-image:radial-gradient(ellipse at 78% -15%,rgba(230,57,70,.16),transparent 38%),radial-gradient(ellipse at 8% 40%,rgba(242,184,75,.045),transparent 30%)!important}
+.sidebar{background:rgba(9,14,23,.97)!important;border-color:#2b3b52!important}
+.nav-item:hover,.nav-item.active{background:rgba(230,57,70,.14)!important;border-color:rgba(230,57,70,.38)!important;color:#fff!important;box-shadow:inset 3px 0 #e63946!important}
+.nav-item.active .nav-icon,.nav-icon{color:#ff9a78!important}
+.brand-logo,.mobile-brand img,.footer-brand img{filter:none!important}
+.global-search:focus-within,.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#ff6b35!important;box-shadow:0 0 0 3px #ff6b3522!important}
+.hero-overlay{background:linear-gradient(90deg,#090e17f5 0%,#090e17dc 25%,#090e1778 58%,#090e1710 100%),linear-gradient(0deg,#090e17 0%,transparent 55%)!important}
+.live-dot{background:#f2b84b!important;box-shadow:0 0 14px #f2b84b99!important}
+.btn-light,.episode-play-link{background:linear-gradient(110deg,#e63946,#ff6b35)!important;color:white!important;border:0!important}
+.btn-light:hover,.episode-play-link:hover{filter:brightness(1.12)}
+.text-button,.eyebrow{color:#ff9a78!important}
+.chip.selected,.collection-tab.selected{background:linear-gradient(110deg,#e63946,#ff6b35)!important;border-color:#ff7950!important;color:#fff!important}
+.progress-fill,.epg-progress i{background:linear-gradient(90deg,#e63946,#ff6b35,#f2b84b)!important}
+.category-hero{background:radial-gradient(ellipse at 80% 10%,rgba(230,57,70,.20),transparent 45%),linear-gradient(120deg,#172337,#0d1420)!important}
+.category-mark{color:#ff9a78!important}
+.poster-card:hover,.continue-card:hover{border-color:#ff6b35!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#f2b84b!important}
+.toast{background:#ffe2c8!important;color:#241018!important}
