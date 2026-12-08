@@ -835,3 +835,11 @@ body{
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
   outline:2px solid #ffc52e!important;outline-offset:2px;
 }
+
+/* Related anime, movies and OVAs in the detail guide */
+.related-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 20px}
+.related-media-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.related-media-card img{width:48px;height:68px;flex:none;object-fit:cover;border-radius:6px;background:var(--panel3)}
+.related-media-card span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.related-media-card b{font-size:11px;line-height:1.35}
+.related-media-card small{font-size:9px;color:var(--muted)}
