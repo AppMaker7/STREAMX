@@ -508,3 +508,76 @@ body{
   .main-area{padding-bottom:calc(66px + 54px + env(safe-area-inset-bottom,0px));}
   .app-footer{margin-bottom:12px}
 }
+
+
+/* amimora — slate, crimson, ember and gold visual system */
+:root{
+  color-scheme:dark;
+  --bg:#0b111b;
+  --panel:#111b2a;
+  --panel2:#172337;
+  --panel3:#202f45;
+  --line:#2b3b52;
+  --text:#f5f7fb;
+  --muted:#aab7c9;
+  --soft:#8190a5;
+  --white:#fff;
+  --accent:#e63946;
+  --accent-hot:#ff6b35;
+  --accent-gold:#f2b84b;
+  --shadow:0 24px 76px #030711b8;
+}
+body{background:radial-gradient(ellipse at 78% -12%,#20283a 0%,#0b111b 48%);color:var(--text)}
+.sidebar{background:#0c1421;border-right-color:#26364c}
+.brand-logo{filter:drop-shadow(0 5px 18px #e6394630)}
+.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#e6394622,#ff6b3510);border-color:#e6394655;color:#fff}
+.nav-item.active .nav-icon,.nav-item:hover .nav-icon{color:#ff6b35}
+.nav-icon{color:#8798b1}
+.topbar{border-bottom-color:#29384c}
+.global-search,.filter-search,.filter-bar select,.channel-search{background:#111c2c;border-color:#34445b}
+.global-search:focus-within,.filter-search:focus-within{border-color:#e63946;box-shadow:0 0 0 3px #e639461c}
+.hero{border-color:#39445a;background:#101a29}
+.hero-overlay{background:linear-gradient(90deg,#0b111bf2 0%,#0b111bd9 25%,#0b111b70 58%,#0b111b12 100%),linear-gradient(0deg,#0b111b 0%,transparent 50%)}
+.live-dot,.live-label i{background:#ff6b35;box-shadow:0 0 12px #ff6b3580}
+.hero-meta,.hero-index b{color:#f2b84b}
+.hero-content h2{color:#fff}
+.btn-light{background:linear-gradient(115deg,#e63946,#ff6b35);color:#fff;box-shadow:0 7px 22px #e6394626}
+.btn-light:hover{background:linear-gradient(115deg,#f04a56,#ff854c)}
+.btn-ghost,.btn-outline{background:#121e30;border-color:#46556c;color:#f3f5fa}
+.btn-ghost:hover,.btn-outline:hover{background:#202d42;border-color:#e63946}
+.text-button:hover{color:#ffb15b}
+.stat-card,.continue-card,.poster-card,.channel-panel,.live-player-panel,.sources-strip,.settings-card,.calendar-card,.release-panel{background:linear-gradient(145deg,#172337,#101a29);border-color:#2d3e56}
+.stat-icon,.stat-card>b{color:#f2b84b}
+.progress-track{background:#35445a}
+.progress-fill{background:linear-gradient(90deg,#e63946,#ff8a42)}
+.poster-card:hover,.poster-card:focus-visible{border-color:#f2b84b}
+.poster-badge{border-color:#ffb15b88;background:#111827d9;color:#ffd28a}
+.rank-number{color:#f2b84b;-webkit-text-stroke:1px #f2b84b}
+.rank-card:hover .rank-number{color:#ff6b35}
+.browse-tile,.category-hero{background:linear-gradient(125deg,#202b40,#111a29 68%,#251c27);border-color:#35445b}
+.browse-tile>span,.browse-tile i{color:#ff9a54}
+.browse-tile:hover{border-color:#e63946}
+.anime-category{background:radial-gradient(ellipse at 80% 20%,#542b3a,#1b1d2b 52%,#101827)}
+.movie-category{background:radial-gradient(ellipse at 80% 20%,#51402b,#1b2230 52%,#101827)}
+.series-category{background:radial-gradient(ellipse at 80% 20%,#473044,#1b2230 52%,#101827)}
+.chip,.collection-tab{background:#152238;border-color:#3a4b63;color:#bac6d8}
+.chip:hover,.chip.selected,.collection-tab.selected{background:linear-gradient(110deg,#e63946,#ff6b35);border-color:#ff7950;color:#fff}
+.empty-state{background:linear-gradient(145deg,#18263a,#101a29);border-color:#34445b}
+.empty-symbol{border-color:#e6394677;color:#ff9b55}
+.detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog{background:#111b2a;border-color:#40516a}
+.detail-season-area{border-top-color:#34445b}
+.episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card{background:linear-gradient(135deg,#1a2940,#111b2a);border-color:#34445b}
+.channel-row:hover,.channel-row.selected{background:#26354b}
+.channel-logo,.play-orb{background:#25344a;border-color:#e6394688;color:#ffb15b}
+.calendar-day{background:#172337;border-color:#34445b}
+.calendar-day.today{border-color:#e63946;color:#ffb15b}
+.calendar-day.has-release:after{background:#ff6b35}
+.setting-row input{accent-color:#e63946}
+.profile-switch,.source-pill,.settings-profile{background:#172337;border-color:#35465f}
+.avatar{background:#f2b84b;color:#17202d}
+.app-footer{border-top-color:#2b3b52;color:#8292a9}
+.footer-brand{color:#f2b84b}
+.toast{background:#18263a;border:1px solid #e6394666;color:#fff}
+@media(max-width:760px){
+ .hero-overlay{background:linear-gradient(90deg,#0b111be8,#0b111b30),linear-gradient(0deg,#0b111b 0%,#0b111b22 75%,transparent)}
+}
