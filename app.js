@@ -174,23 +174,9 @@
         poster:'',popularity:70,seasons:entry.seasons||[],episodeLinks:entry.episodeLinks||[],freeSources:[{name:entry.source,url:entry.source==='Tubi'?freeTubiUrl:freePlutoUrl,mode:entry.source==='Pluto TV'?'Free on-demand catalog':'On-demand catalog'}]});
     }
   });
-  var freeSourceIds={
-    'hunter-x-hunter':['Tubi','Pluto TV'],'death-note':['Tubi','Pluto TV'],'jojo':['Tubi','Pluto TV'],
-    'naruto':['Tubi','Pluto TV'],'inuyasha':['Tubi','Pluto TV'],'sailor-moon':['Tubi'],
-    'ghost-in-the-shell-sac':['Tubi'],'blood-plus':['Tubi'],'terror-in-resonance':['Tubi'],
-    'kabaneri':['Tubi'],'twelve-kingdoms':['Tubi'],'ranma-half':['Tubi'],
-    'one-piece':['Pluto TV'],'boruto':['Pluto TV'],'dororo':['Pluto TV'],
-    'vinland-saga':['Pluto TV'],'vampire-knight':['Pluto TV'],'speed-racer':['Pluto TV']
-  };
-  catalog.forEach(function(item){
-    var names=freeSourceIds[item.id];
-    if(names&&!item.freeSources)item.freeSources=names.map(function(name){return {name:name,url:name==='Tubi'?freeTubiUrl:freePlutoUrl,mode:name==='Pluto TV'?'Scheduled channel / rotating on-demand':'On-demand catalog'};});
-  });
-
-  var jjkDriveEpisodes=[{"number":1,"url":"https://drive.google.com/file/d/1-gzkX3g1uOBO7VIDZrDn3BQXOEWKWQuM/view"},{"number":2,"url":"https://drive.google.com/file/d/1lbd0WDaCAfILZh6KNvp5v7ybj4wCZNv7/view"},{"number":3,"url":"https://drive.google.com/file/d/1Pc1IS4P1XSSK8nHykEmKMI62TRE2u2ME/view"},{"number":4,"url":"https://drive.google.com/file/d/1krlsytMsDMa6oeUJdvd_vrRj8rNN7OYu/view"},{"number":5,"url":"https://drive.google.com/file/d/1nsrF9TYEmwXzmAGSTlRqKD5BsyPcKzyN/view"},{"number":6,"url":"https://drive.google.com/file/d/1NRKr-sqdVuv-Mv1UpwowHOeJykwox_AN/view"},{"number":7,"url":"https://drive.google.com/file/d/1VxzDrXKB-OPibQAHlMZTrI9A2AJZxdXS/view"},{"number":8,"url":"https://drive.google.com/file/d/1RKbzpBoFa-TXaJ0ULmPkNrXropFSM2HB/view"},{"number":9,"url":"https://drive.google.com/file/d/1jdMorrNIUXC4lCnUKmbBblkLuOK2CnPc/view"},{"number":10,"url":"https://drive.google.com/file/d/1_jXKGMXE1iMRqXVMq-xslI1NOYUHG9n8/view"},{"number":11,"url":"https://drive.google.com/file/d/1oAm5hRpWPEW_Xz-jRuGuPWFM8lc-6qU/view"},{"number":12,"url":"https://drive.google.com/file/d/1SO-Irr557UIWxf_otvxJ3DXU5ijDhIlJ/view"},{"number":13,"url":"https://drive.google.com/file/d/1cMHBLHeZIExD7ycKJ2_cKoWDmY5oHupM/view"},{"number":14,"url":"https://drive.google.com/file/d/1eQhWkAF289v_6VI7SZ2agXJE-gr8rWeU/view"},{"number":15,"url":"https://drive.google.com/file/d/1PxEnaR4-pIjRAuU6eqY6h8bTK2j-CPiZ/view"},{"number":16,"url":"https://drive.google.com/file/d/1wtM1epoqmGLA1NEz6p_CowoVwUV-tdd3/view"},{"number":17,"url":"https://drive.google.com/file/d/1mviA7Ss3_WP06Cfi9qm0yLvcBDiMTTf_/view"},{"number":18,"url":"https://drive.google.com/file/d/1LFiA_fR4pJRt5VS7CVkT_KlYoRqnU7E9/view"},{"number":19,"url":"https://drive.google.com/file/d/1TGuJlLasdJ44Q0p23vQKpq4IjvjWkXds/view"},{"number":20,"url":"https://drive.google.com/file/d/1cWzGlGX3fLSGYKIb3w280cv6aHyI7ZHj/view"},{"number":21,"url":"https://drive.google.com/file/d/1TNmN3GcPtG5Nh8agqLLybWdlXWmV4YAI/view"},{"number":22,"url":"https://drive.google.com/file/d/1hGsLPV2HVo30uxZYvIkVoWf5VcvL-Zy6/view"},{"number":23,"url":"https://drive.google.com/file/d/1r0bYF72DZ_jLTIOZUPn0Uk-pxraVoy71/view"}];
-  var soloSeason1Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-1-english-dub.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-2-english.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-3-english-dub.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-4-english-dub.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-5-english-dub.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-7-english-dub.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-8-english-dub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-9-english-dub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-10-english-dub.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-11-english-dub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-episode-12-english-dub.html'}];
-  var soloSeason2Episodes=[{number:1,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-1-eng.html'},{number:2,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-2-eng-sub.html'},{number:3,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-3-english-subbed.html'},{number:4,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-4-english.html'},{number:5,url:'https://www.sololevelingseason2.com/2025/01/solo-leveling-season-2-episode-5-eng.html'},{number:6,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-6-english.html'},{number:7,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-7-eng.html'},{number:8,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-8-english-sub.html'},{number:9,url:'https://www.sololevelingseason2.com/2025/02/solo-leveling-season-2-episode-9-eng-sub.html'},{number:10,url:'https://www.sololevelingseason2.com/2025/03/solo-leveling-season-2-episode-10-english.html'},{number:11,url:'https://www.sololevelingseason2.com/2025/10/solo-leveling-season-2-episode-11-eng-sub.html'},{number:12,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-12-english.html'},{number:13,url:'https://www.sololevelingseason2.com/2025/11/solo-leveling-season-2-episode-13-english.html'}];
-  var soloSeason1AltEpisodes=[{number:1,url:'https://odysee.com/@AnimatonKing:4/getvid-(2):d'}];
+  // Unverified third-party episode URLs are intentionally excluded. Only
+  // supplied, title-specific licensed provider links and the user's own
+  // authorized playlist sources are used for playback.
 
 
   var defaultState = {activeProfileId:'profile-main',profiles:[{id:'profile-main',name:'Main Profile',avatar:'S',watchlist:[],history:[],collections:[],custom:[],releases:[]}],preferences:{reduceMotion:false,largeControls:false}};
@@ -433,9 +419,14 @@
     else if(item.official){detailCopy+='\n\nNo free source is confirmed for this title yet. It is not marked as free-to-watch.';}
     $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
-    $('detail-watch').textContent=item.id==='jjk'?'CHOOSE GOOGLE DRIVE EPISODE ↓':item.id==='solo'?'GO TO EPISODES ↓':item.freeSources&&item.freeSources.length?'OPEN FREE SOURCE ↗':(item.id==='naruto'||item.id==='fmab')?'OPEN SOURCE ↗':item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.official?'CHECK SOURCE ↗':'SOURCE NOT ADDED';
-    $('detail-watch').disabled=item.id==='jjk'?false:!item.freeSources?.length&& !item.official&&!item.streamUrl&&!sessionStreams[item.id];
-    $('detail-watch').onclick=function(){if(item.id==='jjk'||item.id==='solo'){$('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});return;}if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}var url=item.streamUrl||sessionStreams[item.id];if(url){playMedia(item,url,'');return;}if(item.official)window.open(item.official,'_blank','noopener,noreferrer');else notify('No free source is listed for this title yet.');};
+    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.freeSources&&item.freeSources.length?'OPEN FREE CATALOG ↗':'VIEW EPISODES ↓';
+    $('detail-watch').disabled=false;
+    $('detail-watch').onclick=function(){
+      var url=item.streamUrl||sessionStreams[item.id];
+      if(url){playMedia(item,url,'');return;}
+      if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}
+      $('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});
+    };
     updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
     renderDetailSeasons(item);openModal('detail-modal');
   }
@@ -608,6 +599,8 @@
       var episodeKey=chosen.name+' · '+ep;
       var watched=profile().history.some(function(h){return h.id===item.id&&h.episode===episodeKey&&h.watched===true;});
       var metadata=episodeData.filter(function(ep){return !chosen.tvmazeSeason||Number(ep.season)===Number(chosen.tvmazeSeason);})[index]||episodeData[index]||null;
+      var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
+      var directEpisodeUrl=episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
       var row=document.createElement('div');row.className='episode-row';
       var art=document.createElement('img');art.className='episode-art';art.alt=metadata&&metadata.name?metadata.name+' episode artwork':ep+' artwork';
       art.loading='lazy';art.decoding='async';art.src=metadata&&metadata.image&&(metadata.image.original||metadata.image.medium)?(metadata.image.original||metadata.image.medium):(item.banner||item.poster||'');
@@ -617,41 +610,19 @@
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:directEpisodeUrl?'DIRECT LINK · Existing episode source':item.official?'OFFICIAL SERIES PAGE · Opens provider page':'OFFICIAL SEARCH · Find this episode on Crunchyroll';
+      sub.textContent=watched?'WATCHED · '+chosen.name:directEpisodeUrl?'FREE PROVIDER EPISODE LINK':'NO VERIFIED FREE EPISODE LINK';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
-      var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
-      var soloEpisode=item.id==='solo'?(activeSeason===0?soloSeason1Episodes.find(function(link){return link.number===index+1;}):activeSeason===1?soloSeason2Episodes.find(function(link){return link.number===index+1;}):null):null;
-      var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
-      var exactEpisodeUrl=episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
-      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:exactEpisodeUrl;
-      var action;
-      action=document.createElement('button');
-      action.type='button';
-      action.className='episode-play-link';
-      action.textContent='PLAY EPISODE';
-      var officialEpisodeSearchUrl='https://www.crunchyroll.com/search?q='+encodeURIComponent(item.title+' '+(metadata&&metadata.name?metadata.name:ep));
-      if(directEpisodeUrl){
-        action.textContent='PLAY EPISODE';
-        action.addEventListener('click',function(){
-          window.open(directEpisodeUrl,'_blank','noopener,noreferrer');
-        });
-      } else {
-        action.textContent=item.official?'OPEN OFFICIAL WATCH PAGE':'FIND OFFICIAL EPISODE';
-        action.addEventListener('click',function(){
-          var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
-          if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
-          var url=item.streamUrl||sessionStreams[item.id];
-          if(item.id==='fmab'){
-            var episodeNumber=index+1;
-            url='https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub/fullmetal-alchemist-brotherhood-eng-dub-season-1-e'+episodeNumber;
-            window.open(url,'_blank','noopener,noreferrer');return;
-          }
-          if(url){playMedia(item,url,episodeKey);return;}
-          if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
-          window.open(officialEpisodeSearchUrl,'_blank','noopener,noreferrer');
-        });
-      }
+      var action=document.createElement('button');action.type='button';action.className='episode-play-link';
+      action.textContent=directEpisodeUrl?'OPEN FREE EPISODE':'CHECK FREE OPTIONS';
+      action.addEventListener('click',function(){
+        if(directEpisodeUrl){window.open(directEpisodeUrl,'_blank','noopener,noreferrer');return;}
+        var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
+        if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
+        var url=item.streamUrl||sessionStreams[item.id];
+        if(url){playMedia(item,url,episodeKey);return;}
+        window.open('https://www.anime-planet.com/anime/watch-online/','_blank','noopener,noreferrer');
+      });
       var mark=document.createElement('button');mark.type='button';
       mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
       mark.setAttribute('aria-label',(watched?'Unmark ':'Mark watched ')+ep);
@@ -662,15 +633,12 @@
         else history.unshift({id:item.id,name:item.title,type:item.type,episode:episodeKey,position:0,duration:0,progress:1,watched:true,updated:Date.now(),poster:item.poster||''});
         saveState();renderDetailSeasons(item);
       });
-      actions.appendChild(action);
-      var soloAlt=item.id==='solo'&&activeSeason===0?soloSeason1AltEpisodes.find(function(link){return link.number===index+1;}):null;
-      if(soloAlt){var altLink=document.createElement('button');altLink.type='button';altLink.className='episode-play-link';altLink.textContent='ALT LINK';altLink.addEventListener('click',function(){window.open(soloAlt.url,'_blank','noopener,noreferrer');});actions.appendChild(altLink);}
-      actions.appendChild(mark);
+      actions.appendChild(action);actions.appendChild(mark);
       row.appendChild(art);row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent='Direct episode URLs are used when a source has been supplied. Otherwise, each episode opens its official series page or a Crunchyroll search for that exact episode title. Search results and regional availability can vary; Animēshon does not host video.';
+    note.textContent='Only title-specific links from a known licensed provider or your own authorized playlist are opened as episodes. Otherwise, CHECK FREE OPTIONS opens the Anime-Planet watch-online directory; it is a discovery guide, not a promise that a free episode is available.';
     wrap.appendChild(note);
     if(item.relatedMedia&&item.relatedMedia.length){
       var relatedHeading=document.createElement('h3');relatedHeading.textContent='Related movies, OVAs, specials & connected anime';wrap.appendChild(relatedHeading);
