@@ -1,6 +1,6 @@
 {
-  "name": "ANIMORA — Anime",
-  "short_name": "ANIMORA",
+  "name": "amimora — Anime",
+  "short_name": "amimora",
   "description": "Discover anime, explore episode guides, and build your personal watchlist.",
   "start_url": "./",
   "scope": "./",
