@@ -617,7 +617,7 @@
       var copy=document.createElement('span');copy.className='episode-copy';
       var name=document.createElement('b');name.textContent=metadata&&metadata.name?metadata.name:ep;
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:item.id==='jjk'?'Your supplied episode link':item.id==='one-piece'?'Existing episode catalog entry':exactEpisodeUrl?'FREE · Exact episode link on Pluto TV':item.id==='naruto'?'Episode '+(index+1)+' · No exact free link verified yet':item.id==='fmab'?'English dub · Existing episode source':item.id==='solo'?(activeSeason===1?'English Dub · Season 2':'English Dub · Season 1'):'Episode entry · Exact free source not verified';
+      sub.textContent=watched?'WATCHED · '+chosen.name:directEpisodeUrl?'DIRECT LINK · Existing episode source':item.official?'OFFICIAL SERIES PAGE · Opens provider page':'OFFICIAL SEARCH · Find this episode on Crunchyroll';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
@@ -630,27 +630,28 @@
       action.type='button';
       action.className='episode-play-link';
       action.textContent='PLAY EPISODE';
+      var officialEpisodeSearchUrl='https://www.crunchyroll.com/search?q='+encodeURIComponent(item.title+' '+(metadata&&metadata.name?metadata.name:ep));
       if(directEpisodeUrl){
+        action.textContent='PLAY EPISODE';
         action.addEventListener('click',function(){
           window.open(directEpisodeUrl,'_blank','noopener,noreferrer');
         });
-      } else if(item.id!=='jjk'&&item.id!=='solo'&&item.id!=='fmab'&&item.id!=='naruto'&&item.id!=='one-piece'){
-        action.disabled=true;action.textContent='FREE LINK NOT VERIFIED';
+      } else {
+        action.textContent=item.official?'OPEN OFFICIAL WATCH PAGE':'FIND OFFICIAL EPISODE';
+        action.addEventListener('click',function(){
+          var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
+          if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
+          var url=item.streamUrl||sessionStreams[item.id];
+          if(item.id==='fmab'){
+            var episodeNumber=index+1;
+            url='https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub/fullmetal-alchemist-brotherhood-eng-dub-season-1-e'+episodeNumber;
+            window.open(url,'_blank','noopener,noreferrer');return;
+          }
+          if(url){playMedia(item,url,episodeKey);return;}
+          if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
+          window.open(officialEpisodeSearchUrl,'_blank','noopener,noreferrer');
+        });
       }
-      if(!directEpisodeUrl)action.addEventListener('click',function(){
-        if(item.id==='solo'){notify('No viewing source is attached to this episode yet.');return;}
-        var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
-        if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
-        var url=item.streamUrl||sessionStreams[item.id];
-        if(item.id==='fmab'){
-          var episodeNumber=index+1;
-          url='https://amasian.tv/video/series/fullmetal-alchemist-brotherhood-eng-dub/fullmetal-alchemist-brotherhood-eng-dub-season-1-e'+episodeNumber;
-          window.open(url,'_blank','noopener,noreferrer');return;
-        }
-        if(url){playMedia(item,url,episodeKey);return;}
-        if(item.official){window.open(item.official,'_blank','noopener,noreferrer');return;}
-        notify('No viewing source is attached to this title yet.');
-      });
       var mark=document.createElement('button');mark.type='button';
       mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
       mark.setAttribute('aria-label',(watched?'Unmark ':'Mark watched ')+ep);
@@ -669,7 +670,7 @@
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
     var note=document.createElement('p');note.className='fine-print';
-    note.textContent=item.id==='solo'?'Your supplied Solo Leveling episode links are assigned to Season 1.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Open the Naruto Roku listing to check available viewing options.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. Animēshon links out; it does not host or embed the video.':'Jujutsu Kaisen uses your 23 supplied Google Drive episode links. Other titles open their saved viewing pages when available.';
+    note.textContent='Direct episode URLs are used when a source has been supplied. Otherwise, each episode opens its official series page or a Crunchyroll search for that exact episode title. Search results and regional availability can vary; Animēshon does not host video.';
     wrap.appendChild(note);
     if(item.relatedMedia&&item.relatedMedia.length){
       var relatedHeading=document.createElement('h3');relatedHeading.textContent='Related movies, OVAs, specials & connected anime';wrap.appendChild(relatedHeading);
