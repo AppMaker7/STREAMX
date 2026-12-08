@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070910">
-  <meta name="description" content="amimora — your personal anime library, episode guide, and watchlist.">
+  <meta name="description" content="Animēshon — your personal anime library, episode guide, and watchlist.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
-  <title>amimora — Anime</title>
+  <title>Animēshon — Anime</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <body>
 <div class="app-shell">
   <aside class="sidebar" aria-label="Main navigation">
-    <button class="brand" data-view="home" aria-label="amimora home"><img class="brand-logo" src="assets/animora-logo.svg" alt="amimora"></button>
+    <button class="brand" data-view="home" aria-label="Animēshon home"><img class="brand-logo" src="assets/animeshon-logo.svg" alt="Animēshon"></button>
     <div class="nav-label">ANIME LIBRARY</div>
     <nav class="main-nav">
       <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
@@ -37,7 +37,7 @@
 
   <main class="main-area">
     <header class="topbar">
-      <div class="mobile-brand"><img src="assets/animora-logo.svg" alt="amimora"></div>
+      <div class="mobile-brand"><img src="assets/animeshon-logo.svg" alt="Animēshon"></div>
       <div class="page-heading"><span class="eyebrow">YOUR ANIME SPACE</span><h1 id="page-title">Home</h1></div>
       <div class="top-actions">
         <label class="global-search" for="global-search-input"><span>⌕</span><input id="global-search-input" type="search" placeholder="Search titles, genres…" autocomplete="off"><kbd>/</kbd></label>
@@ -122,7 +122,7 @@
     </section>
 
     <section class="view removed-feature" id="live-view">
-      <div class="page-intro"><div><span class="eyebrow">YOUR AUTHORIZED CHANNELS</span><h2>Live TV</h2><p>Import an M3U/M3U8 playlist you are authorized to use. amimora does not provide channels or paid subscriptions.</p></div><button class="btn btn-light" id="live-import">＋ IMPORT PLAYLIST</button></div>
+      <div class="page-intro"><div><span class="eyebrow">YOUR AUTHORIZED CHANNELS</span><h2>Live TV</h2><p>Import an M3U/M3U8 playlist you are authorized to use. Animēshon does not provide channels or paid subscriptions.</p></div><button class="btn btn-light" id="live-import">＋ IMPORT PLAYLIST</button></div>
       <div class="live-layout">
         <div class="channel-panel">
           <div class="panel-title"><div><span class="eyebrow">CHANNEL GUIDE</span><h3 id="channel-total">0 channels</h3></div><button class="icon-button" id="channel-refresh" aria-label="Refresh channel list">↻</button></div>
@@ -133,7 +133,7 @@
         <div class="live-player-panel">
           <div class="video-stage">
             <video id="live-video" controls playsinline preload="metadata" aria-label="Live TV player"></video>
-            <div class="video-empty" id="video-empty"><span class="play-orb">▶</span><b>amimora PLAYER</b><small>Select a channel to start watching</small></div>
+            <div class="video-empty" id="video-empty"><span class="play-orb">▶</span><b>Animēshon PLAYER</b><small>Select a channel to start watching</small></div>
           </div>
           <div class="player-details"><div><span class="eyebrow">NOW SELECTED</span><h3 id="playing-title">Nothing playing</h3><p id="playing-meta">Your selected channel will appear here.</p></div><span class="live-label"><i></i> LIVE</span></div>
           <div class="player-tools"><label>SUBTITLES <select id="subtitle-select" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="audio-select" aria-label="Audio track" disabled><option>Default</option></select></label><button class="text-button" id="fullscreen-live">FULLSCREEN ↗</button></div>
@@ -159,7 +159,7 @@
     </section>
 
     <section class="view" id="sports-view">
-      <div class="page-intro sports-intro"><div><span class="eyebrow">SCORES · SCHEDULES · YOUR ROSTER</span><h2>Sports Center</h2><p>Follow the leagues you watch and keep your fantasy players close while amimora plays your shows.</p></div><button class="btn btn-outline" id="sports-refresh">↻ REFRESH SCORES</button></div>
+      <div class="page-intro sports-intro"><div><span class="eyebrow">SCORES · SCHEDULES · YOUR ROSTER</span><h2>Sports Center</h2><p>Follow the leagues you watch and keep your fantasy players close while Animēshon plays your shows.</p></div><button class="btn btn-outline" id="sports-refresh">↻ REFRESH SCORES</button></div>
       <div class="sports-layout">
         <div class="sports-panel fantasy-panel">
           <div class="panel-title"><div><span class="eyebrow">FANTASY WATCHLIST</span><h3>Your players</h3></div><span class="sports-live-pill">WATCH MODE</span></div>
@@ -197,12 +197,12 @@
         <div class="settings-card"><span class="eyebrow">PROFILES</span><h3>Who's watching?</h3><p>Create separate profiles with their own lists and viewing history.</p><div id="settings-profiles" class="settings-profile-list"></div><button class="btn btn-outline" id="add-profile">＋ ADD PROFILE</button></div>
         <div class="settings-card removed-feature"><span class="eyebrow">PLAYBACK SOURCES</span><h3>Connect your media</h3><p>Load a local M3U/M3U8 file or a playlist URL from a provider you are authorized to use. Playlist data stays in this page session.</p><div class="file-actions"><button class="btn btn-light" id="settings-import">IMPORT M3U / M3U8</button><label class="source-url-label" for="playlist-url">PLAYLIST URL</label><input id="playlist-url" type="url" placeholder="https://provider.example/playlist.m3u"><button class="btn btn-outline" id="add-playlist-url">LOAD URL</button></div><p class="fine-print">Some servers block browser access (CORS). Do not paste private login credentials into public pages.</p></div>
         <div class="settings-card"><span class="eyebrow">YOUR CATALOG</span><h3>Personal titles</h3><p>Add titles to your profile, including a stream URL you are authorized to use. Custom titles are stored only in this browser.</p><button class="btn btn-outline" id="add-custom-title">＋ ADD A TITLE</button><button class="btn btn-outline" id="export-data">EXPORT PROFILE DATA</button></div>
-        <div class="settings-card"><span class="eyebrow">DEVICE & ACCESSIBILITY</span><h3>Playback preferences</h3><div class="setting-row"><div><b>Reduce motion</b><small>Use calmer transitions throughout amimora.</small></div><input type="checkbox" id="reduce-motion"></div><div class="setting-row"><div><b>Large controls</b><small>Increase touch target sizes for TV and remote navigation.</small></div><input type="checkbox" id="large-controls"></div><p class="fine-print">amimora is a browser app. Video formats, captions, and audio tracks depend on the source and device browser.</p></div>
+        <div class="settings-card"><span class="eyebrow">DEVICE & ACCESSIBILITY</span><h3>Playback preferences</h3><div class="setting-row"><div><b>Reduce motion</b><small>Use calmer transitions throughout Animēshon.</small></div><input type="checkbox" id="reduce-motion"></div><div class="setting-row"><div><b>Large controls</b><small>Increase touch target sizes for TV and remote navigation.</small></div><input type="checkbox" id="large-controls"></div><p class="fine-print">Animēshon is a browser app. Video formats, captions, and audio tracks depend on the source and device browser.</p></div>
         <div class="settings-card full-width"><span class="eyebrow">WHAT'S LOCAL</span><h3>Your data and this build</h3><p>Profiles, lists, calendar reminders, and watch history are stored in this browser. They do not automatically sync to another device. This static version has no account server, payment system, cross-device watch party service, or offline downloads.</p><button class="btn btn-outline" id="clear-profile-data">CLEAR THIS PROFILE'S DATA</button></div>
       </div>
     </section>
 
-    <footer class="app-footer"><span class="footer-brand"><img src="assets/animora-logo.svg" alt="amimora"></span><span>YOUR PERSONAL MEDIA SPACE</span><span>USE SOURCES YOU'RE AUTHORIZED TO ACCESS</span></footer>
+    <footer class="app-footer"><span class="footer-brand"><img src="assets/animeshon-logo.svg" alt="Animēshon"></span><span>YOUR PERSONAL MEDIA SPACE</span><span>USE SOURCES YOU'RE AUTHORIZED TO ACCESS</span></footer>
   </main>
 </div>
 
@@ -211,7 +211,7 @@
     <button class="modal-close" data-close-modal aria-label="Close details">×</button>
     <div class="detail-backdrop"><img id="detail-image" src="" alt=""><div class="detail-gradient"></div></div>
     <div class="detail-body">
-      <div class="detail-kicker" id="detail-kicker">amimora FEATURED</div><h2 id="detail-title">Title</h2>
+      <div class="detail-kicker" id="detail-kicker">Animēshon FEATURED</div><h2 id="detail-title">Title</h2>
       <div class="detail-tags" id="detail-tags"></div>
       <p class="detail-description" id="detail-description"></p>
       <div class="detail-actions"><button class="btn btn-light" id="detail-watch">OPEN OFFICIAL PAGE ↗</button><button class="btn btn-outline" id="detail-save">＋ ADD TO MY LIST</button><button class="btn btn-outline" id="detail-trailer">FIND TRAILER ↗</button></div>
@@ -226,11 +226,11 @@
 </div>
 
 <div class="modal-backdrop hidden" id="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
-  <div class="small-dialog"><button class="modal-close" data-close-modal aria-label="Close form">×</button><span class="eyebrow">amimora PERSONAL SPACE</span><h2 id="form-title">Add item</h2><form id="dynamic-form" class="dialog-form"></form></div>
+  <div class="small-dialog"><button class="modal-close" data-close-modal aria-label="Close form">×</button><span class="eyebrow">Animēshon PERSONAL SPACE</span><h2 id="form-title">Add item</h2><form id="dynamic-form" class="dialog-form"></form></div>
 </div>
 
 <div class="modal-backdrop hidden" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
-  <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">amimora PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected video will play here.</small></div><button class="video-only-exit hidden" id="video-only-exit" type="button">EXIT VIDEO</button></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">VIDEO ONLY / FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across amimora tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
+  <div class="player-dialog"><div class="player-dialog-head"><div><span class="eyebrow">Animēshon PLAYER</span><h2 id="player-modal-title">Now playing</h2></div><div class="player-dialog-actions"><button class="btn btn-outline btn-small" id="party-button">START PARTY SYNC</button><button class="modal-close player-close" data-close-modal aria-label="Close player">×</button></div></div><div class="video-stage modal-video"><video id="media-video" controls playsinline preload="metadata" aria-label="Media player"></video><div class="video-empty" id="media-video-empty"><span class="play-orb">▶</span><b>READY TO PLAY</b><small>Your selected video will play here.</small></div><button class="video-only-exit hidden" id="video-only-exit" type="button">EXIT VIDEO</button></div><div class="player-dialog-foot"><span id="player-status">Progress saves to this browser profile.</span><label>SUBTITLES <select id="media-subtitles" aria-label="Subtitle track" disabled><option>Unavailable</option></select></label><label>AUDIO <select id="media-audio" aria-label="Audio track" disabled><option>Default</option></select></label><button class="btn btn-outline btn-small hidden" id="skip-intro">SKIP INTRO</button><button class="btn btn-outline btn-small hidden" id="skip-credits">SKIP CREDITS</button><button class="text-button" id="media-fullscreen">VIDEO ONLY / FULLSCREEN ↗</button></div><div class="party-note hidden" id="party-note">Party sync is active across Animēshon tabs in this same browser. Cross-device sync needs a shared backend.</div></div>
 </div>
 
 <div class="modal-backdrop hidden nfl-player-modal" id="nfl-player-modal" role="dialog" aria-modal="true" aria-labelledby="nfl-player-name">
@@ -246,7 +246,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261207-amimora-brand-v15" defer></script>
+<script src="app.js?v=20261207-Animēshon-brand-v15" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
