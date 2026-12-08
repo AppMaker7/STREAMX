@@ -605,6 +605,7 @@
       var metadata=episodeData.filter(function(ep){return !chosen.tvmazeSeason||Number(ep.season)===Number(chosen.tvmazeSeason);})[index]||episodeData[index]||null;
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
       var soloEpisode=item.id==='solo'?(activeSeason===0?soloSeason1Episodes.find(function(link){return link.number===index+1;}):activeSeason===1?soloSeason2Episodes.find(function(link){return link.number===index+1;}):null):null;
+      var soloAltEpisode=item.id==='solo'&&activeSeason===0?soloSeason1AltEpisodes.find(function(link){return link.number===index+1;}):null;
       var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
       var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
       var row=document.createElement('div');row.className='episode-row';
@@ -640,6 +641,13 @@
         saveState();renderDetailSeasons(item);
       });
       actions.appendChild(action);actions.appendChild(mark);
+      if(soloAltEpisode){
+        var altAction=document.createElement('button');altAction.type='button';
+        altAction.className='episode-watched';altAction.textContent='ALT LINK';
+        altAction.setAttribute('aria-label','Open alternate link for '+ep);
+        altAction.addEventListener('click',function(){window.open(soloAltEpisode.url,'_blank','noopener,noreferrer');});
+        actions.appendChild(altAction);
+      }
       row.appendChild(art);row.appendChild(n);row.appendChild(copy);row.appendChild(actions);list.appendChild(row);
     });
     wrap.appendChild(heading);wrap.appendChild(tabs);wrap.appendChild(list);
