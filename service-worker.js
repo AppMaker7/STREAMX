@@ -1,5 +1,5 @@
-const CACHE_NAME = "animeshon-shell-brand-v17";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261207-crimson-slate-v16", "./app.js?v=20261207-animeshon-brand-v17", "./manifest.json", "./assets/animeshon-logo.svg", "./assets/animeshon-icon.svg"];
+const CACHE_NAME = "animeshon-shell-crunchyroll-v18";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261207-crunchyroll-layout-v18", "./app.js?v=20261207-animeshon-brand-v17", "./manifest.json", "./assets/animeshon-logo.svg", "./assets/animeshon-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
