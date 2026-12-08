@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 84" role="img" aria-labelledby="title">
+<title id="title">Animēshon</title>
+<defs>
+ <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b35"/><stop offset=".55" stop-color="#e63946"/><stop offset="1" stop-color="#a91028"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#e9a52c"/></linearGradient>
+</defs>
+<g transform="translate(3 8)">
+ <path d="M34 2 42 20 61 28 42 36 34 55 26 36 7 28 26 20Z" fill="url(#gold)"/>
+ <circle cx="34" cy="28" r="20" fill="#111b2a" stroke="url(#fire)" stroke-width="3"/>
+ <path d="m29 17 19 11-19 11Z" fill="url(#fire)"/>
+ <path d="M9 61Q34 75 59 61" fill="none" stroke="url(#fire)" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="75" y="54" fill="#f5f7fb" font-family="Space Grotesk,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.8">Animē</text>
+<text x="164" y="54" fill="url(#fire)" font-family="Space Grotesk,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.8">shon</text>
+<path d="M77 66H246" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
