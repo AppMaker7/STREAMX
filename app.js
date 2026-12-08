@@ -208,10 +208,50 @@
     try{var oldRecent=JSON.parse(localStorage.getItem('streamx-continue-watching')||'null');if(oldRecent&&oldRecent.name)fresh.profiles[0].history.push({id:oldRecent.type||'legacy',name:oldRecent.name,type:'Anime',episode:oldRecent.detail||'Recently watched',position:0,duration:0,progress:0,legacy:true});}catch(e2){}
     return fresh;
   }
+
+  var expandedAnimeCatalog = [
+    {id:'worlds-best-martial-artist',title:"WORLD'S BEST MARTIAL ARTIST",type:'Anime',year:2024,genres:['Action','Fantasy','Martial Arts'],rating:'PG-13',description:'Fang Ping is reborn in a parallel world where martial artists hold extraordinary status. With a mysterious system helping him grow stronger, he enters a martial arts university and discovers the responsibilities that come with power.',poster:'',popularity:96,jikanMetadata:true,episodeCount:16,seasonLabel:'Season 1'},
+    {id:'chainsaw-man',title:'CHAINSAW MAN',type:'Anime',year:2022,genres:['Action','Fantasy','Horror'],rating:'TV-MA',description:'Denji, a young devil hunter, is betrayed and transformed into Chainsaw Man after merging with his devil companion.',poster:'',popularity:95,jikanMetadata:true},
+    {id:'blue-lock',title:'BLUE LOCK',type:'Anime',year:2022,genres:['Sports','Drama'],rating:'TV-14',description:'A radical training program brings Japan’s young strikers together to compete for the chance to become the country’s ultimate forward.',poster:'',popularity:94,jikanMetadata:true},
+    {id:'kaiju-no-8',title:'KAIJU NO. 8',type:'Anime',year:2024,genres:['Action','Sci-Fi'],rating:'TV-14',description:'Kafka Hibino works around the aftermath of kaiju attacks until an unexpected transformation gives him a new path toward the Defense Force.',poster:'',popularity:94,jikanMetadata:true},
+    {id:'my-hero-academia',title:'MY HERO ACADEMIA',type:'Anime',year:2016,genres:['Action','Adventure','Superhero'],rating:'TV-14',description:'In a world where most people have superpowers, Izuku Midoriya works toward his dream of becoming a hero.',poster:'',popularity:96,jikanMetadata:true},
+    {id:'black-clover',title:'BLACK CLOVER',type:'Anime',year:2017,genres:['Action','Fantasy'],rating:'TV-14',description:'Asta, born without magic, refuses to give up on his goal of becoming the Wizard King.',poster:'',popularity:93,jikanMetadata:true},
+    {id:'one-punch-man',title:'ONE-PUNCH MAN',type:'Anime',year:2015,genres:['Action','Comedy','Superhero'],rating:'TV-14',description:'Saitama can defeat any opponent with one punch, but finding a worthy challenge proves difficult.',poster:'',popularity:95,jikanMetadata:true},
+    {id:'mob-psycho-100',title:'MOB PSYCHO 100',type:'Anime',year:2016,genres:['Action','Comedy','Supernatural'],rating:'TV-14',description:'A quiet middle-schooler with overwhelming psychic abilities tries to live an ordinary life and understand his emotions.',poster:'',popularity:93,jikanMetadata:true},
+    {id:'vinland-saga',title:'VINLAND SAGA',type:'Anime',year:2019,genres:['Action','Adventure','Drama'],rating:'TV-MA',description:'A young Icelandic warrior is drawn into the conflicts of the Viking age while searching for his own purpose.',poster:'',popularity:92,jikanMetadata:true},
+    {id:'dr-stone',title:'DR. STONE',type:'Anime',year:2019,genres:['Adventure','Sci-Fi'],rating:'TV-14',description:'Thousands of years after humanity is mysteriously petrified, science-minded Senku sets out to rebuild civilization.',poster:'',popularity:91,jikanMetadata:true},
+    {id:'spy-family',title:'SPY × FAMILY',type:'Anime',year:2022,genres:['Action','Comedy','Slice of Life'],rating:'TV-14',description:'A spy, an assassin, and a telepath form a pretend family while each hides their unusual identity.',poster:'',popularity:95,jikanMetadata:true},
+    {id:'hells-paradise',title:'HELL’S PARADISE',type:'Anime',year:2023,genres:['Action','Adventure','Fantasy'],rating:'TV-MA',description:'A condemned shinobi joins a dangerous expedition to a mysterious island in search of an elixir of immortality.',poster:'',popularity:89,jikanMetadata:true},
+    {id:'tower-of-god',title:'TOWER OF GOD',type:'Anime',year:2020,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'A boy enters a vast, mysterious tower where each floor tests those seeking the rewards at its summit.',poster:'',popularity:88,jikanMetadata:true},
+    {id:'wind-breaker',title:'WIND BREAKER',type:'Anime',year:2024,genres:['Action','School'],rating:'TV-14',description:'Haruka Sakura arrives at Furin High, expecting to fight his way to the top, and discovers a group that protects its town.',poster:'',popularity:90,jikanMetadata:true},
+    {id:'dandadan',title:'DAN DA DAN',type:'Anime',year:2024,genres:['Action','Comedy','Supernatural'],rating:'TV-14',description:'Two students investigate the paranormal from opposite points of view and stumble into extraordinary encounters.',poster:'',popularity:96,jikanMetadata:true},
+    {id:'apothecary-diaries',title:'THE APOTHECARY DIARIES',type:'Anime',year:2023,genres:['Drama','Mystery'],rating:'TV-14',description:'Maomao, a sharp-minded apothecary, is drawn into palace intrigue after using her knowledge to solve a medical mystery.',poster:'',popularity:94,jikanMetadata:true},
+    {id:'re-zero',title:'RE:ZERO − STARTING LIFE IN ANOTHER WORLD',type:'Anime',year:2016,genres:['Drama','Fantasy','Thriller'],rating:'TV-14',description:'After being transported to another world, Subaru discovers that he returns to an earlier point whenever he dies.',poster:'',popularity:93,jikanMetadata:true},
+    {id:'mushoku-tensei',title:'MUSHOKU TENSEI: JOBLESS REINCARNATION',type:'Anime',year:2021,genres:['Adventure','Drama','Fantasy'],rating:'TV-MA',description:'A man is reborn in a fantasy world as Rudeus and resolves to make the most of his new life.',poster:'',popularity:91,jikanMetadata:true},
+    {id:'overlord',title:'OVERLORD',type:'Anime',year:2015,genres:['Action','Adventure','Fantasy'],rating:'TV-MA',description:'When a virtual world shuts down, a player remains inside as his powerful skeletal avatar and explores what comes next.',poster:'',popularity:90,jikanMetadata:true},
+    {id:'slime-isekai',title:'THAT TIME I GOT REINCARNATED AS A SLIME',type:'Anime',year:2018,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'A man is reincarnated as a slime in a fantasy world and begins building a community with monsters and allies.',poster:'',popularity:92,jikanMetadata:true},
+    {id:'sword-art-online',title:'SWORD ART ONLINE',type:'Anime',year:2012,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Players become trapped in a virtual reality game where clearing the game is the only way out.',poster:'',popularity:91,jikanMetadata:true},
+    {id:'haikyuu',title:'HAIKYU!!',type:'Anime',year:2014,genres:['Sports','Comedy','Drama'],rating:'TV-14',description:'Shoyo Hinata joins Karasuno’s volleyball team and works to become a stronger player alongside his teammates.',poster:'',popularity:94,jikanMetadata:true},
+    {id:'blue-exorcist',title:'BLUE EXORCIST',type:'Anime',year:2011,genres:['Action','Fantasy','Supernatural'],rating:'TV-14',description:'Rin Okumura discovers his demonic heritage and enters an academy to train as an exorcist.',poster:'',popularity:87,jikanMetadata:true},
+    {id:'fairy-tail',title:'FAIRY TAIL',type:'Anime',year:2009,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Lucy joins the Fairy Tail guild and takes on magical missions with Natsu, Happy, and their friends.',poster:'',popularity:90,jikanMetadata:true},
+    {id:'seven-deadly-sins',title:'THE SEVEN DEADLY SINS',type:'Anime',year:2014,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Princess Elizabeth seeks the legendary Seven Deadly Sins to help reclaim her kingdom.',poster:'',popularity:89,jikanMetadata:true},
+    {id:'tokyo-revengers',title:'TOKYO REVENGERS',type:'Anime',year:2021,genres:['Action','Drama','Supernatural'],rating:'TV-14',description:'Takemichi gains the ability to travel to the past and tries to change the future of people he cares about.',poster:'',popularity:90,jikanMetadata:true},
+    {id:'fire-force',title:'FIRE FORCE',type:'Anime',year:2019,genres:['Action','Sci-Fi','Supernatural'],rating:'TV-14',description:'Shinra joins Special Fire Force Company 8 to fight spontaneous human combustion and uncover its cause.',poster:'',popularity:89,jikanMetadata:true},
+    {id:'soul-land',title:'SOUL LAND',type:'Anime',year:2018,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Tang San enters a world where people develop spiritual abilities and train to become powerful masters.',poster:'',popularity:88,jikanMetadata:true},
+    {id:'battle-through-heavens',title:'BATTLE THROUGH THE HEAVENS',type:'Anime',year:2017,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'After losing his powers, Xiao Yan begins a long journey to regain his strength and uncover the truth behind his decline.',poster:'',popularity:92,jikanMetadata:true},
+    {id:'perfect-world',title:'PERFECT WORLD',type:'Anime',year:2021,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Shi Hao grows up in a world of ancient clans, mysterious treasures, and extraordinary cultivation.',poster:'',popularity:88,jikanMetadata:true},
+    {id:'swallowed-star',title:'SWALLOWED STAR',type:'Anime',year:2020,genres:['Action','Sci-Fi','Fantasy'],rating:'TV-14',description:'In a future threatened by monsters, Luo Feng pursues strength to protect humanity and his family.',poster:'',popularity:89,jikanMetadata:true},
+    {id:'stellar-transformations',title:'STELLAR TRANSFORMATIONS',type:'Anime',year:2018,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Qin Yu follows an extraordinary cultivation path after discovering a mysterious technique.',poster:'',popularity:86,jikanMetadata:true},
+    {id:'daily-life-immortal-king',title:'THE DAILY LIFE OF THE IMMORTAL KING',type:'Anime',year:2020,genres:['Action','Comedy','Fantasy'],rating:'TV-14',description:'A powerful young cultivator tries to keep a low profile while attending an ordinary high school.',poster:'',popularity:88,jikanMetadata:true},
+    {id:'throne-of-seal',title:'THRONE OF SEAL',type:'Anime',year:2022,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'A young knight rises through a world threatened by demons, hoping to protect humanity.',poster:'',popularity:86,jikanMetadata:true},
+    {id:'a-will-eternal',title:'A WILL ETERNAL',type:'Anime',year:2020,genres:['Action','Adventure','Comedy','Fantasy'],rating:'TV-14',description:'Bai Xiaochun is a determined but often unpredictable cultivator pursuing immortality.',poster:'',popularity:87,jikanMetadata:true},
+    {id:'the-kings-avatar',title:'THE KING’S AVATAR',type:'Anime',year:2017,genres:['Action','Drama'],rating:'TV-14',description:'A top professional esports player starts over in a new game server and works his way back to the top.',poster:'',popularity:89,jikanMetadata:true}
+  ];
+
   var state=loadState();
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
   function profile(){var found=state.profiles.find(function(p){return p.id===state.activeProfileId;});if(!found){found=state.profiles[0];state.activeProfileId=found.id;}return found;}
-  function allItems(){return catalog.concat(profile().custom||[]).filter(function(item){return item.type==='Anime';});}
+  function allItems(){return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){return item.type==='Anime';});}
   function getItem(id){return allItems().find(function(x){return x.id===id;})||null;}
   function uid(prefix){return(prefix||'id')+'-'+Math.random().toString(36).slice(2,9);}
   function notify(message){var el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2800);}
@@ -406,7 +446,54 @@
     profile().collections.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});
   }
   var episodeMetadataCache={};
+  var jikanMetadataPending=Object.create(null);
+  var jikanMetadataCache=Object.create(null);
+  function loadJikanAnimeMetadata(item){
+    if(jikanMetadataCache[item.id]||jikanMetadataPending[item.id])return;
+    jikanMetadataPending[item.id]=true;
+    var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
+    var query=encodeURIComponent(item.title||'');
+    fetch('https://api.jikan.moe/v4/anime?q='+query+'&limit=10&sfw=true')
+      .then(function(r){if(!r.ok)throw new Error('Anime lookup unavailable');return r.json();})
+      .then(function(payload){
+        var rows=payload&&payload.data||[];
+        var exact=rows.find(function(row){return norm(row.title_english)===norm(item.title)||norm(row.title)===norm(item.title)||((row.title_english||'').toLowerCase().indexOf((item.title||'').toLowerCase())!==-1);});
+        var match=exact||rows[0];
+        if(!match)throw new Error('No exact anime metadata match');
+        item.jikanId=match.mal_id;
+        var image=match.images&&match.images.webp&&(match.images.webp.large_image_url||match.images.webp.image_url)||match.images&&match.images.jpg&&match.images.jpg.large_image_url;
+        if(image&&!item.poster)item.poster=image;
+        if(match.synopsis)item.description=match.synopsis.replace(/\[Written by MAL Rewrite\]/g,'').trim();
+        if(match.year)item.year=match.year;
+        if(match.genres&&match.genres.length)item.genres=match.genres.map(function(g){return g.name;});
+        var episodePages=[];
+        function fetchPage(page){
+          return fetch('https://api.jikan.moe/v4/anime/'+match.mal_id+'/episodes?page='+page)
+            .then(function(r){if(!r.ok)throw new Error('Episode metadata unavailable');return r.json();})
+            .then(function(d){episodePages=episodePages.concat(d.data||[]);if(d.pagination&&d.pagination.has_next_page&&page<10)return new Promise(function(resolve){setTimeout(resolve,400);}).then(function(){return fetchPage(page+1);});});
+        }
+        return fetchPage(1).then(function(){
+          var titles=episodePages.sort(function(a,b){return (a.mal_id||0)-(b.mal_id||0);}).map(function(ep,i){return ep.title||ep.title_romanji||('Episode '+(i+1));});
+          if(!titles.length&&Number(match.episodes||item.episodeCount)>0)titles=Array.from({length:Number(match.episodes||item.episodeCount)},function(_,i){return 'Episode '+(i+1);});
+          if(titles.length)item.seasons=[{name:(item.seasonLabel||'Season 1')+' · '+titles.length+' Episodes',episodes:titles}];
+          return fetch('https://api.jikan.moe/v4/anime/'+match.mal_id+'/relations');
+        }).then(function(r){if(!r.ok)throw new Error('Related media unavailable');return r.json();})
+          .then(function(rel){
+            var related=[];
+            (rel.data||[]).forEach(function(group){(group.entry||[]).forEach(function(entry){if(entry.type==='anime')related.push({name:entry.name,malId:entry.mal_id,relation:group.relation,url:entry.url});});});
+            item.relatedMedia=related;
+            jikanMetadataCache[item.id]=true;
+            jikanMetadataPending[item.id]=false;
+            if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
+          });
+      }).catch(function(){
+        jikanMetadataPending[item.id]=false;
+        if(!item.seasons&&item.episodeCount){item.seasons=[{name:(item.seasonLabel||'Season 1')+' · '+item.episodeCount+' Episodes',episodes:Array.from({length:item.episodeCount},function(_,i){return 'Episode '+(i+1);})}];}
+        if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
+      });
+  }
   function loadEpisodeMetadata(item){
+    if(item.jikanMetadata){loadJikanAnimeMetadata(item);return;}
     if(item.manualEpisodes)return;
     if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
@@ -551,6 +638,20 @@
     var note=document.createElement('p');note.className='fine-print';
     note.textContent=item.id==='solo'?'Your supplied Solo Leveling episode links are assigned to Season 1.':item.id==='jjk'?'Season 1 has 24 episodes. Your 23 Drive links are matched in order to episodes 1–23; episode 24 (Accomplices) does not have a Drive link added yet.':item.id==='naruto'?'Open the Naruto Roku listing to check available viewing options.':item.id==='fmab'?'Each episode opens its own Amasian episode page. Episode artwork and titles load from TVmaze when available. Animēshon links out; it does not host or embed the video.':'Jujutsu Kaisen uses your 23 supplied Google Drive episode links. Other titles open their saved viewing pages when available.';
     wrap.appendChild(note);
+    if(item.relatedMedia&&item.relatedMedia.length){
+      var relatedHeading=document.createElement('h3');relatedHeading.textContent='Related movies, OVAs & connected anime';wrap.appendChild(relatedHeading);
+      var relatedGrid=document.createElement('div');relatedGrid.className='related-media-grid';
+      item.relatedMedia.forEach(function(media){
+        var card=document.createElement('div');card.className='related-media-card';
+        var poster=document.createElement('img');poster.alt=media.name+' poster';poster.loading='lazy';poster.src='';
+        poster.onerror=function(){this.style.display='none';};
+        findAnimeArtwork({title:media.name,type:'Anime'},function(url){if(url)poster.src=url;});
+        var info=document.createElement('span');var title=document.createElement('b');title.textContent=media.name;
+        var meta=document.createElement('small');meta.textContent=media.relation+' · Related anime';
+        info.appendChild(title);info.appendChild(meta);card.appendChild(poster);card.appendChild(info);relatedGrid.appendChild(card);
+      });
+      wrap.appendChild(relatedGrid);
+    }
     var credit=document.createElement('span');credit.textContent=' Episode artwork and metadata: ';
     var creditLink=document.createElement('a');creditLink.href='https://www.tvmaze.com/api';creditLink.target='_blank';creditLink.rel='noopener noreferrer';creditLink.textContent='TVmaze (CC BY-SA)';
     wrap.appendChild(credit);wrap.appendChild(creditLink);
