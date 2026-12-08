@@ -1,16 +1,16 @@
 {
-  "name": "amimora — Anime",
-  "short_name": "amimora",
+  "name": "Animēshon — Anime",
+  "short_name": "Animēshon",
   "description": "Discover anime, explore episode guides, and build your personal watchlist.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080808",
+  "background_color": "#0b111b",
   "theme_color": "#080808",
   "orientation": "any",
   "icons": [
     {
-      "src": "assets/animora-icon.svg",
+      "src": "assets/animeshon-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
