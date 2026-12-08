@@ -107,13 +107,13 @@ body.large-controls button,body.large-controls input,body.large-controls select{
 :root{
   --bg:#080a10;--panel:#111622;--panel2:#171e2d;--panel3:#202a3b;
   --line:rgba(170,190,225,.14);--text:#f5f7fc;--muted:#a3aec2;--soft:#7e8aa1;
-  --accent:#e63946;--accent2:#f2b84b;--radius:16px;
+  --accent:#7c5cff;--accent2:#26c6da;--radius:16px;
   --shadow:0 24px 70px rgba(0,0,0,.48)
 }
 html{background:var(--bg)}
 body{
- background:radial-gradient(ellipse at 75% -20%,rgba(230,57,70,.16),transparent 42%),
- radial-gradient(ellipse at 0% 40%,rgba(242,184,75,.055),transparent 34%),var(--bg);
+ background:radial-gradient(ellipse at 75% -20%,rgba(75,91,170,.18),transparent 42%),
+ radial-gradient(ellipse at 0% 40%,rgba(32,145,175,.07),transparent 34%),var(--bg);
  color:var(--text);letter-spacing:.01em
 }
 .sidebar{
@@ -124,23 +124,23 @@ body{
 .brand{padding-bottom:38px}
 .brand-mark{
  width:39px;height:39px;border:0;border-radius:12px;
- background:linear-gradient(145deg,#ff6b35,#a91028);
- color:white;box-shadow:0 8px 24px #e6394644
+ background:linear-gradient(145deg,#8b72ff,#4b3cba);
+ color:white;box-shadow:0 8px 24px #6751d944
 }
-.brand-mark span,.brand-name span,.mobile-brand span,.footer-brand span{color:#ffb18c}
+.brand-mark span,.brand-name span,.mobile-brand span,.footer-brand span{color:#a99aff}
 .brand-name{letter-spacing:2px}
 .nav-label,.eyebrow{color:#8592ac;letter-spacing:1.8px}
 .nav-item{min-height:46px;color:#aeb8ca;border-radius:10px}
-.nav-item:hover{background:rgba(230,57,70,.12);border-color:rgba(255,107,53,.18);color:white}
+.nav-item:hover{background:rgba(125,105,255,.10);border-color:rgba(144,125,255,.14);color:white}
 .nav-item.active{
- background:linear-gradient(100deg,rgba(230,57,70,.20),rgba(255,107,53,.07));
- border-color:rgba(230,57,70,.32);color:white;
- box-shadow:inset 3px 0 #e63946
+ background:linear-gradient(100deg,rgba(124,92,255,.22),rgba(124,92,255,.06));
+ border-color:rgba(151,130,255,.28);color:white;
+ box-shadow:inset 3px 0 #8c76ff
 }
-.nav-item.active .nav-icon{color:#ffc1a5}
+.nav-item.active .nav-icon{color:#b5a6ff}
 .nav-icon{color:#8290aa}
 .profile-switch{background:#111827;border-color:var(--line);border-radius:12px}
-.avatar{background:linear-gradient(145deg,#ff8a55,#a91028);color:white}
+.avatar{background:linear-gradient(145deg,#9d8aff,#5d4cc5);color:white}
 .main-area{padding-left:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px)}
 .topbar{border-bottom-color:var(--line);margin-bottom:28px}
 .page-heading h1{font-size:23px;letter-spacing:-.6px}
@@ -148,7 +148,7 @@ body{
  background:#111827;border-color:var(--line);border-radius:12px;height:43px;
  box-shadow:inset 0 1px rgba(255,255,255,.025)
 }
-.global-search:focus-within{border-color:#ff6b35;box-shadow:0 0 0 3px #e6394622}
+.global-search:focus-within{border-color:#8d78ff;box-shadow:0 0 0 3px #7c5cff22}
 .icon-button{background:#141c2b;border-color:var(--line);border-radius:11px}
 .hero{
  border:1px solid rgba(175,190,230,.19);border-radius:20px;
@@ -160,22 +160,22 @@ body{
  linear-gradient(0deg,#080a10 0%,transparent 56%)
 }
 .hero-meta{color:#d6dcef}
-.live-dot{background:#f2b84b;box-shadow:0 0 14px #8a75ff}
+.live-dot{background:#9b89ff;box-shadow:0 0 14px #8a75ff}
 .hero-content h2{letter-spacing:-2.8px;text-shadow:0 4px 25px #0008}
 .hero-content p{color:#d0d7e6}
 .btn{border-radius:10px;letter-spacing:.8px;min-height:44px}
 .btn-light{background:linear-gradient(135deg,#f8f8ff,#dcd7ff);color:#17122d;box-shadow:0 8px 24px #0003}
 .btn-light:hover{background:#fff;box-shadow:0 10px 30px #8d7aff38}
 .btn-ghost,.btn-outline{background:rgba(16,23,37,.76);border-color:rgba(190,202,230,.24);backdrop-filter:blur(10px)}
-.btn-ghost:hover,.btn-outline:hover{background:rgba(230,57,70,.18);border-color:#ff6b35}
+.btn-ghost:hover,.btn-outline:hover{background:rgba(124,92,255,.18);border-color:#8d78ff}
 .section-heading h2,.page-intro h2,.category-hero h2{font-size:25px;letter-spacing:-.8px}
-.text-button{color:#ffb18c}
+.text-button{color:#a99aff}
 .content-section{margin-top:39px}
 .continue-card,.poster-card{
  background:#111827;border-color:var(--line);border-radius:13px;
  box-shadow:0 8px 25px rgba(0,0,0,.13)
 }
-.continue-card:hover,.poster-card:hover{border-color:rgba(255,107,53,.7);box-shadow:0 15px 36px #0005}
+.continue-card:hover,.poster-card:hover{border-color:rgba(160,143,255,.65);box-shadow:0 15px 36px #0005}
 .poster-art{background:#171e2d}
 .poster-badge{border-radius:6px;background:rgba(10,13,22,.82);border-color:#ffffff30;backdrop-filter:blur(8px)}
 .poster-info{padding:11px}
@@ -188,18 +188,18 @@ body{
 }
 .category-hero{
  border:1px solid var(--line);border-radius:18px;
- background:radial-gradient(ellipse at 80% 10%,rgba(230,57,70,.20),transparent 45%),linear-gradient(120deg,#151c2c,#0d1320);
+ background:radial-gradient(ellipse at 80% 10%,rgba(124,92,255,.22),transparent 45%),linear-gradient(120deg,#151c2c,#0d1320);
  box-shadow:var(--shadow)
 }
-.category-mark{color:#ff9b72}
+.category-mark{color:#9c8bff}
 .page-intro p,.category-hero p{color:#aab5c9;line-height:1.75}
 .filter-bar select,.filter-search,.vod-search,.channel-search,.nfl-directory-controls input,.nfl-directory-controls select,
 .dialog-form input,.dialog-form select,.dialog-form textarea{
  background:#111827;border-color:var(--line);border-radius:10px;color:var(--text)
 }
-.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#ff6b35;outline:none;box-shadow:0 0 0 3px #e6394620}
+.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#8d78ff;outline:none;box-shadow:0 0 0 3px #7c5cff20}
 .chip,.collection-tab{border-color:var(--line);background:#121a29;color:#aeb9ce;border-radius:999px}
-.chip.selected,.collection-tab.selected{background:#e6394624;border-color:#e63946;color:#ffe0ca}
+.chip.selected,.collection-tab.selected{background:#7c5cff24;border-color:#8c76ff;color:#e5dfff}
 .detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog{
  background:#101725;border-color:var(--line);border-radius:18px;box-shadow:0 30px 100px #000b
 }
@@ -207,14 +207,14 @@ body{
 .episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card{
  background:#151e2e;border-color:var(--line);border-radius:11px
 }
-.episode-play-link{background:linear-gradient(135deg,#ff6b35,#a91028);border:0;border-radius:8px;color:#fff}
+.episode-play-link{background:linear-gradient(135deg,#8a74ff,#5b48c7);border:0;border-radius:8px;color:#fff}
 .episode-play-link:hover{filter:brightness(1.12)}
-.progress-fill,.epg-progress i{background:linear-gradient(90deg,#e63946,#f2b84b)}
-.toast{background:#ffe2c8;color:#241018;border:0;border-radius:12px}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffb18c;outline-offset:3px}
+.progress-fill,.epg-progress i{background:linear-gradient(90deg,#7c5cff,#26c6da)}
+.toast{background:#e9e7ff;color:#15122a;border:0;border-radius:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a99aff;outline-offset:3px}
 @media(max-width:720px){
  .sidebar{background:rgba(9,12,20,.97);border-top-color:var(--line);backdrop-filter:blur(18px)}
- .nav-item.active{box-shadow:inset 0 2px #e63946}
+ .nav-item.active{box-shadow:inset 0 2px #8c76ff}
  .hero{border-radius:15px}
  .hero-overlay{background:linear-gradient(90deg,#080a10eF,#080a10a0 75%),linear-gradient(0deg,#080a10 0%,transparent 72%)}
  .hero-content h2{font-size:clamp(27px,8vw,36px)}
@@ -261,8 +261,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 body{
   background:
-    radial-gradient(ellipse at 76% -12%,rgba(230,57,70,.16),transparent 34%),
-    radial-gradient(ellipse at 8% 36%,rgba(242,184,75,.05),transparent 28%),
+    radial-gradient(ellipse at 76% -12%,rgba(117,91,255,.16),transparent 34%),
+    radial-gradient(ellipse at 8% 36%,rgba(49,184,202,.055),transparent 28%),
     #070910;
   letter-spacing:.012em;
 }
@@ -582,293 +582,6 @@ body{background:radial-gradient(ellipse at 78% -12%,#20283a 0%,#0b111b 48%);colo
  .hero-overlay{background:linear-gradient(90deg,#0b111be8,#0b111b30),linear-gradient(0deg,#0b111b 0%,#0b111b22 75%,transparent)}
 }
 
-
-/* Animēshon — streaming discovery layout, crimson / ember / gold */
-:root{
-  --bg:#090e17;--panel:#111b2a;--panel2:#172337;--line:#2b3b52;
-  --accent:#e63946;--accent-hot:#ff6b35;--accent-gold:#f2b84b;
-}
-body{background:#090e17}
-.app-shell{padding-top:78px}
-.sidebar{
-  inset:0 0 auto 0;width:100%;height:78px;min-height:78px;
-  padding:0 clamp(16px,3vw,46px);display:flex;flex-direction:row;
-  align-items:center;gap:clamp(18px,3vw,42px);
-  background:rgba(9,14,23,.96);border-right:0;border-bottom:1px solid #29384c;
-  box-shadow:0 8px 30px #0005;backdrop-filter:blur(18px);
-}
-.brand{flex:0 0 auto;width:190px;padding:0;justify-content:flex-start}
-.brand-logo{width:174px;max-height:58px;object-fit:contain}
-.sidebar>.nav-label{display:none}
-.main-nav{flex:1;flex-direction:row;align-items:center;gap:5px;min-width:0}
-.nav-item{min-height:44px;padding:0 15px;gap:9px;white-space:nowrap;border-radius:8px}
-.nav-item.active{background:#e6394620;border-color:#e6394655;color:#fff}
-.nav-item.active:after{content:"";position:absolute}
-.sidebar-bottom{margin:0 0 0 auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.sidebar-bottom>.nav-label{display:none}
-.sidebar-bottom .nav-item{padding:0 12px}
-.profile-switch{width:auto;margin:0;padding:6px 9px;border-color:#2b3b52;background:#121d2d}
-.profile-switch-text small,.chevron{display:none}
-.main-area{margin:0 auto;padding:0 clamp(18px,4vw,64px);max-width:1900px}
-.topbar{height:68px;margin-bottom:22px}
-.page-heading h1{font-size:18px}
-.hero{
-  height:clamp(360px,38vw,500px);min-height:340px;border:0;border-radius:10px;
-  box-shadow:0 18px 55px #0007;isolation:isolate;
-}
-.hero-image{opacity:.94;object-position:center 30%;transform:scale(1.005)}
-.hero-overlay{
-  background:linear-gradient(90deg,#090e17f5 0%,#090e17dc 22%,#090e1780 49%,#090e1710 82%),
-  linear-gradient(0deg,#090e17 0%,transparent 42%);
-}
-.hero-content{left:clamp(28px,5vw,76px);bottom:clamp(32px,5vw,60px);max-width:580px}
-.hero-content h2{font-size:clamp(38px,5.1vw,68px);letter-spacing:-2.6px}
-.hero-meta{color:#ffca86}
-.hero-index b{color:#f2b84b}
-.content-section{margin:38px 0}
-.section-heading{margin-bottom:17px}
-.section-heading h2,.page-intro h2{font-size:24px;letter-spacing:-.65px}
-.eyebrow{color:#ff9a68}
-.poster-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:17px}
-.poster-card{border-radius:8px;background:#111b2a;border-color:#2c3b50;box-shadow:0 8px 24px #0003}
-.poster-card:hover,.poster-card:focus-visible{transform:translateY(-5px);border-color:#ff6b35;box-shadow:0 12px 28px #0007,0 0 0 1px #ff6b3533}
-.poster-art{aspect-ratio:2/3;background:#182438}
-.poster-info{padding:11px 10px 13px}
-.poster-info b{font-size:12px;line-height:1.35}
-.poster-info small{color:#a4b1c3}
-.poster-badge{background:#e6394626;border:1px solid #e6394670;color:#ffc0a1}
-.continue-card{border-radius:8px}
-.category-hero{border-radius:9px}
-.chip,.collection-tab{border-radius:6px}
-.chip.selected,.collection-tab.selected{background:linear-gradient(110deg,#e63946,#ff6b35);border-color:#ff7950}
-.filter-search,.filter-bar select,.global-search{border-radius:7px}
-.btn{border-radius:7px}
-.btn-light{background:linear-gradient(110deg,#e63946,#ff6b35);box-shadow:0 6px 20px #e6394630}
-.btn-light:hover{filter:brightness(1.1);transform:translateY(-2px)}
-.text-button{color:#ff9a68}
-.detail-dialog,.player-dialog,.small-dialog{border-radius:12px}
-@media(min-width:1400px){.poster-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:19px}}
-@media(max-width:1050px){
- .sidebar{gap:12px;padding:0 14px}
- .brand{width:148px}.brand-logo{width:145px}
- .nav-item{padding:0 10px;font-size:11px;gap:6px}
- .profile-switch-text{display:none}
- .poster-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media(max-width:760px){
- .app-shell{padding-top:0}
- .sidebar{
-  inset:auto 0 calc(env(safe-area-inset-bottom,0px) - 4px) 0;width:100%;height:66px;min-height:66px;
-  padding:5px 8px;display:flex;flex-direction:row;gap:0;border:0;border-top:1px solid #2b3b52;
-  background:rgba(9,14,23,.97);box-shadow:0 -8px 28px #0006;
- }
- .brand,.sidebar>.nav-label,.sidebar-bottom{display:none!important}
- .main-nav{width:100%;min-width:0;justify-content:space-evenly;gap:2px}
- .nav-item{min-width:0;flex:1 1 0;min-height:54px;padding:3px 2px;flex-direction:column;justify-content:center;gap:2px;font-size:9px;border-radius:7px}
- .nav-icon{width:21px;height:21px}
- .main-area{margin:0;padding:0 15px calc(66px + 45px + env(safe-area-inset-bottom,0px))}
- .topbar{height:68px;margin:0 0 16px}
- .mobile-brand{display:flex;align-items:center}
- .mobile-brand img{width:148px;max-height:48px;object-fit:contain}
- .page-heading{display:none}
- .global-search{width:min(43vw,220px);height:40px}
- .hero{height:390px;min-height:350px;border-radius:8px}
- .hero-overlay{background:linear-gradient(90deg,#090e17ed,#090e1745),linear-gradient(0deg,#090e17 0%,#090e1720 75%,transparent)}
- .hero-content{left:20px;right:18px;bottom:32px}
- .hero-content h2{font-size:clamp(32px,9vw,44px);letter-spacing:-1.7px}
- .poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .poster-info{padding:8px}
- .poster-info b{font-size:10px}
- .poster-info small{font-size:8px}
- .section-heading h2,.page-intro h2{font-size:21px}
- .content-section{margin:30px 0}
- .continue-card{flex-basis:245px}
- .category-hero{min-height:175px}
-}
-@media(max-width:390px){
- .mobile-brand img{width:125px}
- .global-search{width:42vw;padding:0 8px}
- .global-search kbd{display:none}
- .hero{height:360px}
- .poster-grid{gap:8px}
-}
-
-
-/* FINAL BRAND PALETTE OVERRIDE — remove legacy violet/teal styling */
-:root{
- --bg:#090e17!important;--panel:#111b2a!important;--panel2:#172337!important;--panel3:#202e43!important;
- --line:rgba(190,202,225,.15)!important;--text:#f7f8fc!important;--muted:#aab6c8!important;--soft:#8290a5!important;
- --accent:#e63946!important;--accent2:#f2b84b!important;--radius:12px!important;
-}
-html,body{background-color:#090e17!important;color:#f7f8fc}
-body{background-image:radial-gradient(ellipse at 78% -15%,rgba(230,57,70,.16),transparent 38%),radial-gradient(ellipse at 8% 40%,rgba(242,184,75,.045),transparent 30%)!important}
-.sidebar{background:rgba(9,14,23,.97)!important;border-color:#2b3b52!important}
-.nav-item:hover,.nav-item.active{background:rgba(230,57,70,.14)!important;border-color:rgba(230,57,70,.38)!important;color:#fff!important;box-shadow:inset 3px 0 #e63946!important}
-.nav-item.active .nav-icon,.nav-icon{color:#ff9a78!important}
-.brand-logo,.mobile-brand img,.footer-brand img{filter:none!important}
-.global-search:focus-within,.filter-search:focus-within,.vod-search:focus,.channel-search:focus{border-color:#ff6b35!important;box-shadow:0 0 0 3px #ff6b3522!important}
-.hero-overlay{background:linear-gradient(90deg,#090e17f5 0%,#090e17dc 25%,#090e1778 58%,#090e1710 100%),linear-gradient(0deg,#090e17 0%,transparent 55%)!important}
-.live-dot{background:#f2b84b!important;box-shadow:0 0 14px #f2b84b99!important}
-.btn-light,.episode-play-link{background:linear-gradient(110deg,#e63946,#ff6b35)!important;color:white!important;border:0!important}
-.btn-light:hover,.episode-play-link:hover{filter:brightness(1.12)}
-.text-button,.eyebrow{color:#ff9a78!important}
-.chip.selected,.collection-tab.selected{background:linear-gradient(110deg,#e63946,#ff6b35)!important;border-color:#ff7950!important;color:#fff!important}
-.progress-fill,.epg-progress i{background:linear-gradient(90deg,#e63946,#ff6b35,#f2b84b)!important}
-.category-hero{background:radial-gradient(ellipse at 80% 10%,rgba(230,57,70,.20),transparent 45%),linear-gradient(120deg,#172337,#0d1420)!important}
-.category-mark{color:#ff9a78!important}
-.poster-card:hover,.continue-card:hover{border-color:#ff6b35!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#f2b84b!important}
-.toast{background:#ffe2c8!important;color:#241018!important}
-
-
-/* DEFINITIVE ANIMĒSHON THEME — slate surfaces, crimson / ember / gold accents */
-:root{
-  color-scheme:dark!important;
-  --bg:#0b111b!important;
-  --panel:#111b2a!important;
-  --panel2:#172337!important;
-  --panel3:#202e43!important;
-  --line:#2b3b52!important;
-  --text:#f7f8fc!important;
-  --muted:#aab6c8!important;
-  --soft:#8290a5!important;
-  --accent:#e63946!important;
-  --accent2:#ff6b35!important;
-  --accent-gold:#f2b84b!important;
-}
-html,body,.app-shell,.main-area,.view{background-color:#0b111b!important;color:#f7f8fc!important}
-body{background-image:radial-gradient(ellipse at 78% -15%,rgba(230,57,70,.13),transparent 38%),radial-gradient(ellipse at 8% 42%,rgba(242,184,75,.045),transparent 30%)!important}
-.sidebar,.topbar{background-color:#0b111b!important;border-color:#2b3b52!important}
-.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,rgba(230,57,70,.17),rgba(255,107,53,.07))!important;border-color:rgba(230,57,70,.42)!important;box-shadow:inset 3px 0 #e63946!important}
-.nav-item.active .nav-icon,.nav-icon{color:#ff9a78!important}
-.hero,.category-hero,.browse-tile,.stat-card,.continue-card,.poster-card,.channel-panel,.live-player-panel,.sources-strip,.settings-card,.calendar-card,.release-panel,.detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog,.episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card,.profile-switch,.source-pill,.settings-profile,.channel-search,.filter-search,.filter-bar select,.global-search,.channel-logo,.play-orb,.calendar-day{background-color:#111b2a!important;color:#f7f8fc}
-.hero{background-color:#101a29!important}
-.hero-overlay{background:linear-gradient(90deg,#0b111bf2 0%,#0b111bd9 25%,#0b111b70 58%,#0b111b12 100%),linear-gradient(0deg,#0b111b 0%,transparent 55%)!important}
-.live-dot,.live-label i{background:#ff6b35!important;box-shadow:0 0 12px #ff6b3580!important}
-.hero-meta,.hero-index b,.stat-icon,.stat-card>b,.rank-number{color:#f2b84b!important}
-.btn-light,.episode-play-link{background:linear-gradient(110deg,#e63946,#ff6b35)!important;color:#fff!important;border:0!important}
-.btn-outline,.btn-ghost{background:#172337!important;border-color:#46556c!important;color:#f7f8fc!important}
-.btn-outline:hover,.btn-ghost:hover{border-color:#e63946!important;background:#202e43!important}
-.text-button,.eyebrow,.category-mark{color:#ff9a78!important}
-.chip,.collection-tab{background:#172337!important;border-color:#3a4b63!important;color:#c5cede!important}
-.chip.selected,.collection-tab.selected{background:linear-gradient(110deg,#e63946,#ff6b35)!important;border-color:#ff7950!important;color:#fff!important}
-.poster-card:hover,.continue-card:hover{border-color:#ff6b35!important}
-.progress-fill,.epg-progress i{background:linear-gradient(90deg,#e63946,#ff6b35,#f2b84b)!important}
-.category-hero{background:radial-gradient(ellipse at 80% 10%,rgba(230,57,70,.18),transparent 45%),linear-gradient(120deg,#172337,#0d1420)!important}
-.anime-category{background:radial-gradient(ellipse at 80% 20%,#542b3a,#1b1d2b 52%,#101827)!important}
-.movie-category{background:radial-gradient(ellipse at 80% 20%,#51402b,#1b2230 52%,#101827)!important}
-.series-category{background:radial-gradient(ellipse at 80% 20%,#473044,#1b2230 52%,#101827)!important}
-.toast{background:#18263a!important;color:#fff!important;border-color:#e6394666!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#f2b84b!important}
-
-/* WARM FIRE PALETTE v21 — remove cyan/blue cast throughout the entire interface */
-:root{
-  color-scheme:dark!important;
-  --bg:#100b09!important;
-  --panel:#1a100d!important;
-  --panel2:#24140f!important;
-  --panel3:#30180f!important;
-  --line:#573020!important;
-  --text:#fff8f0!important;
-  --muted:#d0b7a4!important;
-  --soft:#a88770!important;
-  --accent:#ff3b24!important;
-  --accent2:#ff7417!important;
-  --accent-gold:#ffc52e!important;
-}
-html,body,.app-shell,.main-area,.view{
-  background-color:#100b09!important;
-  color:#fff8f0!important;
-}
-body{
-  background-image:
-    radial-gradient(ellipse at 82% -12%,rgba(255,59,36,.22),transparent 38%),
-    radial-gradient(ellipse at 12% 38%,rgba(255,197,46,.10),transparent 32%)!important;
-}
-.sidebar,.topbar{
-  background:#120c09!important;
-  border-color:#482719!important;
-}
-.nav-item:hover,.nav-item.active{
-  background:linear-gradient(100deg,rgba(255,59,36,.22),rgba(255,116,23,.12))!important;
-  border-color:rgba(255,116,23,.55)!important;
-  box-shadow:inset 3px 0 #ff3b24!important;
-}
-.nav-icon,.nav-item.active .nav-icon{color:#ffad35!important}
-.hero,.category-hero,.browse-tile,.stat-card,.continue-card,.poster-card,
-.channel-panel,.live-player-panel,.sources-strip,.settings-card,.calendar-card,
-.release-panel,.detail-dialog,.small-dialog,.player-dialog,.nfl-player-dialog,
-.episode-row,.episode-item,.vod-row,.epg-guide-row,.nfl-player-card,
-.profile-switch,.source-pill,.settings-profile,.channel-search,.filter-search,
-.filter-bar select,.global-search,.channel-logo,.play-orb,.calendar-day{
-  background-color:#1a100d!important;
-  color:#fff8f0!important;
-  border-color:#573020!important;
-}
-.hero{background-color:#1b100b!important}
-.hero-overlay{
-  background:linear-gradient(90deg,#100b09f5 0%,#100b09d9 25%,#100b0970 58%,#100b0912 100%),
-             linear-gradient(0deg,#100b09 0%,transparent 55%)!important;
-}
-.hero-meta,.eyebrow,.text-button,.category-mark{color:#ffad35!important}
-.hero-index b,.stat-icon,.stat-card>b,.rank-number{color:#ffc52e!important}
-.live-dot,.live-label i{background:#ff7417!important;box-shadow:0 0 12px #ff741780!important}
-.btn-light,.episode-play-link,.chip.selected,.collection-tab.selected{
-  background:linear-gradient(110deg,#ff3b24,#ff7417 62%,#ffc52e)!important;
-  border-color:#ff7417!important;color:#190b06!important;
-}
-.btn-outline,.btn-ghost,.chip,.collection-tab{
-  background:#24140f!important;border-color:#70402a!important;color:#fff0df!important;
-}
-.btn-outline:hover,.btn-ghost:hover,.poster-card:hover,.continue-card:hover{
-  border-color:#ff7417!important;background-color:#30180f!important;
-}
-.progress-fill,.epg-progress i{
-  background:linear-gradient(90deg,#ff3b24,#ff7417,#ffc52e)!important;
-}
-.category-hero,.anime-category,.movie-category,.series-category{
-  background:radial-gradient(ellipse at 82% 12%,rgba(255,59,36,.28),transparent 46%),
-             linear-gradient(120deg,#30180f,#160d09 78%)!important;
-}
-.toast{background:#30180f!important;color:#fff8f0!important;border-color:#ff7417!important}
-.avatar{background:#ffc52e!important;color:#1a0d07!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid #ffc52e!important;outline-offset:2px;
-}
-
-/* Related anime, movies and OVAs in the detail guide */
-.related-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 20px}
-.related-media-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.related-media-card img{width:48px;height:68px;flex:none;object-fit:cover;border-radius:6px;background:var(--panel3)}
-.related-media-card span{display:flex;flex-direction:column;gap:5px;min-width:0}
-.related-media-card b{font-size:11px;line-height:1.35}
-.related-media-card small{font-size:9px;color:var(--muted)}
-
-
-/* FREE WATCH SOURCE FINDER */
-.watch-sources-panel{
-  margin:22px 0 30px;padding:22px;border:1px solid var(--line);border-radius:17px;
-  background:linear-gradient(135deg,rgba(230,57,70,.10),rgba(17,24,39,.96) 48%,rgba(13,18,29,.96));
-  box-shadow:var(--shadow)
-}
-.watch-sources-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.watch-sources-heading h2{margin:5px 0 7px;font-size:22px;letter-spacing:-.6px}
-.watch-sources-heading p,.watch-sources-note{margin:0;color:#aab5c9;line-height:1.6;font-size:12px}
-.watch-sources-mark{font-size:26px;color:#ff9b72}
-.watch-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px;margin-top:18px}
-.watch-source-card{
-  display:flex;flex-direction:column;gap:8px;min-height:116px;padding:15px;
-  border:1px solid rgba(190,202,230,.18);border-radius:12px;background:#111827;
-  color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,background .18s
-}
-.watch-source-card:hover{transform:translateY(-2px);border-color:#ff6b35;background:#192337}
-.watch-source-card b{font:700 16px 'Space Grotesk',sans-serif}
-.watch-source-card span{font-size:12px;line-height:1.45;color:#aab5c9}
-.watch-source-card small{margin-top:auto;font-size:9px;font-weight:800;letter-spacing:.8px;color:#ffb18c}
-.watch-sources-note{margin-top:14px;font-size:11px}
-@media(max-width:900px){.watch-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.watch-sources-panel{padding:16px}.watch-source-grid{grid-template-columns:1fr}.watch-source-card{min-height:92px}}
-
-/* Clickable episode titles */
+/* Keep clickable episode-title styling */
 .episode-title-link{color:var(--text);font-weight:700;text-decoration:none;line-height:1.4}
 .episode-title-link:hover,.episode-title-link:focus-visible{color:#ffad35;text-decoration:underline}
