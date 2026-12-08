@@ -467,6 +467,7 @@
     });
   }
   function loadJikanAnimeMetadata(item){
+    if(!Array.isArray(item.seasons))item.seasons=[];
     if(jikanMetadataCache[item.id]||jikanMetadataPending[item.id])return;
     jikanMetadataPending[item.id]=true;
     var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
@@ -675,9 +676,9 @@
       var relatedGrid=document.createElement('div');relatedGrid.className='related-media-grid';
       item.relatedMedia.forEach(function(media){
         var card=document.createElement('div');card.className='related-media-card';
-        var poster=document.createElement('img');poster.alt=media.name+' poster';poster.loading='lazy';poster.src='';
+        var poster=document.createElement('img');poster.alt=media.name+' poster';poster.loading='lazy';poster.src=media.poster||'';
         poster.onerror=function(){this.style.display='none';};
-        findAnimeArtwork({title:media.name,type:'Anime'},function(url){if(url)poster.src=url;});
+        if(!media.poster)findAnimeArtwork({title:media.name,type:'Anime'},function(url){if(url)poster.src=url;});
         var info=document.createElement('span');var title=document.createElement('b');title.textContent=media.name;
         var meta=document.createElement('small');meta.textContent=(media.format||'Anime')+' · '+media.relation;
         info.appendChild(title);info.appendChild(meta);card.appendChild(poster);card.appendChild(info);relatedGrid.appendChild(card);
