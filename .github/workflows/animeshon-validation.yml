@@ -1,0 +1,28 @@
+name: Animēshon validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check free-source safety rails
+        run: |
+          ! grep -q 'crunchyroll.com/search' app.js
+          ! grep -q 'drive.google.com/file/d/' app.js
+          ! grep -q 'sololevelingseason2.com' app.js
+          grep -q 'anime-planet.com/anime/watch-online/' app.js
+          grep -q 'watch-sources-panel' index.html
+          grep -q 'FREE WATCH SOURCE FINDER' styles.css
