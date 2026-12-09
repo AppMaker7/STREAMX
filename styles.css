@@ -585,3 +585,106 @@ body{background:radial-gradient(ellipse at 78% -12%,#20283a 0%,#0b111b 48%);colo
 /* Keep clickable episode-title styling */
 .episode-title-link{color:var(--text);font-weight:700;text-decoration:none;line-height:1.4}
 .episode-title-link:hover,.episode-title-link:focus-visible{color:#ffad35;text-decoration:underline}
+
+
+/* Episode cards: responsive layout shared by every anime detail view */
+.episode-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+}
+.episode-row{
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:start;
+  align-items:center;
+  gap:10px 12px;
+  min-width:0;
+  padding:13px;
+  border:1px solid rgba(150,170,205,.2);
+  border-radius:14px;
+  background:linear-gradient(145deg,#1b2940,#121c2d);
+  box-shadow:0 5px 18px rgba(0,0,0,.14);
+}
+.episode-art{
+  grid-column:1;
+  grid-row:1;
+  width:104px;
+  height:66px;
+  border-radius:9px;
+}
+.episode-number{
+  display:none;
+}
+.episode-copy{
+  grid-column:2;
+  grid-row:1;
+  align-self:center;
+  min-width:0;
+}
+.episode-copy b,.episode-copy small{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.episode-copy b,.episode-copy .episode-title-link{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  font-size:14px;
+  line-height:1.35;
+}
+.episode-copy small{
+  display:block;
+  margin-top:6px;
+  color:#9aa9c0;
+  font-size:10px;
+  line-height:1.35;
+  letter-spacing:.35px;
+}
+.episode-actions{
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  margin-top:2px;
+}
+.episode-actions button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  max-width:100%;
+  padding:8px 12px;
+  border:1px solid rgba(180,195,220,.2);
+  border-radius:9px;
+  background:#202d42;
+  color:#e8eef8;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.35px;
+  line-height:1.2;
+  white-space:normal;
+}
+.episode-actions .episode-play-link{
+  border-color:transparent;
+  background:linear-gradient(120deg,#e64c54,#ed743b);
+  color:#fff;
+}
+.episode-actions button:active{transform:translateY(1px)}
+@media(max-width:760px){
+  .episode-list{grid-template-columns:1fr;gap:10px}
+  .episode-row{grid-template-columns:100px minmax(0,1fr);padding:12px}
+  .episode-art{width:100px;height:64px}
+  .episode-copy b,.episode-copy .episode-title-link{font-size:14px}
+  .episode-actions button{min-height:40px;font-size:10px}
+}
+@media(max-width:360px){
+  .episode-row{grid-template-columns:84px minmax(0,1fr);gap:9px;padding:10px}
+  .episode-art{width:84px;height:56px}
+  .episode-actions{gap:6px}
+  .episode-actions button{flex:1 1 auto;padding:8px 9px}
+}
