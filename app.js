@@ -537,8 +537,8 @@
       });
   }
   function loadEpisodeMetadata(item){
-    if(item.jikanMetadata){loadJikanAnimeMetadata(item);return;}
     if(item.manualEpisodes)return;
+    if(item.jikanMetadata||(item.type==='Anime'&&!item.episodeLinks&&item.id!=='jjk'&&item.id!=='solo')){loadJikanAnimeMetadata(item);return;}
     if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
     var fixedIds={naruto:495,fmab:2071};
@@ -624,6 +624,8 @@
       var soloAltEpisode=item.id==='solo'&&activeSeason===0?soloSeason1AltEpisodes.find(function(link){return link.number===index+1;}):null;
       var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
       var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
+      var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
+      var hasInAppSource=!!(playlistMatch&&playlistMatch.url||item.streamUrl||sessionStreams[item.id]);
       var row=document.createElement('div');row.className='episode-row';
       var art=document.createElement('img');art.className='episode-art';art.alt=metadata&&metadata.name?metadata.name+' episode artwork':ep+' artwork';
       art.loading='lazy';art.decoding='async';art.src=metadata&&metadata.image&&(metadata.image.original||metadata.image.medium)?(metadata.image.original||metadata.image.medium):(item.banner||item.poster||'');
@@ -631,21 +633,20 @@
       art.onerror=function(){if(item.poster&&this.src!==item.poster){this.src=item.poster;}else{this.style.opacity='.22';}};
       var n=document.createElement('span');n.className='episode-number';n.textContent=String(index+1).padStart(2,'0');
       var copy=document.createElement('span');copy.className='episode-copy';
-      var name=document.createElement(directEpisodeUrl?'a':'b');name.textContent=metadata&&metadata.name?metadata.name:ep;
-      if(directEpisodeUrl){name.href=directEpisodeUrl;name.target='_blank';name.rel='noopener noreferrer';name.className='episode-title-link';}
+      var name=document.createElement(directEpisodeUrl&&!hasInAppSource?'a':'b');name.textContent=metadata&&metadata.name?metadata.name:ep;
+      if(directEpisodeUrl&&!hasInAppSource){name.href=directEpisodeUrl;name.target='_blank';name.rel='noopener noreferrer';name.className='episode-title-link';}
       var sub=document.createElement('small');
-      sub.textContent=watched?'WATCHED · '+chosen.name:directEpisodeUrl?(item.episodeSourceName==='AnimeSalt'?'ANIMESALT EPISODE LINK':'FREE PROVIDER EPISODE LINK'):'NO VERIFIED EPISODE LINK';
+      sub.textContent=watched?'WATCHED · '+chosen.name:playlistMatch&&playlistMatch.url?'READY IN ANIMĒSHON':hasInAppSource?'IN-APP SOURCE AVAILABLE':directEpisodeUrl?(item.episodeSourceName==='AnimeSalt'?'EXTERNAL EPISODE LINK':'PROVIDER EPISODE LINK'):'ADD AN AUTHORIZED PLAYLIST';
       copy.appendChild(name);copy.appendChild(sub);
       var actions=document.createElement('span');actions.className='episode-actions';
       var action=document.createElement('button');action.type='button';action.className='episode-play-link';
-      action.textContent=directEpisodeUrl?(item.episodeSourceName==='AnimeSalt'?'OPEN ANIMESALT EPISODE':'OPEN FREE EPISODE'):'CHECK FREE OPTIONS';
+      action.textContent=hasInAppSource?'PLAY IN ANIMĒSHON':directEpisodeUrl?(item.episodeSourceName==='AnimeSalt'?'OPEN EPISODE SOURCE':'OPEN PROVIDER LINK'):'ADD PLAYLIST SOURCE';
       action.addEventListener('click',function(){
-        if(directEpisodeUrl){window.open(directEpisodeUrl,'_blank','noopener,noreferrer');return;}
-        var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
         if(playlistMatch&&playlistMatch.url){playMedia(item,playlistMatch.url,episodeKey);return;}
         var url=item.streamUrl||sessionStreams[item.id];
         if(url){playMedia(item,url,episodeKey);return;}
-        window.open('https://www.anime-planet.com/anime/watch-online/','_blank','noopener,noreferrer');
+        if(directEpisodeUrl){window.open(directEpisodeUrl,'_blank','noopener,noreferrer');return;}
+        notify('Import an authorized playlist containing this episode to play it inside Animēshon.');
       });
       var mark=document.createElement('button');mark.type='button';
       mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
