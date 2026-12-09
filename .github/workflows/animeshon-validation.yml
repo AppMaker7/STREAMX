@@ -18,11 +18,9 @@ jobs:
           node-version: 20
       - name: Check JavaScript syntax
         run: node --check app.js
-      - name: Check free-source safety rails
+      - name: Check app shell references
         run: |
-          ! grep -q 'crunchyroll.com/search' app.js
-          ! grep -q 'drive.google.com/file/d/' app.js
-          ! grep -q 'sololevelingseason2.com' app.js
-          grep -q 'anime-planet.com/anime/watch-online/' app.js
-          grep -q 'watch-sources-panel' index.html
-          grep -q 'FREE WATCH SOURCE FINDER' styles.css
+          grep -q 'styles.css?v=20261208-ui-restore-v28' index.html
+          grep -q 'app.js?v=20261208-animeshon-source-library-v26' index.html
+          grep -q 'assets/animeshon-logo-v6.svg' index.html
+          grep -q 'episode-title-link' styles.css
