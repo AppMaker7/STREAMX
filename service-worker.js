@@ -1,10 +1,25 @@
-const CACHE_NAME = "animeshon-shell-free-watch-v28";
-const APP_SHELL = ["./", "./index.html", "./styles.css?v=20261207-free-watch-finder-v25", "./app.js?v=20261207-free-watch-finder-v25", "./manifest.json", "./assets/animeshon-logo-v5.svg", "./assets/animeshon-icon-v3.svg"];
+const CACHE_NAME = "animeshon-shell-ui-restore-v29";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css?v=20261208-ui-restore-v28",
+  "./app.js?v=20261208-animeshon-source-library-v26",
+  "./manifest.json",
+  "./assets/animeshon-logo-v6.svg",
+  "./assets/animeshon-icon-v3.svg"
+];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith("streamx-shell-") || key.startsWith("animora-shell-") || key.startsWith("animeshon-shell-")) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key =>
+        (key.startsWith("streamx-shell-") || key.startsWith("animora-shell-") || key.startsWith("animeshon-shell-")) &&
+        key !== CACHE_NAME
+      ).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -12,7 +27,10 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(fetch(request).then(response => {
-    if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    }
     return response;
   }).catch(() => caches.match(request).then(cached => cached || caches.match("./index.html"))));
 });
