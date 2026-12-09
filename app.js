@@ -538,7 +538,7 @@
   }
   function loadEpisodeMetadata(item){
     if(item.manualEpisodes)return;
-    if(item.jikanMetadata||(item.type==='Anime'&&!item.episodeLinks&&item.id!=='jjk'&&item.id!=='solo')){loadJikanAnimeMetadata(item);return;}
+    if(item.jikanMetadata||(item.type==='Anime'&&item.id!=='jjk'&&item.id!=='solo'&&!item.manualEpisodes&&(!item.episodeLinks||!Array.isArray(item.episodeLinks[0])))){loadJikanAnimeMetadata(item);return;}
     if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
     var fixedIds={naruto:495,fmab:2071};
@@ -622,8 +622,11 @@
       var driveEpisode=item.id==='jjk'?jjkDriveEpisodes[index]:null;
       var soloEpisode=item.id==='solo'?(activeSeason===0?soloSeason1Episodes.find(function(link){return link.number===index+1;}):activeSeason===1?soloSeason2Episodes.find(function(link){return link.number===index+1;}):null):null;
       var soloAltEpisode=item.id==='solo'&&activeSeason===0?soloSeason1AltEpisodes.find(function(link){return link.number===index+1;}):null;
-      var episodeLinkSet=item.episodeLinks&&Array.isArray(item.episodeLinks[0])?item.episodeLinks[activeSeason]:item.episodeLinks;
-      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[index]?episodeLinkSet[index]:'';
+      var episodeOffset=item.seasons.slice(0,activeSeason).reduce(function(total,season){return total+(season.episodes||[]).length;},0);
+      var episodeGlobalIndex=episodeOffset+index;
+      var nestedEpisodeLinks=item.episodeLinks&&Array.isArray(item.episodeLinks[0]);
+      var episodeLinkSet=nestedEpisodeLinks?item.episodeLinks[activeSeason]:item.episodeLinks;
+      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:'';
       var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
       var hasInAppSource=!!(playlistMatch&&playlistMatch.url||item.streamUrl||sessionStreams[item.id]);
       var row=document.createElement('div');row.className='episode-row';
