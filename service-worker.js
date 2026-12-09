@@ -1,8 +1,8 @@
-const CACHE_NAME = "animeshon-shell-ui-restore-v29";
+const CACHE_NAME = "animeshon-shell-episode-cards-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=20261208-ui-restore-v28",
+  "./styles.css?v=20261209-episode-cards-v29",
   "./app.js?v=20261208-animeshon-source-library-v26",
   "./manifest.json",
   "./assets/animeshon-logo-v6.svg",
