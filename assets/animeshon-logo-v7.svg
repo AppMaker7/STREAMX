@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-labelledby="title desc">
+<title id="title">Animēshon</title>
+<desc id="desc">A violet sakura blossom beside the Animēshon wordmark.</desc>
+<defs>
+  <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3a0ff"/><stop offset=".48" stop-color="#a64cff"/><stop offset="1" stop-color="#6425d8"/></linearGradient>
+  <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset=".72" stop-color="#eee5ff"/><stop offset="1" stop-color="#b66cff"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(61 60)" filter="url(#glow)">
+  <g fill="url(#petal)">
+    <path d="M0-8C-20-18-24-43-8-54C5-63 18-45 11-26C8-17 4-11 0-8Z"/>
+    <path d="M8 0C18-20 43-24 54-8C63 5 45 18 26 11C17 8 11 4 8 0Z"/>
+    <path d="M0 8C20 18 24 43 8 54C-5 63-18 45-11 26C-8 17-4 11 0 8Z"/>
+    <path d="M-8 0C-18 20-43 24-54 8C-63-5-45-18-26-11C-17-8-11-4-8 0Z"/>
+    <path d="M-7-7C-13-28 1-46 17-39C31-33 26-13 10-5C4-2-2-3-7-7Z" opacity=".92"/>
+  </g>
+  <circle r="7" fill="#f4d7ff"/>
+  <circle r="3" fill="#7026c9"/>
+</g>
+<g fill="#b96aff" opacity=".9"><path d="M13 23c8-7 14-6 18-1-8 7-14 7-18 1Z"/><path d="M105 96c7-8 14-9 19-4-7 8-13 10-19 4Z"/></g>
+<text x="139" y="82" fill="url(#word)" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="700" letter-spacing="-2.5">Animēshon</text>
+</svg>
