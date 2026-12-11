@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 128" role="img" aria-labelledby="title desc">
+<title id="title">Animēshon</title>
+<desc id="desc">A five-petal violet cherry blossom emblem and luminous Animēshon wordmark.</desc>
+<defs>
+  <linearGradient id="petalFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c4ff"/><stop offset=".42" stop-color="#bd72ff"/><stop offset="1" stop-color="#762be0"/></linearGradient>
+  <linearGradient id="typeFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset=".78" stop-color="#f1e7ff"/><stop offset="1" stop-color="#c58aff"/></linearGradient>
+  <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(65 64)" filter="url(#softGlow)">
+  <g fill="url(#petalFill)" stroke="#e5bdff" stroke-opacity=".65" stroke-width="1.2">
+    <path d="M0 1C-7-11-22-25-18-41C-15-54-5-59 0-51C5-59 15-54 18-41C22-25 7-11 0 1Z"/>
+    <path d="M0 1C-7-11-22-25-18-41C-15-54-5-59 0-51C5-59 15-54 18-41C22-25 7-11 0 1Z" transform="rotate(72)"/>
+    <path d="M0 1C-7-11-22-25-18-41C-15-54-5-59 0-51C5-59 15-54 18-41C22-25 7-11 0 1Z" transform="rotate(144)"/>
+    <path d="M0 1C-7-11-22-25-18-41C-15-54-5-59 0-51C5-59 15-54 18-41C22-25 7-11 0 1Z" transform="rotate(216)"/>
+    <path d="M0 1C-7-11-22-25-18-41C-15-54-5-59 0-51C5-59 15-54 18-41C22-25 7-11 0 1Z" transform="rotate(288)"/>
+  </g>
+  <circle r="8" fill="#f8eaff"/>
+  <circle r="3.5" fill="#8b3bd7"/>
+</g>
+<text x="139" y="85" fill="url(#typeFill)" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="700" letter-spacing="-2.8">Animēshon</text>
+<circle cx="566" cy="78" r="4" fill="#bd72ff"/>
+</svg>
