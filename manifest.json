@@ -5,12 +5,12 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#100b09",
-  "theme_color": "#100b09",
+  "background_color": "#090511",
+  "theme_color": "#090511",
   "orientation": "any",
   "icons": [
     {
-      "src": "assets/animeshon-icon-v3.svg",
+      "src": "assets/animeshon-icon-v4.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
