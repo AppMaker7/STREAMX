@@ -529,7 +529,7 @@ body{
 }
 body{background:radial-gradient(ellipse at 78% -12%,#20283a 0%,#0b111b 48%);color:var(--text)}
 .sidebar{background:#0c1421;border-right-color:#26364c}
-.brand-logo{filter:drop-shadow(0 5px 18px #e6394630)}
+.brand-logo{filter:drop-shadow(0 5px 18px #a64cff45)}
 .nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#e6394622,#ff6b3510);border-color:#e6394655;color:#fff}
 .nav-item.active .nav-icon,.nav-item:hover .nav-icon{color:#ff6b35}
 .nav-icon{color:#8798b1}
