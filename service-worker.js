@@ -1,9 +1,9 @@
-const CACHE_NAME = "animeshon-shell-sakura-brand-v36";
+const CACHE_NAME = "animeshon-shell-full-series-v37";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css?v=20261210-sakura-v31",
-  "./app.js?v=20261209-complete-episode-guide-v28",
+  "./app.js?v=20261210-full-series-v29",
   "./manifest.json",
   "./assets/animeshon-logo-v8.svg",
   "./assets/animeshon-icon-v5.svg",
