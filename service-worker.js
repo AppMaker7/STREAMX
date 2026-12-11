@@ -1,12 +1,12 @@
-const CACHE_NAME = "animeshon-shell-complete-episode-guide-v32";
+const CACHE_NAME = "animeshon-shell-sakura-brand-v33";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=20261209-episode-cards-v29",
+  "./styles.css?v=20261210-sakura-v30",
   "./app.js?v=20261209-complete-episode-guide-v28",
   "./manifest.json",
-  "./assets/animeshon-logo-v6.svg",
-  "./assets/animeshon-icon-v3.svg"
+  "./assets/animeshon-logo-v7.svg",
+  "./assets/animeshon-icon-v4.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
