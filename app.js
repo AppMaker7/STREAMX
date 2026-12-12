@@ -294,10 +294,12 @@
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
     document.querySelectorAll('.sidebar .nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',mylist:'My List',settings:'Settings'};
-    $('page-title').textContent=labels[view];
+    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
+    $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
-    if(view==='mylist')renderMyList();if(view==='settings')renderSettings();
+    if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
+    if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
+    if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
   var artworkLookupCache=Object.create(null),artworkLookupPending=Object.create(null);
