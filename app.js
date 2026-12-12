@@ -101,26 +101,26 @@
     {id:'black-butler',title:'BLACK BUTLER',type:'Anime',year:2008,genres:['Mystery','Supernatural','Drama'],rating:'TV-14',description:'A young earl and his mysterious butler investigate strange cases.',poster:'',popularity:83},
     {id:'gintama',title:'GINTAMA',type:'Anime',year:2006,genres:['Action','Comedy','Sci-Fi'],rating:'TV-14',description:'An odd-jobs samurai navigates an alternate-history city.',poster:'',popularity:88},
     {id:'initial-d',title:'INITIAL D',type:'Anime',year:1998,genres:['Action','Sports','Drama'],rating:'TV-14',description:'A young driver discovers a talent for competitive street racing.',poster:'',popularity:83}},
-    {id:'black-clover',title:'BLACK CLOVER',type:'Anime',year:2017,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Asta and Yuno compete to become the next Wizard King in a world where magic shapes everyday life.',poster:'',popularity:90,jikanMetadata:true,seasons:[]},
-    {id:'dragon-ball',title:'DRAGON BALL',type:'Anime',year:1986,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Young Goku travels the world in search of the Dragon Balls and meets friends and rivals along the way.',poster:'',popularity:91,jikanMetadata:true,seasons:[]},
-    {id:'rising-shield-hero',title:'THE RISING OF THE SHIELD HERO',type:'Anime',year:2019,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Naofumi is summoned to another world as the Shield Hero and must build trust while protecting it.',poster:'',popularity:86,jikanMetadata:true,seasons:[]},
-    {id:'ancient-magus-bride',title:'THE ANCIENT MAGUS’ BRIDE',type:'Anime',year:2017,genres:['Fantasy','Drama','Romance'],rating:'TV-14',description:'Chise enters a hidden world of magic, folklore, and unusual companions.',poster:'',popularity:84,jikanMetadata:true,seasons:[]},
-    {id:'toradora',title:'TORADORA!',type:'Anime',year:2008,genres:['Comedy','Romance','Drama'],rating:'TV-14',description:'Two classmates help each other pursue their crushes and discover an unexpected friendship.',poster:'',popularity:87,jikanMetadata:true,seasons:[]},
-    {id:'ouran-high-school-host-club',title:'OURAN HIGH SCHOOL HOST CLUB',type:'Anime',year:2006,genres:['Comedy','Romance','School'],rating:'TV-14',description:'A scholarship student becomes involved with the eccentric Host Club at an elite academy.',poster:'',popularity:85,jikanMetadata:true,seasons:[]},
-    {id:'sailor-moon',title:'SAILOR MOON',type:'Anime',year:1992,genres:['Action','Fantasy','Romance'],rating:'TV-Y7',description:'Usagi and her friends discover their identities as guardians and protect the world.',poster:'',popularity:88,jikanMetadata:true,seasons:[]},
-    {id:'saiki-k',title:'THE DISASTROUS LIFE OF SAIKI K.',type:'Anime',year:2016,genres:['Comedy','Supernatural','School'],rating:'TV-14',description:'A powerful psychic tries to keep his abilities secret while navigating everyday school life.',poster:'',popularity:88,jikanMetadata:true,seasons:[]},
-    {id:'komi-cant-communicate',title:'KOMI CAN’T COMMUNICATE',type:'Anime',year:2021,genres:['Comedy','Romance','School'],rating:'TV-14',description:'Komi works toward her goal of making one hundred friends with help from her classmates.',poster:'',popularity:84,jikanMetadata:true,seasons:[]},
-    {id:'k-on',title:'K-ON!',type:'Anime',year:2009,genres:['Comedy','Music','Slice of Life'],rating:'TV-PG',description:'A group of students bring their school light-music club to life through friendship and practice.',poster:'',popularity:83,jikanMetadata:true,seasons:[]},
-    {id:'bocchi-the-rock',title:'BOCCHI THE ROCK!',type:'Anime',year:2022,genres:['Comedy','Music','Slice of Life'],rating:'TV-14',description:'A shy guitarist joins a band and gradually finds confidence through music and friendship.',poster:'',popularity:90,jikanMetadata:true,seasons:[]},
-    {id:'hyoka',title:'HYOUKA',type:'Anime',year:2012,genres:['Mystery','Slice of Life','School'],rating:'TV-14',description:'A quiet student joins the Classic Literature Club and helps solve small mysteries around school.',poster:'',popularity:85,jikanMetadata:true,seasons:[]},
-    {id:'your-lie-in-april',title:'YOUR LIE IN APRIL',type:'Anime',year:2014,genres:['Drama','Music','Romance'],rating:'TV-14',description:'A young pianist rediscovers music after meeting an expressive violinist.',poster:'',popularity:89,jikanMetadata:true,seasons:[]},
-    {id:'magi-labyrinth',title:'MAGI: THE LABYRINTH OF MAGIC',type:'Anime',year:2012,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Aladdin and his companions explore mysterious dungeons and a world shaped by magic.',poster:'',popularity:85,jikanMetadata:true,seasons:[]},
-    {id:'quintessential-quintuplets',title:'THE QUINTESSENTIAL QUINTUPLETS',type:'Anime',year:2019,genres:['Comedy','Romance','School'],rating:'TV-14',description:'A student tutor works with five sisters who are struggling with their studies.',poster:'',popularity:85,jikanMetadata:true,seasons:[]},
-    {id:'haruhi-suzumiya',title:'THE MELANCHOLY OF HARUHI SUZUMIYA',type:'Anime',year:2006,genres:['Comedy','Sci-Fi','Slice of Life'],rating:'TV-14',description:'Haruhi forms a school club in search of the supernatural, while her classmates know more than they let on.',poster:'',popularity:84,jikanMetadata:true,seasons:[]},
-    {id:'kaguya-sama',title:'KAGUYA-SAMA: LOVE IS WAR',type:'Anime',year:2019,genres:['Comedy','Romance','School'],rating:'TV-14',description:'Two student council leaders turn their mutual crush into a battle of clever schemes.',poster:'',popularity:92,jikanMetadata:true,seasons:[]},
-    {id:'oshi-no-ko',title:'OSHI NO KO',type:'Anime',year:2023,genres:['Drama','Mystery','Supernatural'],rating:'TV-14',description:'A doctor and a young fan are drawn into the complicated world of the entertainment industry.',poster:'',popularity:91,jikanMetadata:true,seasons:[]},
-    {id:'apothecary-diaries',title:'THE APOTHECARY DIARIES',type:'Anime',year:2023,genres:['Drama','Mystery'],rating:'TV-14',description:'Maomao uses her knowledge of medicine and poisons to solve mysteries in the imperial court.',poster:'',popularity:93,jikanMetadata:true,seasons:[]},
-    {id:'mushoku-tensei',title:'MUSHOKU TENSEI: JOBLESS REINCARNATION',type:'Anime',year:2021,genres:['Adventure','Drama','Fantasy'],rating:'TV-14',description:'A man begins a new life in a fantasy world and tries to make better choices as he grows up.',poster:'',popularity:88,jikanMetadata:true,seasons:[]}
+    {id:'black-clover',title:'BLACK CLOVER',type:'Anime',year:2017,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Asta and Yuno compete to become the next Wizard King in a world where magic shapes everyday life.',poster:'',popularity:90,episodeCount:170,jikanMetadata:true,seasons:[]},
+    {id:'dragon-ball',title:'DRAGON BALL',type:'Anime',year:1986,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Young Goku travels the world in search of the Dragon Balls and meets friends and rivals along the way.',poster:'',popularity:91,episodeCount:153,jikanMetadata:true,seasons:[]},
+    {id:'rising-shield-hero',title:'THE RISING OF THE SHIELD HERO',type:'Anime',year:2019,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Naofumi is summoned to another world as the Shield Hero and must build trust while protecting it.',poster:'',popularity:86,episodeCount:50,jikanMetadata:true,seasons:[]},
+    {id:'ancient-magus-bride',title:'THE ANCIENT MAGUS’ BRIDE',type:'Anime',year:2017,genres:['Fantasy','Drama','Romance'],rating:'TV-14',description:'Chise enters a hidden world of magic, folklore, and unusual companions.',poster:'',popularity:84,episodeCount:48,jikanMetadata:true,seasons:[]},
+    {id:'toradora',title:'TORADORA!',type:'Anime',year:2008,genres:['Comedy','Romance','Drama'],rating:'TV-14',description:'Two classmates help each other pursue their crushes and discover an unexpected friendship.',poster:'',popularity:87,episodeCount:25,jikanMetadata:true,seasons:[]},
+    {id:'ouran-high-school-host-club',title:'OURAN HIGH SCHOOL HOST CLUB',type:'Anime',year:2006,genres:['Comedy','Romance','School'],rating:'TV-14',description:'A scholarship student becomes involved with the eccentric Host Club at an elite academy.',poster:'',popularity:85,episodeCount:26,jikanMetadata:true,seasons:[]},
+    {id:'sailor-moon',title:'SAILOR MOON',type:'Anime',year:1992,genres:['Action','Fantasy','Romance'],rating:'TV-Y7',description:'Usagi and her friends discover their identities as guardians and protect the world.',poster:'',popularity:88,episodeCount:200,jikanMetadata:true,seasons:[]},
+    {id:'saiki-k',title:'THE DISASTROUS LIFE OF SAIKI K.',type:'Anime',year:2016,genres:['Comedy','Supernatural','School'],rating:'TV-14',description:'A powerful psychic tries to keep his abilities secret while navigating everyday school life.',poster:'',popularity:88,episodeCount:56,jikanMetadata:true,seasons:[]},
+    {id:'komi-cant-communicate',title:'KOMI CAN’T COMMUNICATE',type:'Anime',year:2021,genres:['Comedy','Romance','School'],rating:'TV-14',description:'Komi works toward her goal of making one hundred friends with help from her classmates.',poster:'',popularity:84,episodeCount:24,jikanMetadata:true,seasons:[]},
+    {id:'k-on',title:'K-ON!',type:'Anime',year:2009,genres:['Comedy','Music','Slice of Life'],rating:'TV-PG',description:'A group of students bring their school light-music club to life through friendship and practice.',poster:'',popularity:83,episodeCount:39,jikanMetadata:true,seasons:[]},
+    {id:'bocchi-the-rock',title:'BOCCHI THE ROCK!',type:'Anime',year:2022,genres:['Comedy','Music','Slice of Life'],rating:'TV-14',description:'A shy guitarist joins a band and gradually finds confidence through music and friendship.',poster:'',popularity:90,episodeCount:12,jikanMetadata:true,seasons:[]},
+    {id:'hyoka',title:'HYOUKA',type:'Anime',year:2012,genres:['Mystery','Slice of Life','School'],rating:'TV-14',description:'A quiet student joins the Classic Literature Club and helps solve small mysteries around school.',poster:'',popularity:85,episodeCount:22,jikanMetadata:true,seasons:[]},
+    {id:'your-lie-in-april',title:'YOUR LIE IN APRIL',type:'Anime',year:2014,genres:['Drama','Music','Romance'],rating:'TV-14',description:'A young pianist rediscovers music after meeting an expressive violinist.',poster:'',popularity:89,episodeCount:22,jikanMetadata:true,seasons:[]},
+    {id:'magi-labyrinth',title:'MAGI: THE LABYRINTH OF MAGIC',type:'Anime',year:2012,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Aladdin and his companions explore mysterious dungeons and a world shaped by magic.',poster:'',popularity:85,episodeCount:50,jikanMetadata:true,seasons:[]},
+    {id:'quintessential-quintuplets',title:'THE QUINTESSENTIAL QUINTUPLETS',type:'Anime',year:2019,genres:['Comedy','Romance','School'],rating:'TV-14',description:'A student tutor works with five sisters who are struggling with their studies.',poster:'',popularity:85,episodeCount:24,jikanMetadata:true,seasons:[]},
+    {id:'haruhi-suzumiya',title:'THE MELANCHOLY OF HARUHI SUZUMIYA',type:'Anime',year:2006,genres:['Comedy','Sci-Fi','Slice of Life'],rating:'TV-14',description:'Haruhi forms a school club in search of the supernatural, while her classmates know more than they let on.',poster:'',popularity:84,episodeCount:28,jikanMetadata:true,seasons:[]},
+    {id:'kaguya-sama',title:'KAGUYA-SAMA: LOVE IS WAR',type:'Anime',year:2019,genres:['Comedy','Romance','School'],rating:'TV-14',description:'Two student council leaders turn their mutual crush into a battle of clever schemes.',poster:'',popularity:92,episodeCount:37,jikanMetadata:true,seasons:[]},
+    {id:'oshi-no-ko',title:'OSHI NO KO',type:'Anime',year:2023,genres:['Drama','Mystery','Supernatural'],rating:'TV-14',description:'A doctor and a young fan are drawn into the complicated world of the entertainment industry.',poster:'',popularity:91,episodeCount:35,jikanMetadata:true,seasons:[]},
+    {id:'apothecary-diaries',title:'THE APOTHECARY DIARIES',type:'Anime',year:2023,genres:['Drama','Mystery'],rating:'TV-14',description:'Maomao uses her knowledge of medicine and poisons to solve mysteries in the imperial court.',poster:'',popularity:93,episodeCount:48,jikanMetadata:true,seasons:[]},
+    {id:'mushoku-tensei',title:'MUSHOKU TENSEI: JOBLESS REINCARNATION',type:'Anime',year:2021,genres:['Adventure','Drama','Fantasy'],rating:'TV-14',description:'A man begins a new life in a fantasy world and tries to make better choices as he grows up.',poster:'',popularity:88,episodeCount:48,jikanMetadata:true,seasons:[]}
   ]);
 
 
@@ -501,6 +501,10 @@
     if(!Array.isArray(item.seasons))item.seasons=[];
     if(jikanMetadataCache[item.id]||jikanMetadataPending[item.id])return;
     jikanMetadataPending[item.id]=true;
+    if(!item.seasons.length&&Number(item.episodeCount)>0){
+      item.seasons=[{name:(item.seasonLabel||'Complete Series')+' · '+Number(item.episodeCount)+' Episodes',episodes:Array.from({length:Number(item.episodeCount)},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}];
+      if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
+    }
     var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
     var query=encodeURIComponent(item.searchTitle||item.title||'');
     jikanGet('https://api.jikan.moe/v4/anime?q='+query+'&limit=10&sfw=true')
@@ -543,16 +547,12 @@
               });
             }
             item.relatedMedia.push(entry);
-          }).catch(function(){item.relatedMedia.push(entry);}).then(function(){return enrich(index+1);});
-        }
-        return enrich(0).then(function(){
-          jikanMetadataCache[item.id]=true;
-          jikanMetadataPending[item.id]=false;
-          if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
-        });
-      }).catch(function(){
+          }).catch(function(){
         jikanMetadataPending[item.id]=false;
-        if(!item.seasons&&item.episodeCount){item.seasons=[{name:(item.seasonLabel||'Season 1')+' · '+item.episodeCount+' Episodes',episodes:Array.from({length:item.episodeCount},function(_,i){return 'Episode '+(i+1);})}];}
+        if(!item.seasons||!item.seasons.length){
+          var count=Number(item.episodeCount)||0;
+          if(count)item.seasons=[{name:(item.seasonLabel||'Complete Series')+' · '+count+' Episodes',episodes:Array.from({length:count},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}];
+        }
         if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
       });
   }
