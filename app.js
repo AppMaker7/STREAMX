@@ -100,7 +100,7 @@
     {id:'kaiju-no-8',title:'KAIJU NO. 8',type:'Anime',year:2024,genres:['Action','Sci-Fi'],rating:'TV-14',description:'Kafka Hibino joins a defense force that battles giant monsters. AnimeSalt lists English audio for 23 episodes across 2 seasons.',poster:'',popularity:88,episodeSourceName:'AnimeSalt',episodeLinks:animeSaltEpisodeLinks('kaiju-no-8',[1,1],[12,11]),seasons:numberedAnimeSeasons(["Season 1 · 12 Episodes","Season 2 · 11 Episodes"],[1,1],[12,11],2)},
     {id:'black-butler',title:'BLACK BUTLER',type:'Anime',year:2008,genres:['Mystery','Supernatural','Drama'],rating:'TV-14',description:'A young earl and his mysterious butler investigate strange cases.',poster:'',popularity:83},
     {id:'gintama',title:'GINTAMA',type:'Anime',year:2006,genres:['Action','Comedy','Sci-Fi'],rating:'TV-14',description:'An odd-jobs samurai navigates an alternate-history city.',poster:'',popularity:88},
-    {id:'initial-d',title:'INITIAL D',type:'Anime',year:1998,genres:['Action','Sports','Drama'],rating:'TV-14',description:'A young driver discovers a talent for competitive street racing.',poster:'',popularity:83}},
+    {id:'initial-d',title:'INITIAL D',type:'Anime',year:1998,genres:['Action','Sports','Drama'],rating:'TV-14',description:'A young driver discovers a talent for competitive street racing.',poster:'',popularity:83},
     {id:'black-clover',title:'BLACK CLOVER',type:'Anime',year:2017,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Asta and Yuno compete to become the next Wizard King in a world where magic shapes everyday life.',poster:'',popularity:90,episodeCount:170,jikanMetadata:true,seasons:[]},
     {id:'dragon-ball',title:'DRAGON BALL',type:'Anime',year:1986,genres:['Action','Adventure','Comedy'],rating:'TV-14',description:'Young Goku travels the world in search of the Dragon Balls and meets friends and rivals along the way.',poster:'',popularity:91,episodeCount:153,jikanMetadata:true,seasons:[]},
     {id:'rising-shield-hero',title:'THE RISING OF THE SHIELD HERO',type:'Anime',year:2019,genres:['Action','Adventure','Fantasy'],rating:'TV-14',description:'Naofumi is summoned to another world as the Shield Hero and must build trust while protecting it.',poster:'',popularity:86,episodeCount:50,jikanMetadata:true,seasons:[]},
@@ -293,13 +293,11 @@
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
-    document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
+    document.querySelectorAll('.sidebar .nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
+    var labels={home:'Home',discover:'Discover',anime:'Anime',mylist:'My List',settings:'Settings'};
     $('page-title').textContent=labels[view];
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
-    if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
-    if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
-    if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
+    if(view==='mylist')renderMyList();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
   var artworkLookupCache=Object.create(null),artworkLookupPending=Object.create(null);
@@ -1395,6 +1393,6 @@
   window.addEventListener('pagehide',flushPlaybackOnExit);
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
-  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');var params=new URLSearchParams(window.location.search);if(params.get('view')==='live')setView('live');}
+  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');}
   applyPreferences();renderInit();loadCatalogArtwork();
 })();
