@@ -21,6 +21,6 @@ jobs:
       - name: Check app shell references
         run: |
           grep -q 'styles.css?v=20261210-sakura-v31' index.html
-          grep -q 'app.js?v=20261212-navigation-fix-v32' index.html
+          grep -q 'app.js?v=20261212-original-navigation-v33' index.html
           grep -q 'assets/animeshon-logo-v8.svg' index.html
           grep -q 'episode-title-link' styles.css
