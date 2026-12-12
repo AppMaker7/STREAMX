@@ -1,1 +1,1 @@
-const CACHE_NAME = "animeshon-shell-navigation-final-fix-v44
+const CACHE_NAME = "animeshon-shell-app-startup-nav-fix-v45
