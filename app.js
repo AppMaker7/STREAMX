@@ -288,7 +288,7 @@
     document.body.style.overflow='';
   }
   function setView(view){
-    var allowed=['home','discover','anime','movies','series','mylist','live','sports','calendar','settings'];
+    var allowed=['home','discover','anime','mylist','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
