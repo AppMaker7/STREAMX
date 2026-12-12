@@ -1355,7 +1355,6 @@
   $('channel-refresh').addEventListener('click',renderChannels);$('channel-search').addEventListener('input',renderChannels);
   $('playlist-movie-search').addEventListener('input',function(){renderPlaylistVod('movie');});
   $('playlist-series-search').addEventListener('input',function(){renderPlaylistVod('series');});
-  $('empty-live-import').addEventListener('click',importPlaylistFile);
   $('add-playlist-url').addEventListener('click',function(){var url=$('playlist-url').value.trim();if(url)loadPlaylistUrl(url);else notify('Enter a playlist URL first.');});
   $('playlist-file').addEventListener('change',function(e){
     var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
