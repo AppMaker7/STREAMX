@@ -527,32 +527,46 @@
           if(titles.length)item.seasons=[{name:(item.seasonLabel||'Season 1')+' · '+titles.length+' Episodes',episodes:titles}];
           return jikanGet('https://api.jikan.moe/v4/anime/'+match.mal_id+'/relations');
         });
-      }).then(function(rel){
+      })
+      .then(function(rel){
         var entries=[];
-        (rel.data||[]).forEach(function(group){(group.entry||[]).forEach(function(entry){
-          if(entry.type==='anime'&&!entries.some(function(x){return x.malId===entry.mal_id;}))entries.push({name:entry.name,malId:entry.mal_id,relation:group.relation,url:entry.url});
-        });});
+        (rel.data||[]).forEach(function(group){
+          (group.entry||[]).forEach(function(entry){
+            if(entry.type==='anime'&&!entries.some(function(x){return x.malId===entry.mal_id;})){
+              entries.push({name:entry.name,malId:entry.mal_id,relation:group.relation,url:entry.url});
+            }
+          });
+        });
         item.relatedMedia=[];
         function enrich(index){
           if(index>=entries.length||index>=10)return Promise.resolve();
           var entry=entries[index];
-          return jikanGet('https://api.jikan.moe/v4/anime/'+entry.malId+'/full').then(function(payload){
-            var data=payload&&payload.data||{};
-            entry.format=data.type||'Anime';
-            entry.poster=data.images&&data.images.webp&&(data.images.webp.large_image_url||data.images.webp.image_url)||data.images&&data.images.jpg&&data.images.jpg.large_image_url||'';
-            if(entry.relation==='Sequel'&&['TV','ONA','OVA'].indexOf(entry.format)!==-1&&item.seasons.length<8){
-              return jikanEpisodeTitles(entry.malId).then(function(titles){
-                if(titles.length)item.seasons.push({name:entry.name+' · '+titles.length+' Episodes',episodes:titles,relatedMalId:entry.malId});
-                item.relatedMedia.push(entry);
-              });
-            }
-            item.relatedMedia.push(entry);
-          }).catch(function(){
-        jikanMetadataPending[item.id]=false;
+          return jikanGet('https://api.jikan.moe/v4/anime/'+entry.malId+'/full')
+            .then(function(payload){
+              var data=payload&&payload.data||{};
+              entry.format=data.type||'Anime';
+              entry.poster=data.images&&data.images.webp&&(data.images.webp.large_image_url||data.images.webp.image_url)||data.images&&data.images.jpg&&data.images.jpg.large_image_url||'';
+              if(entry.relation==='Sequel'&&['TV','ONA','OVA'].indexOf(entry.format)!==-1&&item.seasons.length<8){
+                return jikanEpisodeTitles(entry.malId).then(function(titles){
+                  if(titles.length)item.seasons.push({name:entry.name+' · '+titles.length+' Episodes',episodes:titles,relatedMalId:entry.malId});
+                  item.relatedMedia.push(entry);
+                });
+              }
+              item.relatedMedia.push(entry);
+            })
+            .catch(function(){item.relatedMedia.push(entry);})
+            .then(function(){return enrich(index+1);});
+        }
+        return enrich(0);
+      })
+      .catch(function(){
         if(!item.seasons||!item.seasons.length){
           var count=Number(item.episodeCount)||0;
           if(count)item.seasons=[{name:(item.seasonLabel||'Complete Series')+' · '+count+' Episodes',episodes:Array.from({length:count},function(_,i){return 'Episode '+String(i+1).padStart(3,'0');})}];
         }
+      })
+      .finally(function(){
+        jikanMetadataPending[item.id]=false;
         if(activeDetail&&activeDetail.id===item.id)renderDetailSeasons(item);
       });
   }
