@@ -411,20 +411,57 @@
     query=String(query||'').trim();$('global-search-input').value=query;$('discover-search').value=query;
     if(query)rememberSearch(query);setView('discover');applyDiscoverFilters();hideSearchSuggestions();
   }
+  var selectedDiscoverSources=[];
+  var DISCOVER_SOURCE_FILTER_KEY='animeshon-discover-sources-v1';
+  function normalizeDiscoverSource(value){
+    var name=String(value||'').trim();if(!name)return '';
+    var lower=name.toLowerCase();
+    if(lower.indexOf('animesalt')===0)return 'AnimeSalt';
+    if(lower.indexOf('pluto')===0)return 'Pluto TV';
+    if(lower.indexOf('tubi')===0)return 'Tubi';
+    return name;
+  }
+  function getDiscoverSources(item){
+    var names=[];
+    if(item.episodeSourceName)names.push(item.episodeSourceName);
+    if(item.source)names.push(item.source);
+    (item.freeSources||[]).forEach(function(source){if(source&&source.name)names.push(source.name);});
+    return Array.from(new Set(names.map(normalizeDiscoverSource).filter(Boolean)));
+  }
+  function loadDiscoverSourceFilters(){
+    try{var saved=JSON.parse(localStorage.getItem(DISCOVER_SOURCE_FILTER_KEY)||'[]');if(Array.isArray(saved))selectedDiscoverSources=saved;}catch(e){selectedDiscoverSources=[];}
+  }
+  function renderDiscoverSourceFilters(){
+    var wrap=$('source-filter-options');if(!wrap)return;
+    var available={};allItems().forEach(function(item){getDiscoverSources(item).forEach(function(name){available[name]=true;});});
+    var names=Object.keys(available).sort(function(a,b){return a.localeCompare(b);});
+    selectedDiscoverSources=selectedDiscoverSources.filter(function(name){return !!available[name];});
+    wrap.innerHTML='';
+    if(!names.length){var empty=document.createElement('span');empty.className='source-filter-empty';empty.textContent='No connected anime providers yet.';wrap.appendChild(empty);}
+    names.forEach(function(name){
+      var label=document.createElement('label');label.className='source-filter-option';
+      var input=document.createElement('input');input.type='checkbox';input.value=name;input.checked=selectedDiscoverSources.indexOf(name)!==-1;
+      var text=document.createElement('span');text.textContent=name;
+      label.appendChild(input);label.appendChild(text);wrap.appendChild(label);
+    });
+    var count=$('source-filter-count');if(count)count.textContent=selectedDiscoverSources.length?String(selectedDiscoverSources.length)+' SELECTED':'ALL';
+    try{localStorage.setItem(DISCOVER_SOURCE_FILTER_KEY,JSON.stringify(selectedDiscoverSources));}catch(e){}
+  }
   function renderDiscover(){
     var genres={},years={};allItems().forEach(function(it){(it.genres||[]).forEach(function(g){genres[g]=true;});if(it.year)years[it.year]=true;});
     var gs=$('genre-filter'),cg=gs.value;gs.innerHTML='<option value="all">All genres</option>';
     Object.keys(genres).sort().forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g;gs.appendChild(o);});gs.value=genres[cg]?cg:'all';
     var ys=$('year-filter'),cy=ys.value;ys.innerHTML='<option value="all">All years</option>';
     Object.keys(years).sort(function(a,b){return Number(b)-Number(a);}).forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent=y;ys.appendChild(o);});ys.value=years[cy]?cy:'all';
-    applyDiscoverFilters();
+    renderDiscoverSourceFilters();applyDiscoverFilters();
   }
   function applyDiscoverFilters(){
     var q=$('discover-search').value.toLowerCase().trim(),genre=$('genre-filter').value,year=$('year-filter').value,sort=$('sort-filter').value;
     var terms=q.split(/\\s+/).filter(Boolean);
     var items=allItems().filter(function(it){
       var text=[it.title,it.description,(it.genres||[]).join(' '),it.year].join(' ').toLowerCase();
-      return terms.every(function(term){return text.indexOf(term)!==-1;})&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year);
+      var sourceMatch=!selectedDiscoverSources.length||getDiscoverSources(it).some(function(name){return selectedDiscoverSources.indexOf(name)!==-1;});
+      return terms.every(function(term){return text.indexOf(term)!==-1;})&&(genre==='all'||(it.genres||[]).indexOf(genre)!==-1)&&(year==='all'||String(it.year)===year)&&sourceMatch;
     });
     items.sort(function(a,b){
       if(sort==='az')return a.title.localeCompare(b.title);
@@ -1330,10 +1367,16 @@
   $('search-suggestions').addEventListener('click',function(e){var item=e.target.closest('[data-search-item]');if(item){rememberSearch($('global-search-input').value);hideSearchSuggestions();openDetail(item.dataset.searchItem);return;}var query=e.target.closest('[data-search-query]');if(query)commitSearch(query.dataset.searchQuery);});
   $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
   $('sort-filter').addEventListener('change',applyDiscoverFilters);
+  loadDiscoverSourceFilters();
+  $('source-filter-options').addEventListener('change',function(e){
+    if(!e.target||e.target.type!=='checkbox')return;
+    selectedDiscoverSources=Array.from(this.querySelectorAll('input[type="checkbox"]:checked')).map(function(input){return input.value;});
+    renderDiscoverSourceFilters();applyDiscoverFilters();
+  });
   $('surprise-anime').addEventListener('click',function(){var pool=lastDiscoverItems.length?lastDiscoverItems:allItems();if(!pool.length){notify('No anime to choose from yet.');return;}var pick=pool[Math.floor(Math.random()*pool.length)];openDetail(pick.id);});
   $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
   ['type-filter','genre-filter','year-filter'].forEach(function(id){$(id).addEventListener('change',applyDiscoverFilters);});
-  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';$('sort-filter').value='popular';applyDiscoverFilters();hideSearchSuggestions();});
+  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';$('sort-filter').value='popular';selectedDiscoverSources=[];renderDiscoverSourceFilters();applyDiscoverFilters();hideSearchSuggestions();});
   $('detail-save').addEventListener('click',function(){if(activeDetail)toggleWatchlist(activeDetail.id);});
   $('detail-collection').addEventListener('change',function(){if(activeDetail&&this.value)addToCollection(activeDetail.id,this.value);this.value='';});
   $('profile-switch').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
