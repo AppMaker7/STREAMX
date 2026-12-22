@@ -81,6 +81,14 @@
         <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
         <select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select>
         <select id="sort-filter" aria-label="Sort anime"><option value="popular">Most popular</option><option value="top50">Top 50 anime</option><option value="relevance">Best match</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">A to Z</option></select>
+        <details class="source-filter" id="source-filter">
+          <summary><span>SOURCES</span><b id="source-filter-count">ALL</b></summary>
+          <div class="source-filter-panel">
+            <div class="source-filter-heading"><b>Show titles available from</b><small>Choose one or more providers. Leave everything unchecked to show all catalog titles.</small></div>
+            <div id="source-filter-options" class="source-filter-options"><span class="source-filter-empty">Loading connected sources…</span></div>
+            <p class="source-filter-note">Only providers attached to verified title records appear here. Anime Nexus will appear once its catalog/source integration is connected.</p>
+          </div>
+        </details>
         <button class="btn btn-outline btn-small" id="surprise-anime">SURPRISE ME</button>
         <button class="btn btn-outline btn-small" id="clear-filters">CLEAR</button>
       </div>
