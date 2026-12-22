@@ -487,6 +487,7 @@
   function renderByType(target,type){fillGrid(target,allItems().filter(function(x){return x.type===type;}));}
   function openDetail(id){
     var item=getItem(id);if(!item){notify('That title is no longer in this profile.');return;}
+    if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
     activeDetail=item;activeSeason=0;
     $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').onerror=function(){var img=this;if(item.type==='Anime'){findAnimeArtwork(item,function(url){if(url){item.poster=url;img.src=url;img.style.display='';}else{img.style.display='none';}});}else{this.style.display='none';}};$('detail-image').onload=function(){this.style.display='';};if(!item.poster&&item.type==='Anime'){findAnimeArtwork(item,function(url){if(url){item.poster=url;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=url;$('detail-image').style.display='';}}});}
     $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  Animēshon TITLE PAGE';$('detail-title').textContent=item.title;
@@ -499,9 +500,9 @@
     $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.freeSources&&item.freeSources.length?'OPEN FREE CATALOG ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
     $('detail-watch').onclick=function(){
-      if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
       var url=item.streamUrl||sessionStreams[item.id];
       if(url){playMedia(item,url,'');return;}
+      if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
       if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}
       $('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});
     };
@@ -698,7 +699,7 @@
       var episodeGlobalIndex=episodeOffset+index;
       var nestedEpisodeLinks=item.episodeLinks&&Array.isArray(item.episodeLinks[0]);
       var episodeLinkSet=nestedEpisodeLinks?item.episodeLinks[activeSeason]:item.episodeLinks;
-      var directEpisodeUrl=item.animeNexusUrl|| (driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:'');
+      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:(item.animeNexusUrl||'');
       var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
       var hasInAppSource=!!(playlistMatch&&playlistMatch.url||item.streamUrl||sessionStreams[item.id]);
       var row=document.createElement('div');row.className='episode-row';
