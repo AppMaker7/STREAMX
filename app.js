@@ -499,9 +499,9 @@
     $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.freeSources&&item.freeSources.length?'OPEN FREE CATALOG ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
     $('detail-watch').onclick=function(){
+      if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
       var url=item.streamUrl||sessionStreams[item.id];
       if(url){playMedia(item,url,'');return;}
-      if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
       if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}
       $('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});
     };
@@ -698,7 +698,7 @@
       var episodeGlobalIndex=episodeOffset+index;
       var nestedEpisodeLinks=item.episodeLinks&&Array.isArray(item.episodeLinks[0]);
       var episodeLinkSet=nestedEpisodeLinks?item.episodeLinks[activeSeason]:item.episodeLinks;
-      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:(item.animeNexusUrl||'');
+      var directEpisodeUrl=item.animeNexusUrl|| (driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:'');
       var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
       var hasInAppSource=!!(playlistMatch&&playlistMatch.url||item.streamUrl||sessionStreams[item.id]);
       var row=document.createElement('div');row.className='episode-row';
