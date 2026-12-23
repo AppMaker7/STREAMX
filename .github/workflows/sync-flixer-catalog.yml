@@ -30,8 +30,15 @@ jobs:
           python-version: "3.12"
       - name: Build verified episode index from published sitemaps
         run: python scripts/build_flixer_catalog.py
+      - name: Preserve generated index as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flixer-anime-episode-index
+          path: assets/flixer-anime-episodes.json
+          retention-days: 7
       - name: Commit refreshed index
         run: |
+          git pull --rebase origin main
           if git diff --quiet -- assets/flixer-anime-episodes.json; then
             echo "Episode index is already current."
             exit 0
