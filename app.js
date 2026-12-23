@@ -307,7 +307,7 @@
       var source=approvedAnimeSources[item.id];
       if(source){
         item.episodeSourceName=source;
-        if(source==='Flixer')item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':'https://flixer.gd/search';
+        if(source==='Flixer')item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':(item.flixerEpisodeLinks&&item.flixerEpisodeLinks[0]&&item.flixerEpisodeLinks[0][0]||'');
       }else{
         item.episodeSourceName='';
         item.episodeLinks=[];
@@ -650,7 +650,7 @@
       });
   }
   function loadEpisodeMetadata(item){
-    if(item.manualEpisodes)return;
+    if(item.manualEpisodes||item.flixerEpisodeLinks&&item.flixerEpisodeLinks.length)return;
     if(item.jikanMetadata||(item.type==='Anime'&&item.id!=='jjk'&&item.id!=='solo'&&!item.manualEpisodes&&(!item.episodeLinks||!Array.isArray(item.episodeLinks[0])))){loadJikanAnimeMetadata(item);return;}
     if(episodeMetadataCache[item.id]||episodeMetadataCache[item.id+'_loading'])return;
     episodeMetadataCache[item.id+'_loading']=true;
@@ -739,7 +739,8 @@
       var episodeGlobalIndex=episodeOffset+index;
       var nestedEpisodeLinks=item.episodeLinks&&Array.isArray(item.episodeLinks[0]);
       var episodeLinkSet=nestedEpisodeLinks?item.episodeLinks[activeSeason]:item.episodeLinks;
-      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:(item.animeNexusUrl||'');
+      var flixerSeasonLinks=item.flixerEpisodeLinks&&item.flixerEpisodeLinks[activeSeason];
+      var directEpisodeUrl=driveEpisode?driveEpisode.url:soloEpisode?soloEpisode.url:flixerSeasonLinks&&flixerSeasonLinks[index]?flixerSeasonLinks[index]:episodeLinkSet&&episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]?episodeLinkSet[nestedEpisodeLinks?index:episodeGlobalIndex]:(item.animeNexusUrl||'');
       var playlistMatch=findPlaylistEpisode(item,activeSeason+1,index+1,ep);
       var hasInAppSource=!!(playlistMatch&&playlistMatch.url||item.streamUrl||sessionStreams[item.id]);
       var row=document.createElement('div');row.className='episode-row';
@@ -1030,43 +1031,80 @@
     }
     Promise.all([worker(),worker(),worker(),worker()]);
   }
-  var expandedCatalogLoaded=false,expandedCatalogLoading=false;
+  var expandedCatalogLoaded=false,expandedCatalogLoading=false,flixerIndexLoaded=false,flixerIndexLoading=false;
+  function loadFlixerEpisodeIndex(){
+    if(flixerIndexLoaded||flixerIndexLoading)return;
+    flixerIndexLoading=true;
+    fetch('assets/flixer-anime-episodes.json?v=20261222-episode-index-1')
+      .then(function(response){if(!response.ok)throw new Error('Flixer episode index unavailable');return response.json();})
+      .then(function(payload){
+        var rows=payload&&Array.isArray(payload.series)?payload.series:[];
+        function key(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+        rows.forEach(function(series){
+          var item=catalog.concat(expandedAnimeCatalog).find(function(candidate){
+            return Number(candidate.anilistId)===Number(series.anilistId)||key(candidate.title)===key(series.title)||(series.flixerSeriesId===127532&&candidate.id==='solo');
+          });
+          if(!item){
+            item={id:'anilist-'+series.anilistId,title:String(series.title||series.sourceTitle||'ANIME').toUpperCase(),type:'Anime',
+              anilistId:series.anilistId,year:series.year||null,genres:series.genres||[],description:series.description||'Anime catalog entry.',
+              rating:series.score?'AVG '+series.score+'/100':'UNRATED',poster:series.poster||'',banner:series.banner||'',popularity:series.popularity||0};
+            expandedAnimeCatalog.push(item);
+          }
+          var seasons=(series.seasons||[]).filter(function(season){return season.episodes&&season.episodes.length;});
+          if(!seasons.length)return;
+          item.flixerSeriesId=series.flixerSeriesId;
+          item.flixerEpisodeLinks=seasons.map(function(season){return season.episodes.map(function(episode){return episode.url;});});
+          item.flixerSeasonNumbers=seasons.map(function(season){return season.number;});
+          item.flixerEpisodeRecords=seasons;
+          item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':(item.flixerEpisodeLinks[0][0]||'');
+          item.seasons=seasons.map(function(season){return {name:'Season '+season.number+' · '+season.episodes.length+' Episodes',flixerSeasonNumber:season.number,episodes:season.episodes.map(function(episode){return 'Episode '+episode.number;})};});
+          if(!approvedAnimeSources[item.id])approvedAnimeSources[item.id]='Flixer';
+          if(!item.episodeSourceName)item.episodeSourceName='Flixer';
+        });
+        flixerIndexLoaded=true;flixerIndexLoading=false;
+        renderAll();
+        if(activeDetail)renderDetailSeasons(getItem(activeDetail.id)||activeDetail);
+      })
+      .catch(function(){flixerIndexLoading=false;});
+  }
   function loadExpandedAnimeCatalog(){
     if(expandedCatalogLoaded||expandedCatalogLoading)return;
     expandedCatalogLoading=true;
-    var query='query { Page(page: 1, perPage: 50) { media(type: ANIME, isAdult: false, sort: POPULARITY_DESC) { id title { romaji english } description(asHtml: false) startDate { year } genres episodes format averageScore popularity coverImage { extraLarge large } bannerImage } } }';
-    fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query})})
-      .then(function(response){if(!response.ok)throw new Error('Catalog request failed');return response.json();})
-      .then(function(payload){
-        var rows=payload&&payload.data&&payload.data.Page&&payload.data.Page.media||[];
-        var existing=Object.create(null);
-        catalog.concat(expandedAnimeCatalog).forEach(function(item){existing[String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'')]=true;});
-        rows.forEach(function(media){
-          var title=media.title&&(media.title.english||media.title.romaji)||'';
-          var key=String(title).toLowerCase().replace(/[^a-z0-9]/g,'');
-          if(!title||existing[key])return;
-          existing[key]=true;
-          var description=String(media.description||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
-          var episodes=Number(media.episodes)||0;
-          expandedAnimeCatalog.push({
-            id:'anilist-'+media.id,title:title.toUpperCase(),type:'Anime',
-            year:media.startDate&&media.startDate.year||null,
-            genres:Array.isArray(media.genres)?media.genres:[],
-            rating:media.averageScore?'AVG '+media.averageScore+'/100':'UNRATED',
-            description:description||'Anime catalog entry. Viewing availability depends on the provider.',
-            poster:media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large)||'',
-            banner:media.bannerImage||'',popularity:Number(media.popularity)||0,
-            anilistId:media.id,jikanMetadata:true,episodeCount:episodes,
-            seasons:episodes?[{name:'Episode guide · '+episodes+' episodes',episodes:Array.from({length:episodes},function(_,i){return 'Episode '+(i+1);})}]:[],
-            audioSubtitleNote:'English dub and subtitle availability varies by title and provider.'
-          });
+    var query='query ($page:Int) { Page(page:$page, perPage:50) { media(type: ANIME, isAdult: false, sort: POPULARITY_DESC) { id title { romaji english } description(asHtml: false) startDate { year } genres episodes format averageScore popularity coverImage { extraLarge large } bannerImage } } }';
+    var requests=[];
+    for(var page=1;page<=10;page++){
+      requests.push(fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query,variables:{page:page}})})
+        .then(function(response){if(!response.ok)throw new Error('AniList catalog request failed');return response.json();})
+        .catch(function(){return null;}));
+    }
+    Promise.all(requests).then(function(payloads){
+      var rows=[];
+      payloads.forEach(function(payload){var pageRows=payload&&payload.data&&payload.data.Page&&payload.data.Page.media||[];rows=rows.concat(pageRows);});
+      var existing=Object.create(null);
+      catalog.concat(expandedAnimeCatalog).forEach(function(item){existing[String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'')]=true;});
+      rows.forEach(function(media){
+        var title=media.title&&(media.title.english||media.title.romaji)||'';
+        var key=String(title).toLowerCase().replace(/[^a-z0-9]/g,'');
+        if(!title||existing[key])return;
+        existing[key]=true;
+        var description=String(media.description||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+        var episodes=Number(media.episodes)||0;
+        expandedAnimeCatalog.push({
+          id:'anilist-'+media.id,title:title.toUpperCase(),type:'Anime',year:media.startDate&&media.startDate.year||null,
+          genres:Array.isArray(media.genres)?media.genres:[],rating:media.averageScore?'AVG '+media.averageScore+'/100':'UNRATED',
+          description:description||'Anime catalog entry. Viewing availability depends on the provider.',
+          poster:media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large)||'',banner:media.bannerImage||'',
+          popularity:Number(media.popularity)||0,anilistId:media.id,jikanMetadata:true,episodeCount:episodes,
+          seasons:episodes?[{name:'Episode guide · '+episodes+' episodes',episodes:Array.from({length:episodes},function(_,i){return 'Episode '+(i+1);})}]:[],
+          audioSubtitleNote:'English dub and subtitle availability varies by title and provider.'
         });
-        expandedCatalogLoaded=true;expandedCatalogLoading=false;
-        renderAll();
-        if(activeDetail&&String(activeDetail.id).indexOf('anilist-')===0)renderDetailSeasons(activeDetail);
-        if(activeView==='discover')applyDiscoverFilters();
-      })
-      .catch(function(){expandedCatalogLoading=false;notify('The live anime catalog could not load. Your saved catalog is still available.');});
+      });
+      expandedCatalogLoaded=true;expandedCatalogLoading=false;
+      loadFlixerEpisodeIndex();
+      renderAll();
+      if(activeDetail&&String(activeDetail.id).indexOf('anilist-')===0)renderDetailSeasons(getItem(activeDetail.id)||activeDetail);
+      if(activeView==='discover')applyDiscoverFilters();
+    }).catch(function(){expandedCatalogLoading=false;loadFlixerEpisodeIndex();});
   }
   function parseXmltvDate(value){
     var m=String(value||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/);
