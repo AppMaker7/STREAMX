@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-catalog-refresh-v39">
+  <link rel="stylesheet" href="styles.css?v=20261222-catalog-refresh-v40">
 </head>
 <body>
 <div class="app-shell">
@@ -29,6 +29,7 @@
 
 
       <button class="nav-item" data-view="mylist"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/><path d="M9 8h6"/></svg></span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
+      <button class="nav-item mobile-settings" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-3.2-1.8L14.2 2h-2.8l-.3 2.4a8 8 0 0 0-3.2 1.8l-1.7-.7-1.4 2.4L6.2 9a8 8 0 0 0 0 6l-1.4 1.1 1.4 2.4 1.7-.7a8 8 0 0 0 3.2 1.8l.3 2.4h2.8l.3-2.4a8 8 0 0 0 3.2-1.8l1.7.7 1.4-2.4z"/></svg></span><span>Settings</span></button>
       
     </nav>
     <div class="sidebar-bottom">
@@ -257,7 +258,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261222-catalog-refresh-v39" defer></script>
+<script src="app.js?v=20261222-catalog-refresh-v40" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
