@@ -1035,7 +1035,7 @@
   function loadFlixerEpisodeIndex(){
     if(flixerIndexLoaded||flixerIndexLoading)return;
     flixerIndexLoading=true;
-    fetch('assets/flixer-anime-episodes.json?v=20261222-episode-index-1')
+    fetch('assets/flixer-anime-episodes.json?v=20261223-flixer-index-2')
       .then(function(response){if(!response.ok)throw new Error('Flixer episode index unavailable');return response.json();})
       .then(function(payload){
         var rows=payload&&Array.isArray(payload.series)?payload.series:[];
@@ -1058,8 +1058,9 @@
           item.flixerEpisodeRecords=seasons;
           item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':(item.flixerEpisodeLinks[0][0]||'');
           item.seasons=seasons.map(function(season){return {name:'Season '+season.number+' · '+season.episodes.length+' Episodes',flixerSeasonNumber:season.number,episodes:season.episodes.map(function(episode){return 'Episode '+episode.number;})};});
-          if(!approvedAnimeSources[item.id])approvedAnimeSources[item.id]='Flixer';
-          if(!item.episodeSourceName)item.episodeSourceName='Flixer';
+          // A real episode-index match is stronger than a manually configured fallback source.
+          approvedAnimeSources[item.id]='Flixer';
+          item.episodeSourceName='Flixer';
         });
         flixerIndexLoaded=true;flixerIndexLoading=false;
         renderAll();
