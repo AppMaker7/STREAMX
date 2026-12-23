@@ -42,7 +42,6 @@ jobs:
           PY
       - name: Commit refreshed catalogue
         run: |
-          git pull --rebase origin main
           if git diff --quiet -- assets/flixer-vod-catalog.json; then
             echo "Catalogue is already current."
             exit 0
