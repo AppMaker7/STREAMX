@@ -327,16 +327,128 @@
     document.querySelectorAll('.modal-backdrop').forEach(function(el){el.classList.add('hidden');});
     document.body.style.overflow='';
   }
-  function setView(view){
-    var allowed=['home','discover','anime','mylist','settings'];
+  var MCU_PROGRESS_KEY='animeshon-mcu-watched-v1';
+  var MCU_TIMELINE=[
+    ['Eyes of Wakanda · Season 1','Series','1260 BC–1896 AD'],
+    ['Captain America: The First Avenger','Movie','1943–1945'],
+    ['Agent Carter · One-Shot','Special','1946'],
+    ['The Fantastic Four: First Steps','Movie','1960s · Earth-828 (alternate universe)'],
+    ['Captain Marvel','Movie','1995'],
+    ['Iron Man','Movie','2010'],
+    ['Iron Man 2','Movie','2011'],
+    ['The Incredible Hulk','Movie','2011'],
+    ['A Funny Thing Happened on the Way to Thor’s Hammer','Special','2011 · One-Shot'],
+    ['Thor','Movie','2011'],
+    ['The Consultant','Special','2011 · One-Shot'],
+    ['The Avengers','Movie','2012'],
+    ['Item 47','Special','2012 · One-Shot'],
+    ['Thor: The Dark World','Movie','2013'],
+    ['Iron Man 3','Movie','2013'],
+    ['All Hail the King','Special','2014 · One-Shot'],
+    ['Captain America: The Winter Soldier','Movie','2014'],
+    ['Guardians of the Galaxy','Movie','2014'],
+    ['Guardians of the Galaxy Vol. 2','Movie','2014'],
+    ['I Am Groot · Season 1','Series','After Guardians Vol. 2'],
+    ['I Am Groot · Season 2','Series','After Guardians Vol. 2'],
+    ['Daredevil · Season 1','Series','2015'],
+    ['Jessica Jones · Season 1','Series','2015'],
+    ['Avengers: Age of Ultron','Movie','2015'],
+    ['Ant-Man','Movie','2015'],
+    ['Daredevil · Season 2','Series','2016'],
+    ['Luke Cage · Season 1','Series','2016'],
+    ['Iron Fist · Season 1','Series','2017'],
+    ['The Defenders · Limited Series','Series','2017'],
+    ['Captain America: Civil War','Movie','2016'],
+    ['Black Widow','Movie','2016 · Main story'],
+    ['Black Panther','Movie','2016'],
+    ['Spider-Man: Homecoming','Movie','2016'],
+    ['The Punisher · Season 1','Series','2017'],
+    ['Doctor Strange','Movie','2016–2017'],
+    ['Jessica Jones · Season 2','Series','2017'],
+    ['Luke Cage · Season 2','Series','2017'],
+    ['Iron Fist · Season 2','Series','2017'],
+    ['Daredevil · Season 3','Series','2017'],
+    ['Thor: Ragnarok','Movie','2017'],
+    ['The Punisher · Season 2','Series','2018'],
+    ['Jessica Jones · Season 3','Series','2018'],
+    ['Ant-Man and the Wasp','Movie','2018'],
+    ['Avengers: Infinity War','Movie','2018'],
+    ['Avengers: Endgame','Movie','2018–2023'],
+    ['Loki · Season 1','Series','Branches from 2012'],
+    ['What If…? · Season 1','Series','Multiverse'],
+    ['Marvel Zombies','Series','Animated alternate universe'],
+    ['WandaVision','Series','2023'],
+    ['Shang-Chi and the Legend of the Ten Rings','Movie','2024'],
+    ['The Falcon and the Winter Soldier','Series','2024'],
+    ['Spider-Man: Far From Home','Movie','2024'],
+    ['Eternals','Movie','2024'],
+    ['Spider-Man: No Way Home','Movie','2024'],
+    ['Doctor Strange in the Multiverse of Madness','Movie','2025'],
+    ['Hawkeye · Season 1','Series','Christmas 2024'],
+    ['Moon Knight · Season 1','Series','2025'],
+    ['Black Panther: Wakanda Forever','Movie','2025'],
+    ['Echo · Season 1','Series','2025'],
+    ['She-Hulk: Attorney at Law · Season 1','Series','2025'],
+    ['Ms. Marvel · Season 1','Series','2025'],
+    ['Thor: Love and Thunder','Movie','2025'],
+    ['Ironheart · Season 1','Series','After Wakanda Forever'],
+    ['Werewolf by Night','Special','2025'],
+    ['The Guardians of the Galaxy Holiday Special','Special','2025'],
+    ['Ant-Man and the Wasp: Quantumania','Movie','2026'],
+    ['Guardians of the Galaxy Vol. 3','Movie','2026'],
+    ['Secret Invasion · Season 1','Series','2026'],
+    ['The Marvels','Movie','2026'],
+    ['Loki · Season 2','Series','Multiverse'],
+    ['What If…? · Season 2','Series','Multiverse'],
+    ['Deadpool & Wolverine','Movie','Multiverse'],
+    ['Agatha All Along · Season 1','Series','2026'],
+    ['What If…? · Season 3','Series','Multiverse'],
+    ['Daredevil: Born Again · Season 1','Series','2026'],
+    ['Captain America: Brave New World','Movie','2026'],
+    ['Thunderbolts*','Movie','2026'],
+    ['Wonder Man · Season 1','Series','2026'],
+    ['Daredevil: Born Again · Season 2','Series','2027'],
+    ['The Punisher: One Last Kill','Special','2027'],
+    ['VisionQuest · Season 1','Series','2027'],
+    ['Avengers: Doomsday','Finish line','Upcoming · Watch after the catch-up list']
+  ];
+  function loadMcuWatched(){try{var value=JSON.parse(localStorage.getItem(MCU_PROGRESS_KEY)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}}
+  function saveMcuWatched(items){try{localStorage.setItem(MCU_PROGRESS_KEY,JSON.stringify(items));}catch(e){notify('Could not save MCU progress in this browser.');}}
+  function renderMcu(){
+    var wrap=$('mcu-list');if(!wrap)return;
+    var watched=loadMcuWatched(),query=($('mcu-search').value||'').trim().toLowerCase(),filter=$('mcu-filter').value;
+    var rows=MCU_TIMELINE.map(function(entry,index){return {entry:entry,index:index,id:String(index)};}).filter(function(row){
+      var done=watched.indexOf(row.id)!==-1,kind=row.entry[1].toLowerCase();
+      var matches=!query||row.entry.join(' ').toLowerCase().indexOf(query)!==-1;
+      var filterMatch=filter==='all'||(filter==='watched'&&done)||(filter==='unwatched'&&!done)||(filter==='movie'&&kind==='movie')||(filter==='series'&&kind==='series')||(filter==='special'&&(kind==='special'||kind==='finish line'));
+      return matches&&filterMatch;
+    });
+    var total=MCU_TIMELINE.length,doneCount=watched.length,pct=Math.round(doneCount/total*100);
+    $('mcu-progress-text').textContent=doneCount+' / '+total+' watched';$('mcu-progress-percent').textContent=pct+'%';$('mcu-progress-fill').style.width=pct+'%';$('mcu-visible-count').textContent=rows.length+' entries';
+    wrap.innerHTML='';
+    if(!rows.length){var empty=document.createElement('div');empty.className='empty-state compact';empty.textContent='No MCU titles match that filter.';wrap.appendChild(empty);return;}
+    var lastGroup='';
+    rows.forEach(function(row){
+      var entry=row.entry,done=watched.indexOf(row.id)!==-1,group=entry[1];
+      if(group!==lastGroup){var label=document.createElement('div');label.className='mcu-group-label';label.textContent=group==='Finish line'?'THE DOOMSDAY DESTINATION':group==='Movie'?'FILMS':group==='Series'?'SERIES · SEASON BY SEASON':'SPECIALS & SHORTS';wrap.appendChild(label);lastGroup=group;}
+      var item=document.createElement('label');item.className='mcu-row'+(done?' is-watched':'')+(group==='Finish line'?' mcu-finish':'');
+      var check=document.createElement('input');check.type='checkbox';check.checked=done;check.dataset.mcuId=row.id;check.setAttribute('aria-label',(done?'Mark unwatched: ':'Mark watched: ')+entry[0]);
+      var number=document.createElement('span');number.className='mcu-number';number.textContent=String(row.index+1).padStart(2,'0');
+      var copy=document.createElement('span');copy.className='mcu-copy';var title=document.createElement('b');title.textContent=entry[0];var meta=document.createElement('small');meta.textContent=entry[2]+' · '+entry[1];copy.appendChild(title);copy.appendChild(meta);
+      var status=document.createElement('span');status.className='mcu-status';status.textContent=done?'WATCHED':group==='Finish line'?'TARGET':'TO WATCH';
+      item.appendChild(check);item.appendChild(number);item.appendChild(copy);item.appendChild(status);wrap.appendChild(item);
+    });
+  }
+    function setView(view){
+    var allowed=['home','discover','anime','mcu','mylist','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
     document.querySelectorAll('.nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
+    var labels={home:'Home',discover:'Discover',anime:'Anime',mcu:'MCU Timeline',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
-    if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
+    if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();if(view==='mcu')renderMcu();
     if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
     if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
     if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
@@ -1479,6 +1591,14 @@
     partyChannel.postMessage({type:'sync',state:action,url:currentMedia.url,id:currentMedia.id,name:currentMedia.name,time:video.currentTime||0});
   }
 
+  $('mcu-search').addEventListener('input',renderMcu);
+  $('mcu-filter').addEventListener('change',renderMcu);
+  $('mcu-list').addEventListener('change',function(event){
+    var input=event.target.closest('input[data-mcu-id]');if(!input)return;
+    var watched=loadMcuWatched(),id=input.dataset.mcuId;
+    if(input.checked){if(watched.indexOf(id)===-1)watched.push(id);}else{watched=watched.filter(function(value){return value!==id;});}
+    saveMcuWatched(watched);renderMcu();
+  });
   document.querySelectorAll('[data-view]').forEach(function(button){button.addEventListener('click',function(){setView(button.dataset.view);});});
   document.addEventListener('click',function(event){
     if(!event.target.closest('.top-actions'))hideSearchSuggestions();
