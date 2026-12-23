@@ -1087,7 +1087,7 @@
         var key=String(title).toLowerCase().replace(/[^a-z0-9]/g,'');
         if(!title||existing[key])return;
         existing[key]=true;
-        var description=String(media.description||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+        var description=String(media.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
         var episodes=Number(media.episodes)||0;
         expandedAnimeCatalog.push({
           id:'anilist-'+media.id,title:title.toUpperCase(),type:'Anime',year:media.startDate&&media.startDate.year||null,
@@ -1581,5 +1581,5 @@
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
   function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');}
-  applyPreferences();renderInit();loadCatalogArtwork();loadExpandedAnimeCatalog();
+  applyPreferences();renderInit();loadCatalogArtwork();loadExpandedAnimeCatalog();loadFlixerEpisodeIndex();
 })();
