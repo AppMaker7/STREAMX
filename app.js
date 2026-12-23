@@ -293,10 +293,13 @@
           return item&&item.id&&item.title&&(item.type==='Movie'||item.type==='Series');
         });
         flixerVodCatalogLoaded=true;flixerVodCatalogLoading=false;
-        renderAll();
+        renderByType('movies-grid','Movie');
+        renderByType('series-grid','Series');
+        try{renderAll();}catch(renderError){console.error('CINEMATIC catalog render error',renderError);}
         if(activeView==='movies'||activeView==='series')setView(activeView);
+        if(!flixerCuratedCatalog.length)notify('Flixer catalog loaded, but it contains no movie or show entries.');
       })
-      .catch(function(){flixerVodCatalogLoading=false;});
+      .catch(function(error){flixerVodCatalogLoading=false;console.error('CINEMATIC Flixer catalog failed to load',error);notify('Movie and TV catalog could not load. Please refresh.');});
   }
 
   var state=loadState();
@@ -1727,7 +1730,7 @@
   window.addEventListener('pagehide',flushPlaybackOnExit);
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
-  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');loadFlixerVodCatalog();}
+  function renderInit(){restorePlaylistLibrary();loadFlixerVodCatalog();renderAll();renderChannels();renderSourceManager();setView('home');}
   applyPreferences();renderInit();loadCatalogArtwork();loadFlixerEpisodeIndex();
   loadMcuTmdb();
 })();
