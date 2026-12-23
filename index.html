@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-tmdb-v48">
+  <link rel="stylesheet" href="styles.css?v=20261223-mcu-movies-shows-v49">
 </head>
 <body>
 <div class="app-shell">
@@ -107,13 +107,13 @@
 
     <section class="view" id="mcu-view">
       <div class="mcu-hero">
-        <div class="mcu-hero-copy"><span class="eyebrow">THE MARVEL CINEMATIC UNIVERSE</span><h2>MCU Timeline</h2><p>Every major MCU movie, series season, and special in in-universe order. Track your progress as you binge toward Avengers: Doomsday.</p><div class="mcu-progress-wrap"><div class="mcu-progress-label"><b id="mcu-progress-text">0 / 0 watched</b><span id="mcu-progress-percent">0%</span></div><div class="mcu-progress-track"><i id="mcu-progress-fill"></i></div></div></div>
+        <div class="mcu-hero-copy"><span class="eyebrow">THE MARVEL CINEMATIC UNIVERSE</span><h2>MCU Timeline</h2><p>MCU movies and shows in in-universe order. Track your progress as you binge toward Avengers: Doomsday.</p><div class="mcu-progress-wrap"><div class="mcu-progress-label"><b id="mcu-progress-text">0 / 0 watched</b><span id="mcu-progress-percent">0%</span></div><div class="mcu-progress-track"><i id="mcu-progress-fill"></i></div></div></div>
         <div class="mcu-mark" aria-hidden="true">MARVEL<br><b>STUDIOS</b></div>
       </div>
-      <div class="mcu-toolbar"><label class="mcu-search-label" for="mcu-search">FILTER TIMELINE<input id="mcu-search" type="search" placeholder="Search movies and shows…"></label><label class="mcu-filter-label">SHOW<select id="mcu-filter"><option value="all">Everything</option><option value="unwatched">Not watched</option><option value="watched">Watched</option><option value="movie">Movies</option><option value="series">Series</option><option value="special">Specials & shorts</option></select></label></div>
+      <div class="mcu-toolbar"><label class="mcu-search-label" for="mcu-search">FILTER TIMELINE<input id="mcu-search" type="search" placeholder="Search movies and shows…"></label><label class="mcu-filter-label">SHOW<select id="mcu-filter"><option value="all">Everything</option><option value="unwatched">Not watched</option><option value="watched">Watched</option><option value="movie">Movies</option><option value="series">Series</option></select></label></div>
       <div class="mcu-timeline-heading"><div><span class="eyebrow">SACRED TIMELINE</span><h3>Watch in chronological order</h3></div><span id="mcu-visible-count">0 entries</span></div>
       <div class="mcu-list" id="mcu-list" aria-live="polite"></div>
-      <p class="mcu-footnote">This follows Marvel’s Disney+ timeline structure. Some multiverse stories take place outside the main Sacred Timeline; those are marked separately where relevant. Doomsday is shown as the finish-line title, not part of the catch-up checklist.</p>
+      <p class="mcu-footnote">Only MCU movies and shows are included. Shorts, One-Shots, and standalone specials are excluded. Multiverse stories are marked where relevant.</p>
     </section>
 
     <section class="view" id="movies-view">
@@ -270,7 +270,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261223-tmdb-v48" defer></script>
+<script src="app.js?v=20261223-mcu-movies-shows-v49" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
