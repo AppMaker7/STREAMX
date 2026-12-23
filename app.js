@@ -1050,7 +1050,7 @@
             poster:media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large)||'',
             banner:media.bannerImage||'',popularity:Number(media.popularity)||0,
             anilistId:media.id,jikanMetadata:true,episodeCount:episodes,
-            seasons:episodes?[{name:'Episode guide · '+episodes+' episodes',episodes:Array.from({length:Math.min(episodes,300)},function(_,i){return 'Episode '+(i+1);})}]:[],
+            seasons:episodes?[{name:'Episode guide · '+episodes+' episodes',episodes:Array.from({length:episodes},function(_,i){return 'Episode '+(i+1);})}]:[],
             audioSubtitleNote:'English dub and subtitle availability varies by title and provider.'
           });
         });
@@ -1359,17 +1359,25 @@
     if(liveHls){liveHls.destroy();liveHls=null;}$('video-empty').classList.remove('hidden');
   }
   function refreshTracks(video,subtitleId,audioId){
-    var sub=$(subtitleId),audio=$(audioId);
+    var sub=$(subtitleId),audio=$(audioId),hls=video.id==='media-video'?mediaHls:liveHls;
     if(sub){
-      sub.innerHTML='';var tracks=video.textTracks,available=[];if(tracks){for(var i=0;i<tracks.length;i++)available.push({label:tracks[i].label||tracks[i].language||('Track '+(i+1)),track:tracks[i]});}
-      if(!available.length){var o=document.createElement('option');o.textContent='Unavailable';sub.appendChild(o);sub.disabled=true;}
-      else{sub.disabled=false;var off=document.createElement('option');off.value='-1';off.textContent='Off';sub.appendChild(off);available.forEach(function(x,i){var op=document.createElement('option');op.value=String(i);op.textContent=x.label;sub.appendChild(op);});}
-      sub.onchange=function(){available.forEach(function(x,i){x.track.mode=String(i)===sub.value?'showing':'disabled';});};
+      sub.innerHTML='';
+      var nativeTracks=video.textTracks,available=[];
+      if(nativeTracks){for(var i=0;i<nativeTracks.length;i++)available.push({label:nativeTracks[i].label||nativeTracks[i].language||('Track '+(i+1)),track:nativeTracks[i],kind:'native'});}
+      if(!available.length&&hls&&hls.subtitleTracks){hls.subtitleTracks.forEach(function(track,index){available.push({label:track.name||track.lang||track.language||('Subtitle '+(index+1)),index:index,kind:'hls'});});}
+      if(!available.length){var o=document.createElement('option');o.textContent='No subtitles in this source';sub.appendChild(o);sub.disabled=true;}
+      else{
+        sub.disabled=false;var off=document.createElement('option');off.value='-1';off.textContent='Off';sub.appendChild(off);
+        available.forEach(function(x,i){var op=document.createElement('option');op.value=String(i);op.textContent=x.label;sub.appendChild(op);});
+        sub.onchange=function(){available.forEach(function(x,i){if(x.kind==='native')x.track.mode=String(i)===sub.value?'showing':'disabled';});if(hls&&available.some(function(x){return x.kind==='hls';}))hls.subtitleTrack=sub.value==='-1'?-1:available[Number(sub.value)]&&available[Number(sub.value)].kind==='hls'?available[Number(sub.value)].index:-1;};
+      }
     }
     if(audio){
-      audio.innerHTML='';var ats=video.audioTracks,arr=[];if(ats&&ats.length){for(var j=0;j<ats.length;j++)arr.push(ats[j]);}
-      if(!arr.length){var def=document.createElement('option');def.textContent='Default';audio.appendChild(def);audio.disabled=true;}
-      else{audio.disabled=false;arr.forEach(function(track,i){var op=document.createElement('option');op.value=String(i);op.textContent=track.label||track.language||('Track '+(i+1));audio.appendChild(op);});audio.onchange=function(){for(var k=0;k<arr.length;k++)arr[k].enabled=String(k)===audio.value;};}
+      audio.innerHTML='';var nativeAudio=video.audioTracks,arr=[];
+      if(nativeAudio&&nativeAudio.length){for(var j=0;j<nativeAudio.length;j++)arr.push({track:nativeAudio[j],label:nativeAudio[j].label||nativeAudio[j].language||('Track '+(j+1)),kind:'native'});}
+      if(!arr.length&&hls&&hls.audioTracks){hls.audioTracks.forEach(function(track,index){arr.push({index:index,label:track.name||track.lang||track.language||('Audio '+(index+1)),kind:'hls'});});}
+      if(!arr.length){var def=document.createElement('option');def.textContent='Source default';audio.appendChild(def);audio.disabled=true;}
+      else{audio.disabled=false;arr.forEach(function(track,i){var op=document.createElement('option');op.value=String(i);op.textContent=track.label;audio.appendChild(op);});audio.onchange=function(){arr.forEach(function(x,i){if(x.kind==='native')x.track.enabled=String(i)===audio.value;});if(hls&&arr.some(function(x){return x.kind==='hls';}))hls.audioTrack=arr[Number(audio.value)].index;};}
     }
   }
   function playMedia(item,url,episode){
