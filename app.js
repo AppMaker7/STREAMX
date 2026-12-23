@@ -308,6 +308,12 @@
       if(source){
         item.episodeSourceName=source;
         if(source==='Flixer')item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':'https://flixer.gd/search';
+      }else{
+        item.episodeSourceName='';
+        item.episodeLinks=[];
+        item.altEpisodeLinks=[];
+        item.flixerUrl='';
+        item.animeNexusUrl='';
       }
       return item;
     });
@@ -1346,6 +1352,8 @@
       if(isHls&&window.Hls&&window.Hls.isSupported()){
         var hls=new window.Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);
         if(mode==='media')mediaHls=hls;else liveHls=hls;
+        var subtitleId=mode==='media'?'media-subtitles':'subtitle-select',audioId=mode==='media'?'media-audio':'audio-select';
+        [window.Hls.Events.MANIFEST_PARSED,window.Hls.Events.SUBTITLE_TRACKS_UPDATED,window.Hls.Events.AUDIO_TRACKS_UPDATED].forEach(function(eventName){if(eventName)hls.on(eventName,function(){refreshTracks(video,subtitleId,audioId);});});
         hls.on(window.Hls.Events.ERROR,function(event,data){if(data&&data.fatal)notify('The stream could not be played in this browser. Check the source format or provider access.');});
       }else{video.src=url;video.load();}
       var result=video.play();if(result&&result.catch)result.catch(function(){notify('Press play in the player to start the stream.');});
