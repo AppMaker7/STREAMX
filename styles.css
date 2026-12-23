@@ -816,3 +816,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* TMDB-enhanced MCU timeline */
 .mcu-row{grid-template-columns:24px 30px 62px minmax(0,1fr) auto}.mcu-poster{width:54px;height:78px;object-fit:cover;border-radius:5px;background:#222}.mcu-overview{display:block!important;white-space:normal!important;line-height:1.5;max-width:650px;color:#888!important;margin-top:5px}@media(max-width:640px){.mcu-row{grid-template-columns:22px 24px 44px minmax(0,1fr)}.mcu-poster{width:40px;height:60px}.mcu-status{grid-column:4;justify-self:start}}
+
+/* MCU timeline redesign */
+.mcu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mcu-group-label{grid-column:1/-1;margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid #29364a;font-size:11px;letter-spacing:2px}
+.mcu-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #29374c;border-radius:14px;background:#111b2b;transition:border-color .18s,transform .18s}
+.mcu-card:hover{border-color:#9c514b;transform:translateY(-2px)}
+.mcu-card-open{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;width:100%;padding:12px;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer;min-height:150px}
+.mcu-card-art{display:flex;align-items:center;justify-content:center;overflow:hidden;width:104px;height:148px;border-radius:8px;background:#202b3c;color:#d7b18a;font-size:12px;font-weight:900;letter-spacing:2px}
+.mcu-card-art img{width:100%;height:100%;object-fit:cover}
+.mcu-card-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:9px;padding:5px 0}
+.mcu-card-type{color:#d3a16f;font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.mcu-card-copy b{color:#f4f6fa;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.mcu-card-description{display:-webkit-box;overflow:hidden;color:#aab6c7;font-size:11px;line-height:1.55;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.mcu-card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:10px 12px;border-top:1px solid #263449}
+.mcu-watched-control{display:flex;align-items:center;gap:8px;color:#aab6c7;font-size:11px;cursor:pointer}
+.mcu-watched-control input{width:17px;height:17px;accent-color:#d65d50}
+.mcu-view-button{min-height:36px;padding:0 14px;border:1px solid #76504b;border-radius:7px;background:#2b2028;color:#f5d8ce;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.mcu-card.is-watched{border-color:#426b56}.mcu-card.is-watched .mcu-card-copy b{color:#9db7a7}
+@media(max-width:760px){.mcu-list{grid-template-columns:1fr;gap:12px}.mcu-card-open{grid-template-columns:92px minmax(0,1fr);min-height:130px}.mcu-card-art{width:92px;height:130px}.mcu-card-copy b{font-size:14px}.mcu-card-description{-webkit-line-clamp:3}}
