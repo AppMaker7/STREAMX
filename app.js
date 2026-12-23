@@ -1622,9 +1622,9 @@
     partyChannel.postMessage({type:'sync',state:action,url:currentMedia.url,id:currentMedia.id,name:currentMedia.name,time:video.currentTime||0});
   }
 
-  $('mcu-search').addEventListener('input',renderMcu);
-  $('mcu-filter').addEventListener('change',renderMcu);
-  $('mcu-list').addEventListener('change',function(event){
+  $('mcu-search')?.addEventListener('input',renderMcu);
+  $('mcu-filter')?.addEventListener('change',renderMcu);
+  $('mcu-list')?.addEventListener('change',function(event){
     var input=event.target.closest('input[data-mcu-id]');if(!input)return;
     var watched=loadMcuWatched(),id=input.dataset.mcuId;
     if(input.checked){if(watched.indexOf(id)===-1)watched.push(id);}else{watched=watched.filter(function(value){return value!==id;});}
@@ -1645,18 +1645,18 @@
   $('global-search-input').addEventListener('focus',function(){if(this.value){$('discover-search').value=this.value;setView('discover');}renderSearchSuggestions();});
   $('global-search-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();commitSearch(this.value);}else if(e.key==='Escape'){hideSearchSuggestions();}else if(e.key==='ArrowDown'){var first=$('search-suggestions').querySelector('button');if(first){e.preventDefault();first.focus();}}});
   $('search-suggestions').addEventListener('click',function(e){var item=e.target.closest('[data-search-item]');if(item){rememberSearch($('global-search-input').value);hideSearchSuggestions();openDetail(item.dataset.searchItem);return;}var query=e.target.closest('[data-search-query]');if(query)commitSearch(query.dataset.searchQuery);});
-  $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
-  $('sort-filter').addEventListener('change',applyDiscoverFilters);
+  $('discover-search')?.addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
+  $('sort-filter')?.addEventListener('change',applyDiscoverFilters);
   loadDiscoverSourceFilters();
-  $('source-filter-options').addEventListener('change',function(e){
+  $('source-filter-options')?.addEventListener('change',function(e){
     if(!e.target||e.target.type!=='checkbox')return;
     selectedDiscoverSources=Array.from(this.querySelectorAll('input[type="checkbox"]:checked')).map(function(input){return input.value;});
     renderDiscoverSourceFilters();applyDiscoverFilters();
   });
-  $('surprise-anime').addEventListener('click',function(){var pool=lastDiscoverItems.length?lastDiscoverItems:allItems();if(!pool.length){notify('No anime to choose from yet.');return;}var pick=pool[Math.floor(Math.random()*pool.length)];openDetail(pick.id);});
-  $('discover-search').addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
+  $('surprise-anime')?.addEventListener('click',function(){var pool=lastDiscoverItems.length?lastDiscoverItems:allItems();if(!pool.length){notify('No anime to choose from yet.');return;}var pick=pool[Math.floor(Math.random()*pool.length)];openDetail(pick.id);});
+  $('discover-search')?.addEventListener('input',function(){$('global-search-input').value=this.value;applyDiscoverFilters();});
   ['type-filter','genre-filter','year-filter'].forEach(function(id){$(id).addEventListener('change',applyDiscoverFilters);});
-  $('clear-filters').addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';$('sort-filter').value='popular';selectedDiscoverSources=[];renderDiscoverSourceFilters();applyDiscoverFilters();hideSearchSuggestions();});
+  $('clear-filters')?.addEventListener('click',function(){$('discover-search').value='';$('global-search-input').value='';$('type-filter').value='all';$('genre-filter').value='all';$('year-filter').value='all';$('sort-filter').value='popular';selectedDiscoverSources=[];renderDiscoverSourceFilters();applyDiscoverFilters();hideSearchSuggestions();});
   $('detail-save').addEventListener('click',function(){if(activeDetail)toggleWatchlist(activeDetail.id);});
   $('detail-collection').addEventListener('change',function(){if(activeDetail&&this.value)addToCollection(activeDetail.id,this.value);this.value='';});
   $('profile-switch').addEventListener('click',function(){renderProfiles();openModal('profile-modal');});
