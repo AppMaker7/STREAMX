@@ -1740,6 +1740,16 @@
     safeInit('source manager rendering',renderSourceManager);
     safeInit('home activation retry',function(){if(!document.querySelector('.view.active'))setView('home');});
   }
+  // Restore the primary navigation: every visible data-view control must switch the active page.
+  document.addEventListener('click',function(event){
+    var control=event.target.closest('[data-view]');
+    if(!control)return;
+    var requestedView=control.getAttribute('data-view');
+    if(!requestedView)return;
+    event.preventDefault();
+    setView(requestedView);
+  });
+
   applyPreferences();renderInit();loadCatalogArtwork();loadFlixerEpisodeIndex();
   loadMcuTmdb();
 })();
