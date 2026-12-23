@@ -709,6 +709,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#20283a 0%,#0b111b 48%);colo
 @media(max-width:760px){.source-filter-panel{left:0;right:auto}.filter-bar .source-filter{width:100%}.source-filter>summary{width:100%}}
 
 /* Animēshon 2026 refresh — calmer hierarchy, stronger cards, responsive touch UI */
+.mobile-settings{display:none}
 :root{--bg:#080d16;--panel:#101a2a;--panel2:#17243a;--line:#27364c;--text:#f4f7fc;--muted:#9eacc0;--accent:#ff684d;--accent-hot:#ff9b58;--accent-gold:#e8c477;--radius:16px}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:radial-gradient(ellipse at 78% -20%,#26334a 0%,#0b1220 38%,#080d16 76%);letter-spacing:.01em}
@@ -797,3 +798,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 @media(max-width:380px){.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.global-search{width:42vw}.hero-content h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media(max-width:720px){.mobile-settings{display:flex}.sidebar-bottom{display:none!important}}
