@@ -321,7 +321,7 @@
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
-    document.querySelectorAll('.sidebar .nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
+    document.querySelectorAll('.nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
     var labels={home:'Home',discover:'Discover',anime:'Anime',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();
