@@ -222,7 +222,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 
 
-/* Anime-only edition: keep the shared shell, hide non-anime destinations. */
+/* Shared media-library shell. */
 #movies-view,#series-view,#live-view,#sports-view,#calendar-view{display:none!important}
 #movies-view.active,#series-view.active,#live-view.active,#sports-view.active,#calendar-view.active{display:none!important}
 
