@@ -666,10 +666,10 @@
     var item=getItem(id);if(!item){notify('That title is no longer in this profile.');return;}
     activeDetail=item;activeSeason=0;
     $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').onerror=function(){var img=this;if(item.type==='Anime'){findAnimeArtwork(item,function(url){if(url){item.poster=url;img.src=url;img.style.display='';}else{img.style.display='none';}});}else{this.style.display='none';}};$('detail-image').onload=function(){this.style.display='';};if(!item.poster&&item.type==='Anime'){findAnimeArtwork(item,function(url){if(url){item.poster=url;if(activeDetail&&activeDetail.id===item.id){$('detail-image').src=url;$('detail-image').style.display='';}}});}
-    $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  Animēshon TITLE PAGE';$('detail-title').textContent=item.title;
+    $('detail-kicker').textContent=item.type.toUpperCase()+'  ·  CINEMATIC TITLE PAGE';$('detail-title').textContent=item.title;
     var detailCopy=item.description||'Add details for this title in your personal catalog.';
     if(item.freeSources&&item.freeSources.length){detailCopy+='\n\nFREE SOURCES TO CHECK: '+item.freeSources.map(function(source){return source.name+' ('+source.mode+')';}).join(', ')+'. Free catalogs rotate; this opens the listed provider page, so confirm the title is currently available.';}
-    else if(item.providers&&item.providers.length){detailCopy+='\n\nPreviously listed providers are not being used as free sources. Check only the free catalogs linked in Animēshon.';}
+    else if(item.providers&&item.providers.length){detailCopy+='\n\nPreviously listed providers are not being used as free sources. Check only the free catalogs linked in CINEMATIC.';}
     else if(item.type==='Anime'){detailCopy+='\n\nNo title-specific free episode link is verified yet. Use the free-source finder or an authorized playlist to check viewing options.';}
     if(item.type==='Anime')detailCopy+='\\n\\nAUDIO & SUBTITLES: English dub and English subtitle availability is provider-dependent and is not assumed unless confirmed by the source.';
     $('detail-description').textContent=detailCopy;
@@ -901,7 +901,7 @@
         var url=item.streamUrl||sessionStreams[item.id];
         if(url){playMedia(item,url,episodeKey);return;}
         if(directEpisodeUrl){window.open(directEpisodeUrl,'_blank','noopener,noreferrer');return;}
-        notify('Import an authorized playlist containing this episode to play it inside Animēshon.');
+        notify('Import an authorized playlist containing this episode to play it inside CINEMATIC.');
       });
       var mark=document.createElement('button');mark.type='button';
       mark.className='episode-watched';mark.textContent=watched?'UNMARK':'MARK WATCHED';
@@ -1485,7 +1485,7 @@
       var row=document.createElement('div');row.className='vod-row';
       var art=document.createElement('span');art.className='vod-art';if(item.logo){var image=document.createElement('img');image.src=item.logo;image.alt='';image.loading='lazy';image.onerror=function(){image.remove();};art.appendChild(image);}else{art.textContent=isSeries?'S':'▶';}
       var info=document.createElement('span');info.className='vod-info';var title=document.createElement('b');title.textContent=item.name;var meta=document.createElement('small');meta.textContent=[item.group||'Playlist VOD',item.sourceName||'Connected source'].join(' · ');info.appendChild(title);info.appendChild(meta);
-      var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN Animēshon';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
+      var play=document.createElement('button');play.type='button';play.className='btn btn-light btn-small';play.textContent='PLAY IN CINEMATIC';play.addEventListener('click',function(){playMedia({id:item.id,title:item.name,type:isSeries?'Series':'Movie',poster:item.logo||''},item.url,item.name);});
       row.appendChild(art);row.appendChild(info);row.appendChild(play);return row;
     }
     if(isSeries){
@@ -1610,7 +1610,7 @@
       if(isFinite(message.time)&&Math.abs((video.currentTime||0)-message.time)>2){try{video.currentTime=message.time;}catch(e){}}
       if(message.state==='play')video.play().catch(function(){});if(message.state==='pause')video.pause();setTimeout(function(){syncingParty=false;},250);
     };
-    partyActive=true;$('party-button').textContent='STOP PARTY SYNC';$('party-note').classList.remove('hidden');sendPartySync('play');notify('Party sync is active in this browser. Open Animēshon in another tab to test it.');
+    partyActive=true;$('party-button').textContent='STOP PARTY SYNC';$('party-note').classList.remove('hidden');sendPartySync('play');notify('Party sync is active in this browser. Open CINEMATIC in another tab to test it.');
   }
   function sendPartySync(action){
     if(!partyActive||!partyChannel||syncingParty||!currentMedia)return;var video=$('media-video');
@@ -1709,7 +1709,7 @@
   $('skip-credits').addEventListener('click',function(){if(currentMedia&&currentMedia.creditsStart)$('media-video').currentTime=currentMedia.creditsStart;});
   $('export-data').addEventListener('click',function(){
     var safeProfile=clone(profile());var blob=new Blob([JSON.stringify({profile:safeProfile,preferences:state.preferences},null,2)],{type:'application/json'});
-    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Animēshon-profile.json';a.click();URL.revokeObjectURL(url);notify('Profile data exported.');
+    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='CINEMATIC-profile.json';a.click();URL.revokeObjectURL(url);notify('Profile data exported.');
   });
   $('clear-profile-data').addEventListener('click',function(){
     if(!window.confirm('Clear this profile’s saved list, watch history, collections, personal titles, and reminders?'))return;
@@ -1727,7 +1727,7 @@
   window.addEventListener('pagehide',flushPlaybackOnExit);
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
-  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');}
+  function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');loadFlixerVodCatalog();}
   applyPreferences();renderInit();loadCatalogArtwork();loadFlixerEpisodeIndex();
   loadMcuTmdb();
 })();
