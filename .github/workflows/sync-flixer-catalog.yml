@@ -38,7 +38,10 @@ jobs:
           retention-days: 7
       - name: Commit refreshed index
         run: |
+          # Keep the freshly generated index aside while syncing any newer app commits.
+          git stash push -m generated-flixer-index -- assets/flixer-anime-episodes.json
           git pull --rebase origin main
+          git stash pop
           if git diff --quiet -- assets/flixer-anime-episodes.json; then
             echo "Episode index is already current."
             exit 0
