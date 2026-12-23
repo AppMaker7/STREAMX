@@ -475,7 +475,7 @@
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
-    document.querySelectorAll('.nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
+    document.querySelectorAll('.main-nav .nav-item[data-view]').forEach(function(b){var selected=b.dataset.view===view;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
     var labels={home:'Home',movies:'Movies',series:'TV Shows',anime:'Anime',mylist:'My List',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();if(view==='mcu')renderMcu();
