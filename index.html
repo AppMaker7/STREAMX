@@ -21,6 +21,9 @@
   <div class="nav-label">LIBRARY</div>
 <nav class="main-nav">
       <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+      <button class="nav-item" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
+      <button class="nav-item" data-view="series"><span class="nav-icon">▤</span><span>TV Shows</span></button>
+      <button class="nav-item" data-view="anime"><span class="nav-icon">✦</span><span>Anime</span></button>
 <button class="nav-item" data-view="mylist"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/><path d="M9 8h6"/></svg></span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
       <button class="nav-item mobile-settings" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-3.2-1.8L14.2 2h-2.8l-.3 2.4a8 8 0 0 0-3.2 1.8l-1.7-.7-1.4 2.4L6.2 9a8 8 0 0 0 0 6l-1.4 1.1 1.4 2.4 1.7-.7a8 8 0 0 0 3.2 1.8l.3 2.4h2.8l.3-2.4a8 8 0 0 0 3.2-1.8l1.7.7 1.4-2.4z"/></svg></span><span>Settings</span></button>
       
@@ -79,7 +82,7 @@
     </section>
 
     <section class="view" id="series-view">
-      <div class="category-hero series-category"><div><span class="eyebrow">ONE MORE EPISODE</span><h2>Series</h2><p>Keep your shows, seasons, and episode progress organized.</p></div><span class="category-mark">S01</span></div>
+      <div class="category-hero series-category"><div><span class="eyebrow">ONE MORE EPISODE</span><h2>TV Shows</h2><p>Shows listed in Flixer's public catalog rows.</p></div><span class="category-mark">S01</span></div>
       <div class="poster-grid" id="series-grid"></div>
       <section class="content-section playlist-vod-section">
         <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist series</h2></div><span class="vod-count" id="playlist-series-count">0 episodes</span></div>
@@ -87,6 +90,12 @@
         <input class="vod-search" id="playlist-series-search" type="search" placeholder="Search show, season, or episode…">
         <div class="vod-list" id="playlist-series-list"><div class="empty-state compact"><b>No playlist episodes yet</b><small>Import an authorized playlist with series VOD entries.</small></div></div>
       </section>
+    </section>
+
+    <section class="view" id="anime-view">
+      <div class="category-hero series-category"><div><span class="eyebrow">ANIME FROM FLIXER</span><h2>Anime</h2><p>Anime titles listed in Flixer's public catalog rows.</p></div><span class="category-mark">ANIME</span></div>
+      <div class="chip-row" id="anime-chips"></div>
+      <div class="poster-grid" id="anime-grid"></div>
     </section>
 
     <section class="view" id="mylist-view">
