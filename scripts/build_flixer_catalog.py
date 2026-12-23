@@ -21,7 +21,7 @@ from pathlib import Path
 BASE = "https://flixer.gd"
 SITEMAP = BASE + "/assets/sitemaps/sitemap.xml"
 OUT = Path("assets/flixer-anime-episodes.json")
-UA = "AnimēshonCatalogIndexer/1.0 (+https://appmaker7.github.io/STREAMX/)"
+UA = "AnimeshonCatalogIndexer/1.0 (+https://appmaker7.github.io/STREAMX/)"
 TV_PATH = re.compile(r"^https?://flixer\.gd/watch/tv/(\d+)/(\d+)/(\d+)/?$")
 TAG = re.compile(r"<[^>]+>")
 SPACE = re.compile(r"\s+")
