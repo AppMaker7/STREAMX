@@ -28,8 +28,8 @@ def xml_locs(raw):
 
 def sitemap_urls():
     locs = xml_locs(fetch(SITEMAP))
-    maps = [u for u in locs if "sitemap" in u.lower() and u.lower().endswith(".xml")]
-    urls = {u for u in locs if MOVIE.match(u) or TV.match(u)}
+    maps = [u for u in locs if u.lower().endswith(".xml")]
+    urls = {u for u in locs if MOVIE.match(u) or TV.match(u)}\n    print("Root sitemap locs:", len(locs), "child XML maps:", len(maps), "sample:", locs[:8], flush=True)
     def read_map(url):
         try: return xml_locs(fetch(url))
         except Exception as exc:
