@@ -4,32 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b111b">
-  <meta name="description" content="Animēshon — your personal anime library, episode guide, and watchlist.">
+  <meta name="description" content="Animēshon — your personal media library.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
-  <title>Animēshon — Anime</title>
+  <title>Animēshon — Media Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-flixer-only-v51">
+  <link rel="stylesheet" href="styles.css?v=20261223-library-clean-v52">
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" aria-label="Main navigation">
     <button class="brand" data-view="home" aria-label="Animēshon home"><img class="brand-logo" src="assets/animeshon-logo-v8.svg" alt="Animēshon"></button>
-    <div class="nav-label">ANIME LIBRARY</div>
-    <nav class="main-nav">
+  <div class="nav-label">LIBRARY</div>
+<nav class="main-nav">
       <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
-      <button class="nav-item" data-view="discover"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span><span>Discover</span></button>
-      <button class="nav-item" data-view="anime"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/></svg></span><span>Anime</span></button>
-
-
-
-
-
-      <button class="nav-item" data-view="mcu"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 8l5.8 1.2-4.2 4.2 1 6-4.8-2.8-4.8 2.8 1-6L4 9.2 9.8 8z"/></svg></span><span>MCU Timeline</span></button>
-      <button class="nav-item" data-view="mylist"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/><path d="M9 8h6"/></svg></span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
+<button class="nav-item" data-view="mylist"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/><path d="M9 8h6"/></svg></span><span>My List</span><span class="nav-count" id="list-count">0</span></button>
       <button class="nav-item mobile-settings" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-3.2-1.8L14.2 2h-2.8l-.3 2.4a8 8 0 0 0-3.2 1.8l-1.7-.7-1.4 2.4L6.2 9a8 8 0 0 0 0 6l-1.4 1.1 1.4 2.4 1.7-.7a8 8 0 0 0 3.2 1.8l.3 2.4h2.8l.3-2.4a8 8 0 0 0 3.2-1.8l1.7.7 1.4-2.4z"/></svg></span><span>Settings</span></button>
       
     </nav>
@@ -56,7 +48,7 @@
         <img class="hero-image" id="hero-image" src="https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29" alt="Jujutsu Kaisen artwork" fetchpriority="high">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <div class="hero-meta"><span class="live-dot"></span><span>ANIME FEATURED</span><span class="meta-divider"></span><span id="hero-kind">ANIME SERIES</span></div>
+          <div class="hero-meta"><span class="live-dot"></span><span>FEATURED</span><span class="meta-divider"></span><span id="hero-kind">SERIES</span></div>
           <h2 id="hero-title">JUJUTSU KAISEN</h2>
           <p id="hero-description">Discover your next favorite and build your personal watchlist.</p>
           <div class="hero-buttons"><button class="btn btn-light" id="hero-details">VIEW TITLE <span>↗</span></button><button class="btn btn-ghost" id="hero-add">＋ MY LIST</button></div>
@@ -75,47 +67,6 @@
 
     </section>
 
-    <section class="view" id="discover-view">
-      <div class="page-intro"><div><span class="eyebrow">FIND YOUR NEXT FAVORITE</span><h2>Explore anime</h2><p>Search anime by title or genre, then open a series for seasons, episodes, and viewing options.</p></div></div>
-      <div class="filter-bar">
-        <label class="filter-search" for="discover-search"><span>⌕</span><input id="discover-search" type="search" placeholder="Search anime…"></label>
-        <select id="type-filter" aria-label="Content type" hidden><option value="Anime" selected>Anime</option></select>
-        <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
-        <select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select>
-        <select id="sort-filter" aria-label="Sort anime"><option value="popular">Most popular</option><option value="top50">Top 50 anime</option><option value="relevance">Best match</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">A to Z</option></select>
-        <details class="source-filter" id="source-filter">
-          <summary><span>SOURCES</span><b id="source-filter-count">ALL</b></summary>
-          <div class="source-filter-panel">
-            <div class="source-filter-heading"><b>Show titles available from</b><small>Choose one or more providers. Leave everything unchecked to show all catalog titles.</small></div>
-            <div id="source-filter-options" class="source-filter-options"><span class="source-filter-empty">Loading connected sources…</span></div>
-            <p class="source-filter-note">Only providers attached to verified title records appear here. Anime Nexus will appear once its catalog/source integration is connected.</p>
-          </div>
-        </details>
-        <button class="btn btn-outline btn-small" id="surprise-anime">SURPRISE ME</button>
-        <button class="btn btn-outline btn-small" id="clear-filters">CLEAR</button>
-      </div>
-      <div class="results-line"><span id="results-count">0 titles</span><span>SELECT A TITLE FOR DETAILS</span></div>
-      <div class="poster-grid" id="discover-grid"></div>
-    </section>
-
-    <section class="view" id="anime-view">
-      <div class="category-hero anime-category"><div><span class="eyebrow">ANIMATION, EVERY MOOD</span><h2>Anime library</h2><p>Browse anime, explore seasons, and keep your watch history together.</p></div><span class="category-mark">アニメ</span></div>
-      <div class="chip-row" id="anime-chips"><button class="chip selected" data-genre="all">ALL ANIME</button></div>
-      <div class="section-heading standalone"><div><span class="eyebrow">FEATURED COLLECTION</span><h2>Explore anime</h2></div></div>
-      <div class="poster-grid" id="anime-grid"></div>
-    </section>
-
-    <section class="view" id="mcu-view">
-      <div class="mcu-hero">
-        <div class="mcu-hero-copy"><span class="eyebrow">THE MARVEL CINEMATIC UNIVERSE</span><h2>MCU Timeline</h2><p>MCU movies and shows in in-universe order. Track your progress as you binge toward Avengers: Doomsday.</p><div class="mcu-progress-wrap"><div class="mcu-progress-label"><b id="mcu-progress-text">0 / 0 watched</b><span id="mcu-progress-percent">0%</span></div><div class="mcu-progress-track"><i id="mcu-progress-fill"></i></div></div></div>
-        <div class="mcu-mark" aria-hidden="true">MARVEL<br><b>STUDIOS</b></div>
-      </div>
-      <div class="mcu-toolbar"><label class="mcu-search-label" for="mcu-search">FILTER TIMELINE<input id="mcu-search" type="search" placeholder="Search movies and shows…"></label><label class="mcu-filter-label">SHOW<select id="mcu-filter"><option value="all">Everything</option><option value="unwatched">Not watched</option><option value="watched">Watched</option><option value="movie">Movies</option><option value="series">Series</option></select></label></div>
-      <div class="mcu-timeline-heading"><div><span class="eyebrow">SACRED TIMELINE</span><h3>Watch in chronological order</h3></div><span id="mcu-visible-count">0 entries</span></div>
-      <div class="mcu-list" id="mcu-list" aria-live="polite"></div>
-      <p class="mcu-footnote">Only MCU movies and shows are included. Shorts, One-Shots, and standalone specials are excluded. Multiverse stories are marked where relevant.</p>
-    </section>
-
     <section class="view" id="movies-view">
       <div class="category-hero movie-category"><div><span class="eyebrow">MOVIE NIGHT STARTS HERE</span><h2>Movies</h2><p>Build a watchlist of the films you want to see next.</p></div><span class="category-mark">FILM</span></div>
       <div class="poster-grid" id="movies-grid"></div>
@@ -131,18 +82,18 @@
       <div class="category-hero series-category"><div><span class="eyebrow">ONE MORE EPISODE</span><h2>Series</h2><p>Keep your shows, seasons, and episode progress organized.</p></div><span class="category-mark">S01</span></div>
       <div class="poster-grid" id="series-grid"></div>
       <section class="content-section playlist-vod-section">
-        <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist series & anime</h2></div><span class="vod-count" id="playlist-series-count">0 episodes</span></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTED SOURCES</span><h2>Playlist series</h2></div><span class="vod-count" id="playlist-series-count">0 episodes</span></div>
         <label class="vod-search-label" for="playlist-series-search">SEARCH YOUR EPISODES</label>
         <input class="vod-search" id="playlist-series-search" type="search" placeholder="Search show, season, or episode…">
-        <div class="vod-list" id="playlist-series-list"><div class="empty-state compact"><b>No playlist episodes yet</b><small>Import an authorized playlist with series or anime VOD entries.</small></div></div>
+        <div class="vod-list" id="playlist-series-list"><div class="empty-state compact"><b>No playlist episodes yet</b><small>Import an authorized playlist with series VOD entries.</small></div></div>
       </section>
     </section>
 
     <section class="view" id="mylist-view">
-      <div class="page-intro"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2><p>Your saved anime and personal collections stay with this browser profile.</p></div><button class="btn btn-outline" id="new-collection">＋ NEW COLLECTION</button></div>
+      <div class="page-intro"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2><p>Your saved titles and personal collections stay with this browser profile.</p></div><button class="btn btn-outline" id="new-collection">＋ NEW COLLECTION</button></div>
       <div class="collection-tabs" id="collection-tabs"><button class="collection-tab selected" data-collection="all">ALL SAVED</button></div>
       <div class="poster-grid" id="mylist-grid"></div>
-      <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small><button class="btn btn-light" data-view="anime">EXPLORE ANIME</button></div>
+      <div class="empty-state hidden" id="mylist-empty"><span class="empty-symbol">♡</span><b>Your list is waiting</b><small>Open a title and select “Add to My List” to save it here.</small></div>
     </section>
 
     <section class="view removed-feature" id="live-view">
@@ -270,7 +221,7 @@
 </div><input type="file" id="playlist-file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
-<script src="app.js?v=20261223-flixer-only-v51" defer></script>
+<script src="app.js?v=20261223-library-clean-v52" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});}</script>
 </body>
 </html>
