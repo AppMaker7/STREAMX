@@ -1,5 +1,5 @@
-const CACHE_NAME = "cinematic-shell-v64";
-const SHELL_FILES = ["./", "./index.html", "./styles.css?v=20261223-cinematic-fix-1", "./app.js?v=20261223-cinematic-nav-fix-4", "./manifest.json", "./assets/flixer-anime-episodes.json", "./assets/flixer-vod-catalog.json", "./assets/tmdb-mcu.json"];
+const CACHE_NAME = "cinematic-shell-v65";
+const SHELL_FILES = ["./", "./index.html", "./styles.css?v=20261223-cinematic-fix-1", "./app.js?v=20261223-full-vod-catalog-5", "./manifest.json", "./assets/flixer-anime-episodes.json", "./assets/flixer-vod-catalog.json", "./assets/tmdb-mcu.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
