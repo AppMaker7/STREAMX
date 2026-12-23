@@ -300,7 +300,7 @@
     return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){
       if(!item||item.type!=='Anime')return false;
       var id=String(item.id||'').toLowerCase(),title=String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-      if((id&&seenIds[id])||(!id&&title&&seenTitles[title]))return false;
+      if((id&&seenIds[id])||(title&&seenTitles[title]))return false;
       if(id)seenIds[id]=true;if(title)seenTitles[title]=true;
       return true;
     }).map(function(item){
