@@ -297,7 +297,7 @@
         if(activeView==='movies'||activeView==='series')setView(activeView);
       })
       .catch(function(){flixerVodCatalogLoading=false;});
-  });
+  }
 
   var state=loadState();
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
