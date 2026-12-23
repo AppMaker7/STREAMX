@@ -848,3 +848,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   .nav-item:hover:not(.active) .nav-icon { color: #8290aa !important; }
 }
+
+/* CINEMATIC wordmark */
+.brand-name{display:block;color:#f4c65e;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:1.4px}.brand-mark{display:grid;place-items:center;color:#111;background:#f4c65e;border:0;border-radius:10px;font:800 20px 'Space Grotesk',sans-serif;letter-spacing:0}.mobile-brand{color:#f4c65e;font:800 17px 'Space Grotesk',sans-serif;letter-spacing:1.8px}.mobile-brand span{color:inherit}.footer-brand{color:#f4c65e;font:800 15px 'Space Grotesk',sans-serif;letter-spacing:1.6px}.footer-brand span{color:inherit}
