@@ -20,8 +20,8 @@ jobs:
         run: node --check app.js
       - name: Check app shell references
         run: |
-          grep -q 'styles.css?v=20261223-flixer-vod-catalog-v1' index.html
-          grep -q 'app.js?v=20261223-flixer-vod-catalog-v1' index.html
+          grep -q 'styles.css?v=20261223-flixer-vod-catalog-v2' index.html
+          grep -q 'app.js?v=20261223-flixer-vod-catalog-v2' index.html
           grep -q 'flixer-vod-catalog.json' app.js
           grep -q 'loadFlixerVodCatalog' app.js
           grep -q 'id="movies-view"' index.html
