@@ -293,8 +293,8 @@
           return item&&item.id&&item.title&&(item.type==='Movie'||item.type==='Series');
         });
         flixerVodCatalogLoaded=true;flixerVodCatalogLoading=false;
-        renderByType('movies-grid','Movie');
-        renderByType('series-grid','Series');
+        try{renderByType('movies-grid','Movie');}catch(e){console.error('Movie catalog render failed',e);}
+        try{renderByType('series-grid','Series');}catch(e){console.error('TV catalog render failed',e);}
         try{renderAll();}catch(renderError){console.error('CINEMATIC catalog render error',renderError);}
         if(activeView==='movies'||activeView==='series')setView(activeView);
         if(!flixerCuratedCatalog.length)notify('Flixer catalog loaded, but it contains no movie or show entries.');
@@ -472,13 +472,13 @@
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
-    $(view+'-view').classList.add('active');
+    var targetView=$(view+'-view');if(!targetView){console.error('Missing view container:',view+'-view');return;}targetView.classList.add('active');
     document.querySelectorAll('.main-nav .nav-item[data-view]').forEach(function(b){var selected=b.dataset.view===view;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
     var labels={home:'Home',movies:'Movies',series:'TV Shows',anime:'Anime',mylist:'My List',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();if(view==='mcu')renderMcu();
-    if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
-    if(view==='series'){renderByType('series-grid','Series');renderPlaylistVod('series');}
+    if(view==='movies'){renderByType('movies-grid','Movie');try{renderPlaylistVod('movie');}catch(e){console.error('Movie playlist render failed',e);}}
+    if(view==='series'){renderByType('series-grid','Series');try{renderPlaylistVod('series');}catch(e){console.error('TV playlist render failed',e);}}
     if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
