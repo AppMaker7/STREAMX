@@ -1,0 +1,43 @@
+name: Sync Flixer anime episode catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_flixer_catalog.py"
+      - ".github/workflows/sync-flixer-catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flixer-anime-catalog
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out Animēshon
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build verified episode index from published sitemaps
+        run: python scripts/build_flixer_catalog.py
+      - name: Commit refreshed index
+        run: |
+          if git diff --quiet -- assets/flixer-anime-episodes.json; then
+            echo "Episode index is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/flixer-anime-episodes.json
+          git commit -m "Refresh Flixer anime episode index"
+          git push
