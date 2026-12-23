@@ -1730,7 +1730,16 @@
   window.addEventListener('pagehide',flushPlaybackOnExit);
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
-  function renderInit(){restorePlaylistLibrary();loadFlixerVodCatalog();renderAll();renderChannels();renderSourceManager();setView('home');}
+  function renderInit(){
+    function safeInit(label,fn){try{fn();}catch(error){console.error('CINEMATIC startup '+label+' failed',error);}}
+    safeInit('view activation',function(){setView('home');});
+    safeInit('playlist restore',restorePlaylistLibrary);
+    safeInit('VOD catalog request',loadFlixerVodCatalog);
+    safeInit('catalog rendering',renderAll);
+    safeInit('channel rendering',renderChannels);
+    safeInit('source manager rendering',renderSourceManager);
+    safeInit('home activation retry',function(){if(!document.querySelector('.view.active'))setView('home');});
+  }
   applyPreferences();renderInit();loadCatalogArtwork();loadFlixerEpisodeIndex();
   loadMcuTmdb();
 })();
