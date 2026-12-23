@@ -20,7 +20,7 @@ jobs:
         run: node --check app.js
       - name: Check app shell references
         run: |
-          grep -q 'styles.css?v=20261222-episode-links-v44' index.html
-          grep -q 'app.js?v=20261222-episode-links-v44' index.html
+          grep -q 'styles.css?v=20261222-episode-links-v45' index.html
+          grep -q 'app.js?v=20261222-episode-links-v45' index.html
           grep -q 'assets/animeshon-logo-v8.svg' index.html
           grep -q 'episode-title-link' styles.css
