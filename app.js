@@ -280,7 +280,32 @@
   var state=loadState();
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
   function profile(){var found=state.profiles.find(function(p){return p.id===state.activeProfileId;});if(!found){found=state.profiles[0];state.activeProfileId=found.id;}return found;}
-  function allItems(){return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){return item.type==='Anime';});}
+  var approvedAnimeSources={
+    'solo':'Flixer',
+    'jjk':'Anime Nexus',
+    'the-beginning-after-the-end':'Anime Nexus',
+    'one-piece':'Anime Nexus',
+    'attack-titan':'Anime Nexus',
+    'frieren':'Flixer',
+    'takopis-original-sin':'Flixer',
+    'inazuma-eleven':'Flixer',
+    'dragon-ball-super-beerus':'Flixer',
+    'black-clover':'Flixer',
+    'bleach':'Flixer',
+    'hunter-x-hunter':'Flixer',
+    'pokemon':'Flixer'
+  };
+  function allItems(){
+    return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){
+      return item.type==='Anime'&&!!approvedAnimeSources[item.id];
+    }).map(function(item){
+      item.episodeSourceName=approvedAnimeSources[item.id];
+      if(approvedAnimeSources[item.id]==='Flixer'){
+        item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':'https://flixer.gd/search';
+      }
+      return item;
+    });
+  }
   function getItem(id){return allItems().find(function(x){return x.id===id;})||null;}
   function uid(prefix){return(prefix||'id')+'-'+Math.random().toString(36).slice(2,9);}
   function notify(message){var el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2800);}
@@ -500,13 +525,13 @@
     else if(item.type==='Anime'){detailCopy+='\n\nNo title-specific free episode link is verified yet. Use the free-source finder or an authorized playlist to check viewing options.';}
     $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
-    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.freeSources&&item.freeSources.length?'OPEN FREE CATALOG ↗':'VIEW EPISODES ↓';
+    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.flixerUrl?'OPEN FLIXER ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
     $('detail-watch').onclick=function(){
       var url=item.streamUrl||sessionStreams[item.id];
       if(url){playMedia(item,url,'');return;}
       if(item.animeNexusUrl){window.open(item.animeNexusUrl,'_blank','noopener,noreferrer');return;}
-      if(item.freeSources&&item.freeSources.length){window.open(item.freeSources[0].url,'_blank','noopener,noreferrer');return;}
+      if(item.flixerUrl){window.open(item.flixerUrl,'_blank','noopener,noreferrer');return;}
       $('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});
     };
     updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
