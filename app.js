@@ -412,6 +412,12 @@
     ['VisionQuest · Season 1','Series','2027'],
     ['Avengers: Doomsday','Finish line','Upcoming · Watch after the catch-up list']
   ];
+  var MCU_TMDB_DATA={items:{}};
+  function loadMcuTmdb(){
+    fetch('assets/tmdb-mcu.json?v=1').then(function(response){if(!response.ok)throw new Error('TMDB catalog not published yet');return response.json();}).then(function(data){
+      MCU_TMDB_DATA=data||{items:{}};if(activeView==='mcu')renderMcu();
+    }).catch(function(){});
+  }
   function loadMcuWatched(){try{var value=JSON.parse(localStorage.getItem(MCU_PROGRESS_KEY)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}}
   function saveMcuWatched(items){try{localStorage.setItem(MCU_PROGRESS_KEY,JSON.stringify(items));}catch(e){notify('Could not save MCU progress in this browser.');}}
   function renderMcu(){
@@ -434,7 +440,10 @@
       var item=document.createElement('label');item.className='mcu-row'+(done?' is-watched':'')+(group==='Finish line'?' mcu-finish':'');
       var check=document.createElement('input');check.type='checkbox';check.checked=done;check.dataset.mcuId=row.id;check.setAttribute('aria-label',(done?'Mark unwatched: ':'Mark watched: ')+entry[0]);
       var number=document.createElement('span');number.className='mcu-number';number.textContent=String(row.index+1).padStart(2,'0');
-      var copy=document.createElement('span');copy.className='mcu-copy';var title=document.createElement('b');title.textContent=entry[0];var meta=document.createElement('small');meta.textContent=entry[2]+' · '+entry[1];copy.appendChild(title);copy.appendChild(meta);
+      var tmdb=MCU_TMDB_DATA.items&&MCU_TMDB_DATA.items[entry[0]],copy=document.createElement('span');copy.className='mcu-copy';
+      if(tmdb&&tmdb.found&&tmdb.poster){var poster=document.createElement('img');poster.className='mcu-poster';poster.src=tmdb.poster;poster.alt='';poster.loading='lazy';item.appendChild(poster);}
+      var title=document.createElement('b');title.textContent=entry[0];var meta=document.createElement('small');meta.textContent=entry[2]+' · '+entry[1]+(tmdb&&tmdb.found&&tmdb.seasons&&tmdb.seasons.length?' · '+tmdb.seasons.reduce(function(n,s){return n+s.episodeCount;},0)+' episodes':'');copy.appendChild(title);copy.appendChild(meta);
+      if(tmdb&&tmdb.found&&tmdb.overview){var overview=document.createElement('small');overview.className='mcu-overview';overview.textContent=tmdb.overview;copy.appendChild(overview);}
       var status=document.createElement('span');status.className='mcu-status';status.textContent=done?'WATCHED':group==='Finish line'?'TARGET':'TO WATCH';
       item.appendChild(check);item.appendChild(number);item.appendChild(copy);item.appendChild(status);wrap.appendChild(item);
     });
@@ -1703,4 +1712,5 @@
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
   function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');}
   applyPreferences();renderInit();loadCatalogArtwork();loadExpandedAnimeCatalog();loadFlixerEpisodeIndex();
+  loadMcuTmdb();
 })();
