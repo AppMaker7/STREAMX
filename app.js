@@ -277,18 +277,45 @@
     {id:'dragon-ball-super-beerus',title:'DRAGON BALL SUPER: BEERUS',type:'Anime',year:2026,genres:['Action','Adventure','Sci-Fi'],rating:'TV-14',description:'An enhanced retelling of the Dragon Ball Super story, beginning with Beerus awakening as the God of Destruction. Episode guide reflects episodes released as of December 22, 2026.',poster:'',popularity:93,manualEpisodes:true,seasons:[{name:'Season 1 · 11 Episodes available',episodes:['The God Who Destroys','The God of Destruction Heads to the Planet of the Kai','The God of Destruction Heads to Earth','The God of Saiyans','The God of Destruction and Son Goku','Battle of Gods',"Resurrection 'F'","Revenge 'F'","Clash 'F'","Gold 'F'","Climax 'F'"]}]}
   ];
 
+
+  // Curated titles visible in Flixer's public Movies and Shows catalog rows.
+  // These are catalog entries only; title-specific playback URLs are added only after verification.
+  var flixerRows = {
+    Movie: [
+      "Avengers: Doomsday","Dune: Part Three","Ray Gunn","Spider-Man: Brand New Day","I Play Rocky","The Cat in the Hat","The Odyssey","Proxies","Frisco King","Paper Tiger","Club Kid","Jumanji: Open World","Signal","Ramayana: Rise of a Legend","Wildwood","Harry Potter",
+      "Interstellar","Inception","The Avengers","The Dark Knight","Avatar","Deadpool","Avengers: Infinity War","Fight Club","The Shawshank Redemption","Pulp Fiction","Forrest Gump","Guardians of the Galaxy","Harry Potter and the Philosopher's Stone","Avengers: Endgame","The Matrix","Iron Man","Django Unchained","The Lord of the Rings: The Fellowship of the Ring","Joker","Titanic"
+    ],
+    Series: [
+      "Dexter: Resurrection","Tulsa King",
+      "Game of Thrones","Stranger Things","Money Heist","Breaking Bad","The Walking Dead","Lucifer","Riverdale","The Boys","WandaVision","Loki","The Good Doctor","Rick and Morty","Peaky Blinders","The Mandalorian","The Simpsons","Euphoria","Grey's Anatomy","Wednesday","The Umbrella Academy","The Vampire Diaries",
+      "Law & Order: Special Victims Unit","Law & Order","NCIS","The Mentalist","Only Murders in the Building","Criminal Minds","CSI: Crime Scene Investigation","The Rookie","Bones","Dexter","Detective Conan","Midsomer Murders","Blue Bloods","Hawaii Five-0","The Blacklist","CSI: Miami","NCIS: Los Angeles","S.W.A.T.",
+      "Supernatural","The Amazing World of Gumball","Pokémon","Doctor Who","FROM","Smallville","Phineas and Ferb","Inazuma Eleven","Westworld","The Flash","The Lord of the Rings: The Rings of Power","Star Trek: The Next Generation","American Horror Story"
+    ],
+    Anime: [
+      "Dragon Ball Super: Beerus","Frieren: Beyond Journey's End","One Piece","Black Clover","Bleach","Hunter × Hunter","Doraemon","Inazuma Eleven","Pokémon","Detective Conan"
+    ]
+  };
+  var flixerCuratedCatalog=[];
+  Object.keys(flixerRows).forEach(function(type){
+    flixerRows[type].forEach(function(title,index){
+      var id='flixer-'+type.toLowerCase()+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      if(flixerCuratedCatalog.some(function(item){return item.id===id;}))return;
+      flixerCuratedCatalog.push({id:id,title:title.toUpperCase(),type:type,year:null,genres:[],rating:'',description:'Listed in Flixer’s public '+(type==='Movie'?'movie':'TV')+' catalog. This entry is a catalog listing; title-specific playback has not been verified.',poster:'',popularity:flixerRows[type].length-index,flixerCatalogEntry:true,sourceCategoryUrl:type==='Movie'?'https://flixer.gd/movies':'https://flixer.gd/shows'});
+    });
+  });
+
   var state=loadState();
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){notify('Browser storage is full or unavailable. Export your profile or clear old data.');}}
   function profile(){var found=state.profiles.find(function(p){return p.id===state.activeProfileId;});if(!found){found=state.profiles[0];state.activeProfileId=found.id;}return found;}
   var approvedAnimeSources={};
   function allItems(){
     var seenIds=Object.create(null),seenTitles=Object.create(null);
-    return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){
-      if(!item||item.type!=='Anime'||!Array.isArray(item.flixerEpisodeLinks)||!item.flixerEpisodeLinks.some(function(season){return Array.isArray(season)&&season.length;}))return false;
+    return flixerCuratedCatalog.concat(expandedAnimeCatalog.filter(function(item){return Array.isArray(item.flixerEpisodeLinks)&&item.flixerEpisodeLinks.some(function(season){return Array.isArray(season)&&season.length;});}),profile().custom||[]).filter(function(item){
+      if(!item)return false;
       var id=String(item.id||'').toLowerCase(),title=String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
       if((id&&seenIds[id])||(title&&seenTitles[title]))return false;
       if(id)seenIds[id]=true;if(title)seenTitles[title]=true;
-      item.episodeSourceName='Flixer';item.flixerUrl=item.flixerEpisodeLinks[0][0]||'';
+      if(item.flixerEpisodeLinks&&item.flixerEpisodeLinks[0]&&item.flixerEpisodeLinks[0][0]){item.episodeSourceName='Flixer';item.flixerUrl=item.flixerEpisodeLinks[0][0];}
       return true;
     });
   }
@@ -443,13 +470,13 @@
       actions.appendChild(checkLabel);actions.appendChild(view);card.appendChild(open);card.appendChild(actions);wrap.appendChild(card);
     });
   }    function setView(view){
-    var allowed=['home','discover','anime','mcu','mylist','settings'];
+    var allowed=['home','movies','series','anime','mylist','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
     document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
     $(view+'-view').classList.add('active');
     document.querySelectorAll('.nav-item[data-view]').forEach(function(b){b.classList.toggle('active',b.dataset.view===view);});
-    var labels={home:'Home',discover:'Discover',anime:'Anime',mcu:'MCU Timeline',movies:'Movies',series:'Series & VOD',mylist:'My List',live:'Live TV',sports:'Sports Center',calendar:'Release Calendar',settings:'Settings'};
+    var labels={home:'Home',movies:'Movies',series:'TV Shows',anime:'Anime',mylist:'My List',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();if(view==='mcu')renderMcu();
     if(view==='movies'){renderByType('movies-grid','Movie');renderPlaylistVod('movie');}
@@ -506,7 +533,7 @@
     if(!items.length){var empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<span class="empty-symbol">⌕</span><b>No matches found</b><small>Try another title, type, or genre.</small>';el.appendChild(empty);}
   }
   function renderHome(){
-    var featured=getItem('jjk')||catalog[0];
+    var featured=allItems()[0]||catalog[0];
     $('hero-title').textContent=featured.title;$('hero-description').textContent=featured.description;$('hero-kind').textContent=featured.type.toUpperCase();
     $('hero-image').src=featured.poster||'';$('hero-image').onerror=function(){this.style.display='none';};$('hero-image').onload=function(){this.style.display='';};
     $('hero-details').onclick=function(){openDetail(featured.id);};$('hero-add').onclick=function(){toggleWatchlist(featured.id);};
@@ -652,13 +679,14 @@
     if(item.type==='Anime')detailCopy+='\\n\\nAUDIO & SUBTITLES: English dub and English subtitle availability is provider-dependent and is not assumed unless confirmed by the source.';
     $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
-    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.flixerUrl?'OPEN FLIXER ↗':item.flixerUrl?'OPEN FLIXER ↗':'VIEW EPISODES ↓';
+    $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN CINEMATIC':item.flixerUrl?'OPEN FLIXER EPISODE ↗':item.sourceCategoryUrl?'BROWSE ON FLIXER ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
     $('detail-watch').onclick=function(){
       var url=item.streamUrl||sessionStreams[item.id];
       if(url){playMedia(item,url,'');return;}
       
       if(item.flixerUrl){window.open(item.flixerUrl,'_blank','noopener,noreferrer');return;}
+      if(item.sourceCategoryUrl){window.open(item.sourceCategoryUrl,'_blank','noopener,noreferrer');return;}
       $('detail-season-area').scrollIntoView({behavior:'smooth',block:'start'});
     };
     updateSaveButtons();$('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
@@ -1337,7 +1365,7 @@
     state.profiles.forEach(function(p){var b=document.createElement('button');b.className='settings-profile';b.type='button';var av=document.createElement('span');av.className='avatar';av.textContent=p.avatar||p.name.charAt(0).toUpperCase();var t=document.createElement('span');t.textContent=p.name;b.appendChild(av);b.appendChild(t);b.addEventListener('click',function(){state.activeProfileId=p.id;saveState();renderAll();setView('home');notify('Switched profile.');});list.appendChild(b);});
     $('reduce-motion').checked=!!state.preferences.reduceMotion;$('large-controls').checked=!!state.preferences.largeControls;
   }
-  function renderAll(){renderProfileHeader();renderHome();renderDiscover();renderAnime();renderByType('movies-grid','Movie');renderByType('series-grid','Series');renderMyList();renderSettings();renderCalendar();}
+  function renderAll(){renderProfileHeader();renderHome();renderAnime();renderByType('movies-grid','Movie');renderByType('series-grid','Series');renderMyList();renderSettings();renderCalendar();}
   function addCustomTitle(){
     openForm('Add anime to your library',[
       {name:'title',label:'Title',placeholder:'My saved title',required:true,maxlength:65},
