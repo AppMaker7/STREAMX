@@ -528,7 +528,8 @@
     if(item.freeSources&&item.freeSources.length){detailCopy+='\n\nFREE SOURCES TO CHECK: '+item.freeSources.map(function(source){return source.name+' ('+source.mode+')';}).join(', ')+'. Free catalogs rotate; this opens the listed provider page, so confirm the title is currently available.';}
     else if(item.providers&&item.providers.length){detailCopy+='\n\nPreviously listed providers are not being used as free sources. Check only the free catalogs linked in Animēshon.';}
     else if(item.type==='Anime'){detailCopy+='\n\nNo title-specific free episode link is verified yet. Use the free-source finder or an authorized playlist to check viewing options.';}
-    if(item.type==='Anime')detailCopy+='\\n\\nAUDIO & SUBTITLES: English dub and English subtitle availability is provider-dependent and is not assumed unless confirmed by the source.';\n    $('detail-description').textContent=detailCopy;
+    if(item.type==='Anime')detailCopy+='\\n\\nAUDIO & SUBTITLES: English dub and English subtitle availability is provider-dependent and is not assumed unless confirmed by the source.';
+    $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
     $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.flixerUrl?'OPEN FLIXER ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
