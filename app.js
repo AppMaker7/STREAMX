@@ -412,6 +412,29 @@
   }
   function loadMcuWatched(){try{var value=JSON.parse(localStorage.getItem(MCU_PROGRESS_KEY)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}}
   function saveMcuWatched(items){try{localStorage.setItem(MCU_PROGRESS_KEY,JSON.stringify(items));}catch(e){notify('Could not save MCU progress in this browser.');}}
+  function openMcuDetail(entry,index,tmdb){
+    var isSeries=entry[1]==='Series';
+    var seasons=(tmdb&&tmdb.seasons||[]).map(function(season){return {name:season.name||('Season '+season.number),episodes:(season.episodes||[]).map(function(ep){return ep.name||('Episode '+ep.number);})};});
+    var item={id:'mcu-'+index,title:entry[0],type:isSeries?'Series':'Movie',year:entry[2],poster:tmdb&&tmdb.poster||'',banner:tmdb&&tmdb.backdrop||'',description:tmdb&&tmdb.overview||'TMDB details are not available yet for this title.',genres:tmdb&&tmdb.genres||[],rating:tmdb&&tmdb.rating?tmdb.rating.toFixed(1)+'/10':'UNRATED',seasons:seasons};
+    activeDetail=item;activeSeason=0;
+    $('detail-image').src=item.poster||'';$('detail-image').alt=item.title+' artwork';$('detail-image').style.display=item.poster?'':'none';
+    $('detail-kicker').textContent='MARVEL CINEMATIC UNIVERSE · '+item.type.toUpperCase();$('detail-title').textContent=item.title;
+    $('detail-description').textContent=item.description;
+    var tags=$('detail-tags');tags.innerHTML='';[entry[2],item.rating].concat(item.genres).forEach(function(tag){var span=document.createElement('span');span.textContent=String(tag).toUpperCase();tags.appendChild(span);});
+    var matching=channels.filter(function(ch){var n=String(ch.name||'')+' '+String(ch.tvgName||'');return n.toLowerCase().indexOf(entry[0].toLowerCase())!==-1;});
+    $('detail-watch').textContent=matching.length?'PLAY MATCHING PLAYLIST SOURCE':'CHECK OFFICIAL WATCH OPTIONS';
+    $('detail-watch').disabled=false;
+    $('detail-watch').onclick=function(){
+      if(matching.length){playMedia({id:item.id,title:item.title,type:item.type,poster:item.poster},matching[0].url,matching[0].name);return;}
+      window.open('https://www.google.com/search?q='+encodeURIComponent(item.title+' official streaming options'),'_blank','noopener,noreferrer');
+    };
+    $('detail-trailer').onclick=function(){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(item.title+' official trailer'),'_blank','noopener,noreferrer');};
+    $('detail-season-area').innerHTML='';
+    if(isSeries&&seasons.length)renderDetailSeasons(item);
+    else if(isSeries){$('detail-season-area').innerHTML='<h3>Episode guide</h3><p class="fine-print">Season and episode data is still loading. Refresh the catalog when the TMDB sync finishes.</p>';}
+    else {$('detail-season-area').innerHTML='<h3>Watch options</h3><p class="fine-print">'+(matching.length?'A matching item was found in your connected playlist. Use Play to start it.':'No matching movie stream is connected. Use the official watch-options link to find a licensed provider, or add a compatible authorized playlist.')+'</p>';}
+    updateSaveButtons();openModal('detail-modal');
+  }
   function renderMcu(){
     var wrap=$('mcu-list');if(!wrap)return;
     var watched=loadMcuWatched(),query=($('mcu-search').value||'').trim().toLowerCase(),filter=$('mcu-filter').value;
@@ -421,26 +444,31 @@
       var filterMatch=filter==='all'||(filter==='watched'&&done)||(filter==='unwatched'&&!done)||(filter==='movie'&&kind==='movie')||(filter==='series'&&kind==='series');
       return matches&&filterMatch;
     });
-    var total=MCU_TIMELINE.length,doneCount=watched.length,pct=Math.round(doneCount/total*100);
-    $('mcu-progress-text').textContent=doneCount+' / '+total+' watched';$('mcu-progress-percent').textContent=pct+'%';$('mcu-progress-fill').style.width=pct+'%';$('mcu-visible-count').textContent=rows.length+' entries';
+    var total=MCU_TIMELINE.length,doneCount=watched.filter(function(id){return Number(id)<total;}).length,pct=Math.round(doneCount/total*100);
+    $('mcu-progress-text').textContent=doneCount+' / '+total+' watched';$('mcu-progress-percent').textContent=pct+'%';$('mcu-progress-fill').style.width=pct+'%';$('mcu-visible-count').textContent=rows.length+' titles';
     wrap.innerHTML='';
     if(!rows.length){var empty=document.createElement('div');empty.className='empty-state compact';empty.textContent='No MCU titles match that filter.';wrap.appendChild(empty);return;}
     var lastGroup='';
     rows.forEach(function(row){
-      var entry=row.entry,done=watched.indexOf(row.id)!==-1,group=entry[1];
-      if(group!==lastGroup){var label=document.createElement('div');label.className='mcu-group-label';label.textContent=group==='Finish line'?'THE DOOMSDAY DESTINATION':group==='Movie'?'FILMS':group==='Series'?'SERIES · SEASON BY SEASON':'SPECIALS & SHORTS';wrap.appendChild(label);lastGroup=group;}
-      var item=document.createElement('label');item.className='mcu-row'+(done?' is-watched':'')+(group==='Finish line'?' mcu-finish':'');
+      var entry=row.entry,done=watched.indexOf(row.id)!==-1,group=entry[1],tmdb=MCU_TMDB_DATA.items&&MCU_TMDB_DATA.items[entry[0]];
+      if(group!==lastGroup){var label=document.createElement('div');label.className='mcu-group-label';label.textContent=group==='Movie'?'MOVIES':'SERIES';wrap.appendChild(label);lastGroup=group;}
+      var card=document.createElement('article');card.className='mcu-card'+(done?' is-watched':'');
+      var open=document.createElement('button');open.type='button';open.className='mcu-card-open';open.setAttribute('aria-label','View '+entry[0]);
+      var art=document.createElement('span');art.className='mcu-card-art';
+      if(tmdb&&tmdb.found&&tmdb.poster){var poster=document.createElement('img');poster.src=tmdb.poster;poster.alt='';poster.loading='lazy';poster.onerror=function(){poster.remove();art.classList.add('no-poster');};art.appendChild(poster);}else{art.classList.add('no-poster');art.textContent='MARVEL';}
+      var copy=document.createElement('span');copy.className='mcu-card-copy';
+      var type=document.createElement('small');type.className='mcu-card-type';type.textContent=group+' · '+entry[2];
+      var title=document.createElement('b');title.textContent=entry[0];
+      var desc=document.createElement('small');desc.className='mcu-card-description';desc.textContent=tmdb&&tmdb.found&&tmdb.overview?tmdb.overview:'Open for details, seasons, episodes and available watch options.';
+      copy.appendChild(type);copy.appendChild(title);copy.appendChild(desc);open.appendChild(art);open.appendChild(copy);
+      var actions=document.createElement('div');actions.className='mcu-card-actions';
       var check=document.createElement('input');check.type='checkbox';check.checked=done;check.dataset.mcuId=row.id;check.setAttribute('aria-label',(done?'Mark unwatched: ':'Mark watched: ')+entry[0]);
-      var number=document.createElement('span');number.className='mcu-number';number.textContent=String(row.index+1).padStart(2,'0');
-      var tmdb=MCU_TMDB_DATA.items&&MCU_TMDB_DATA.items[entry[0]],copy=document.createElement('span');copy.className='mcu-copy';
-      if(tmdb&&tmdb.found&&tmdb.poster){var poster=document.createElement('img');poster.className='mcu-poster';poster.src=tmdb.poster;poster.alt='';poster.loading='lazy';item.appendChild(poster);}
-      var title=document.createElement('b');title.textContent=entry[0];var meta=document.createElement('small');meta.textContent=entry[2]+' · '+entry[1]+(tmdb&&tmdb.found&&tmdb.seasons&&tmdb.seasons.length?' · '+tmdb.seasons.reduce(function(n,s){return n+s.episodeCount;},0)+' episodes':'');copy.appendChild(title);copy.appendChild(meta);
-      if(tmdb&&tmdb.found&&tmdb.overview){var overview=document.createElement('small');overview.className='mcu-overview';overview.textContent=tmdb.overview;copy.appendChild(overview);}
-      var status=document.createElement('span');status.className='mcu-status';status.textContent=done?'WATCHED':group==='Finish line'?'TARGET':'TO WATCH';
-      item.appendChild(check);item.appendChild(number);item.appendChild(copy);item.appendChild(status);wrap.appendChild(item);
+      var checkLabel=document.createElement('label');checkLabel.className='mcu-watched-control';checkLabel.appendChild(check);var checkText=document.createElement('span');checkText.textContent=done?'Watched':'Mark watched';checkLabel.appendChild(checkText);
+      var view=document.createElement('button');view.type='button';view.className='mcu-view-button';view.textContent='DETAILS';view.addEventListener('click',function(){openMcuDetail(entry,row.index,tmdb);});
+      open.addEventListener('click',function(){openMcuDetail(entry,row.index,tmdb);});
+      actions.appendChild(checkLabel);actions.appendChild(view);card.appendChild(open);card.appendChild(actions);wrap.appendChild(card);
     });
-  }
-    function setView(view){
+  }    function setView(view){
     var allowed=['home','discover','anime','mcu','mylist','settings'];
     if(allowed.indexOf(view)===-1)view='home';
     activeView=view;
