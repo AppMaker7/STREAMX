@@ -835,3 +835,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .mcu-view-button{min-height:36px;padding:0 14px;border:1px solid #76504b;border-radius:7px;background:#2b2028;color:#f5d8ce;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
 .mcu-card.is-watched{border-color:#426b56}.mcu-card.is-watched .mcu-card-copy b{color:#9db7a7}
 @media(max-width:760px){.mcu-list{grid-template-columns:1fr;gap:12px}.mcu-card-open{grid-template-columns:92px minmax(0,1fr);min-height:130px}.mcu-card-art{width:92px;height:130px}.mcu-card-copy b{font-size:14px}.mcu-card-description{-webkit-line-clamp:3}}
+
+
+/* Prevent sticky touch hover from highlighting a second nav item. */
+@media (hover: none), (pointer: coarse) {
+  .nav-item:hover:not(.active) {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #aeb8ca !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .nav-item:hover:not(.active) .nav-icon { color: #8290aa !important; }
+}
