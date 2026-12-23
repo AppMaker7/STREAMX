@@ -331,19 +331,14 @@
   var MCU_TIMELINE=[
     ['Eyes of Wakanda · Season 1','Series','1260 BC–1896 AD'],
     ['Captain America: The First Avenger','Movie','1943–1945'],
-    ['Agent Carter · One-Shot','Special','1946'],
     ['Captain Marvel','Movie','1995'],
     ['Iron Man','Movie','2010'],
     ['Iron Man 2','Movie','2011'],
     ['The Incredible Hulk','Movie','2011'],
-    ['A Funny Thing Happened on the Way to Thor’s Hammer','Special','2011 · One-Shot'],
     ['Thor','Movie','2011'],
-    ['The Consultant','Special','2011 · One-Shot'],
     ['The Avengers','Movie','2012'],
-    ['Item 47','Special','2012 · One-Shot'],
     ['Thor: The Dark World','Movie','2013'],
     ['Iron Man 3','Movie','2013'],
-    ['All Hail the King','Special','2014 · One-Shot'],
     ['Captain America: The Winter Soldier','Movie','2014'],
     ['Guardians of the Galaxy','Movie','2014'],
     ['Guardians of the Galaxy Vol. 2','Movie','2014'],
@@ -391,8 +386,6 @@
     ['Ms. Marvel · Season 1','Series','2025'],
     ['Thor: Love and Thunder','Movie','2025'],
     ['Ironheart · Season 1','Series','After Wakanda Forever'],
-    ['Werewolf by Night','Special','2025'],
-    ['The Guardians of the Galaxy Holiday Special','Special','2025'],
     ['Ant-Man and the Wasp: Quantumania','Movie','2026'],
     ['Guardians of the Galaxy Vol. 3','Movie','2026'],
     ['Secret Invasion · Season 1','Series','2026'],
@@ -408,7 +401,6 @@
     ['The Fantastic Four: First Steps','Movie','1960s · Earth-828 (alternate universe)'],
     ['Wonder Man · Season 1','Series','2026'],
     ['Daredevil: Born Again · Season 2','Series','2027'],
-    ['The Punisher: One Last Kill','Special','2027'],
     ['VisionQuest · Season 1','Series','2027'],
     ['Avengers: Doomsday','Finish line','Upcoming · Watch after the catch-up list']
   ];
@@ -426,7 +418,7 @@
     var rows=MCU_TIMELINE.map(function(entry,index){return {entry:entry,index:index,id:String(index)};}).filter(function(row){
       var done=watched.indexOf(row.id)!==-1,kind=row.entry[1].toLowerCase();
       var matches=!query||row.entry.join(' ').toLowerCase().indexOf(query)!==-1;
-      var filterMatch=filter==='all'||(filter==='watched'&&done)||(filter==='unwatched'&&!done)||(filter==='movie'&&kind==='movie')||(filter==='series'&&kind==='series')||(filter==='special'&&(kind==='special'||kind==='finish line'));
+      var filterMatch=filter==='all'||(filter==='watched'&&done)||(filter==='unwatched'&&!done)||(filter==='movie'&&kind==='movie')||(filter==='series'&&kind==='series');
       return matches&&filterMatch;
     });
     var total=MCU_TIMELINE.length,doneCount=watched.length,pct=Math.round(doneCount/total*100);
