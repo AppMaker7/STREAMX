@@ -22,9 +22,9 @@ BASE = "https://flixer.gd"
 SITEMAP = BASE + "/assets/sitemaps/sitemap.xml"
 OUT = Path("assets/flixer-anime-episodes.json")
 UA = "AnimēshonCatalogIndexer/1.0 (+https://appmaker7.github.io/STREAMX/)"
-TV_PATH = re.compile(r"^https?://flixer\\.gd/watch/tv/(\\d+)/(\\d+)/(\\d+)/?$")
+TV_PATH = re.compile(r"^https?://flixer\.gd/watch/tv/(\d+)/(\d+)/(\d+)/?$")
 TAG = re.compile(r"<[^>]+>")
-SPACE = re.compile(r"\\s+")
+SPACE = re.compile(r"\s+")
 
 
 def fetch(url, timeout=25):
@@ -103,7 +103,7 @@ def page_series_title(url):
     except Exception as exc:
         return "", str(exc)
     candidates = []
-    for match in re.finditer(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', raw, re.I | re.S):
+    for match in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw, re.I | re.S):
         try:
             data = json.loads(unescape(match.group(1)))
             for node in walk_json(data):
@@ -120,18 +120,18 @@ def page_series_title(url):
         except Exception:
             pass
     # Breadcrumb text is a fallback; avoid treating the episode page title as a series.
-    for pattern in (r'<meta[^>]+property=["\\']og:title["\\'][^>]+content=["\\']([^"\\']+)',
+    for pattern in (r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)',
                     r'<title[^>]*>(.*?)</title>'):
         m = re.search(pattern, raw, re.I | re.S)
         if m:
             text = SPACE.sub(" ", unescape(TAG.sub(" ", m.group(1)))).strip()
-            text = re.sub(r"^Watch\\s+|\\s+Free Online\\s*\\|\\s*FLIXER.*$", "", text, flags=re.I).strip()
+            text = re.sub(r"^Watch\s+|\s+Free Online\s*\|\s*FLIXER.*$", "", text, flags=re.I).strip()
             if text:
                 candidates.append(text)
     # Prefer explicit series-typed JSON-LD; a plain episode title is retained only as a last resort.
     for candidate in candidates:
         cleaned = SPACE.sub(" ", candidate).strip()
-        if len(cleaned) > 1 and not re.match(r"^(episode|season)\\s*\\d+", cleaned, re.I):
+        if len(cleaned) > 1 and not re.match(r"^(episode|season)\s*\d+", cleaned, re.I):
             return cleaned, ""
     return "", "No series title found in page metadata"
 
@@ -163,8 +163,11 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         page_meta = dict(zip(first_urls.keys(), pool.map(page_series_title, first_urls.values())))
     output = []
+    manual_titles = {127532: "Solo Leveling"}
     for sid, seasons in grouped.items():
         page_title, _ = page_meta.get(sid, ("", ""))
+        if sid in manual_titles:
+            page_title = manual_titles[sid]
         metadata = match_title(page_title, titles)
         if not metadata:
             continue
