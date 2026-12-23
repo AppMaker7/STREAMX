@@ -288,8 +288,8 @@
     Series: [
       "Dexter: Resurrection","Tulsa King",
       "Game of Thrones","Stranger Things","Money Heist","Breaking Bad","The Walking Dead","Lucifer","Riverdale","The Boys","WandaVision","Loki","The Good Doctor","Rick and Morty","Peaky Blinders","The Mandalorian","The Simpsons","Euphoria","Grey's Anatomy","Wednesday","The Umbrella Academy","The Vampire Diaries",
-      "Law & Order: Special Victims Unit","Law & Order","NCIS","The Mentalist","Only Murders in the Building","Criminal Minds","CSI: Crime Scene Investigation","The Rookie","Bones","Dexter","Detective Conan","Midsomer Murders","Blue Bloods","Hawaii Five-0","The Blacklist","CSI: Miami","NCIS: Los Angeles","S.W.A.T.",
-      "Supernatural","The Amazing World of Gumball","Pokémon","Doctor Who","FROM","Smallville","Phineas and Ferb","Inazuma Eleven","Westworld","The Flash","The Lord of the Rings: The Rings of Power","Star Trek: The Next Generation","American Horror Story"
+      "Law & Order: Special Victims Unit","Law & Order","NCIS","The Mentalist","Only Murders in the Building","Criminal Minds","CSI: Crime Scene Investigation","The Rookie" ,"Bones","Dexter","Midsomer Murders","Blue Bloods","Hawaii Five-0","The Blacklist","CSI: Miami","NCIS: Los Angeles","S.W.A.T.",
+      "Supernatural","The Amazing World of Gumball" ,"Doctor Who","FROM","Smallville","Phineas and Ferb","Westworld","The Flash","The Lord of the Rings: The Rings of Power","Star Trek: The Next Generation","American Horror Story"
     ],
     Anime: [
       "Dragon Ball Super: Beerus","Frieren: Beyond Journey's End","One Piece","Black Clover","Bleach","Hunter × Hunter","Doraemon","Inazuma Eleven","Pokémon","Detective Conan"
