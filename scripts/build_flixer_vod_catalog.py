@@ -6,7 +6,7 @@ import json, os, re, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 MOVIES = [
-"Avengers: Doomsday","Dune: Part Three","Ray Gunn","Spider-Man: Brand New Day","I Play Rocky","The Cat in the Hat","The Odyssey","Proxies","Frisco King","Paper Tiger","Club Kid","Jumanji: Open World","Signal","Ramayana: Rise of a Legend","Wildwood","Harry Potter",
+"Avengers: Doomsday","Dune: Part Three","Ray Gunn","Spider-Man: Brand New Day","I Play Rocky","The Cat in the Hat","The Odyssey","Proxies","Frisco King","Paper Tiger","Club Kid","Jumanji: Open World","Signal","Ramayana: Rise of a Legend","Wildwood","Harry Potter and the Chamber of Secrets",
 "Interstellar","Inception","The Avengers","The Dark Knight","Avatar","Deadpool","Avengers: Infinity War","Fight Club","The Shawshank Redemption","Pulp Fiction","Forrest Gump","Guardians of the Galaxy","Harry Potter and the Philosopher's Stone","Avengers: Endgame","The Matrix","Iron Man","Django Unchained","The Lord of the Rings: The Fellowship of the Ring","Joker","Titanic"
 ]
 SHOWS = [
@@ -58,9 +58,9 @@ def build(title,kind):
             first=next((x for x in seasons if x.get("flixerSeasonNumber")),None)
             if not first: return None
             url="https://flixer.gd/watch/tv/"+str(ident)+"/"+str(first["flixerSeasonNumber"])+"/1"
-        if not verify_flixer(url): return None
+        provider_verified=verify_flixer(url)
         release=detail.get("release_date") or detail.get("first_air_date") or ""
-        return {
+        item = {
           "id":"flixer-"+kind.lower()+"-"+str(ident),
           "title":detail.get("title") or detail.get("name") or title,
           "type":kind,"year":int(release[:4]) if release[:4].isdigit() else None,
@@ -70,9 +70,14 @@ def build(title,kind):
           "poster":image(detail.get("poster_path"),"w500"),
           "banner":image(detail.get("backdrop_path"),"w1280"),
           "popularity":float(detail.get("popularity") or 0),
-          "flixerCatalogEntry":True,"flixerUrl":url,"sourceCategoryUrl":"https://flixer.gd/movies" if kind=="Movie" else "https://flixer.gd/shows",
+          "flixerCatalogEntry":bool(provider_verified),
+          "catalogOnly":not provider_verified,
           "seasons":seasons
         }
+        if provider_verified:
+            item["flixerUrl"]=url
+            item["sourceCategoryUrl"]="https://flixer.gd/movies" if kind=="Movie" else "https://flixer.gd/shows"
+        return item
     except Exception as e:
         print("Lookup failed:",kind,title,str(e),flush=True); return None
 
@@ -85,7 +90,7 @@ def main():
             print(kind,n,"/",len(rows),title,"=>", "included" if item else "not verified",flush=True)
             time.sleep(0.12)
     items.sort(key=lambda x:(x["type"],-x["popularity"],x["title"].casefold()))
-    payload={"source":"Flixer public title pages + TMDB metadata","generatedAt":datetime.now(timezone.utc).isoformat(),
+    payload={"source":"Curated movie and TV metadata from TMDB; verified provider links only","generatedAt":datetime.now(timezone.utc).isoformat(),
              "movieCount":sum(x["type"]=="Movie" for x in items),
              "seriesCount":sum(x["type"]=="Series" for x in items),"items":items}
     os.makedirs("assets",exist_ok=True)
