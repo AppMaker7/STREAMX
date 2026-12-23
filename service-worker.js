@@ -1,5 +1,5 @@
-const CACHE_NAME = "animeshon-shell-v50";
-const SHELL_FILES = ["./", "./index.html", "./styles.css?v=20261223-mcu-v47", "./app.js?v=20261223-mcu-v47", "./manifest.json", "./assets/flixer-anime-episodes.json"];
+const CACHE_NAME = "animeshon-shell-v51";
+const SHELL_FILES = ["./", "./index.html", "./styles.css?v=20261223-tmdb-v48", "./app.js?v=20261223-tmdb-v48", "./manifest.json", "./assets/flixer-anime-episodes.json", "./assets/tmdb-mcu.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
