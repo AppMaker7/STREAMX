@@ -285,7 +285,7 @@
   function loadFlixerVodCatalog(){
     if(flixerVodCatalogLoaded||flixerVodCatalogLoading)return;
     flixerVodCatalogLoading=true;
-    fetch('assets/flixer-vod-catalog.json?v=20261223-vod-catalog-1')
+    fetch('assets/flixer-vod-catalog.json?v=20261223-vod-catalog-2')
       .then(function(response){if(!response.ok)throw new Error('Flixer catalogue index unavailable');return response.json();})
       .then(function(payload){
         var rows=payload&&Array.isArray(payload.items)?payload.items:[];
