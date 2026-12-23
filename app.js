@@ -296,12 +296,18 @@
     'pokemon':'Flixer'
   };
   function allItems(){
+    var seenIds=Object.create(null),seenTitles=Object.create(null);
     return catalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){
-      return item.type==='Anime'&&!!approvedAnimeSources[item.id];
+      if(!item||item.type!=='Anime')return false;
+      var id=String(item.id||'').toLowerCase(),title=String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+      if((id&&seenIds[id])||(!id&&title&&seenTitles[title]))return false;
+      if(id)seenIds[id]=true;if(title)seenTitles[title]=true;
+      return true;
     }).map(function(item){
-      item.episodeSourceName=approvedAnimeSources[item.id];
-      if(approvedAnimeSources[item.id]==='Flixer'){
-        item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':'https://flixer.gd/search';
+      var source=approvedAnimeSources[item.id];
+      if(source){
+        item.episodeSourceName=source;
+        if(source==='Flixer')item.flixerUrl=item.id==='solo'?'https://flixer.gd/watch/tv/127532/1/11':'https://flixer.gd/search';
       }
       return item;
     });
@@ -522,7 +528,7 @@
     if(item.freeSources&&item.freeSources.length){detailCopy+='\n\nFREE SOURCES TO CHECK: '+item.freeSources.map(function(source){return source.name+' ('+source.mode+')';}).join(', ')+'. Free catalogs rotate; this opens the listed provider page, so confirm the title is currently available.';}
     else if(item.providers&&item.providers.length){detailCopy+='\n\nPreviously listed providers are not being used as free sources. Check only the free catalogs linked in Animēshon.';}
     else if(item.type==='Anime'){detailCopy+='\n\nNo title-specific free episode link is verified yet. Use the free-source finder or an authorized playlist to check viewing options.';}
-    $('detail-description').textContent=detailCopy;
+    if(item.type==='Anime')detailCopy+='\\n\\nAUDIO & SUBTITLES: English dub and English subtitle availability is provider-dependent and is not assumed unless confirmed by the source.';\n    $('detail-description').textContent=detailCopy;
     var tags=$('detail-tags');tags.innerHTML='';[String(item.year||'—'),item.rating||'UNRATED'].concat(item.genres||[]).forEach(function(tag){var s=document.createElement('span');s.textContent=String(tag).toUpperCase();tags.appendChild(s);});
     $('detail-watch').textContent=item.streamUrl||sessionStreams[item.id]?'PLAY IN Animēshon':item.animeNexusUrl?'OPEN ANIME NEXUS ↗':item.flixerUrl?'OPEN FLIXER ↗':'VIEW EPISODES ↓';
     $('detail-watch').disabled=false;
@@ -1017,6 +1023,44 @@
     }
     Promise.all([worker(),worker(),worker(),worker()]);
   }
+  var expandedCatalogLoaded=false,expandedCatalogLoading=false;
+  function loadExpandedAnimeCatalog(){
+    if(expandedCatalogLoaded||expandedCatalogLoading)return;
+    expandedCatalogLoading=true;
+    var query='query { Page(page: 1, perPage: 50) { media(type: ANIME, isAdult: false, sort: POPULARITY_DESC) { id title { romaji english } description(asHtml: false) startDate { year } genres episodes format averageScore popularity coverImage { extraLarge large } bannerImage } } }';
+    fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:query})})
+      .then(function(response){if(!response.ok)throw new Error('Catalog request failed');return response.json();})
+      .then(function(payload){
+        var rows=payload&&payload.data&&payload.data.Page&&payload.data.Page.media||[];
+        var existing=Object.create(null);
+        catalog.concat(expandedAnimeCatalog).forEach(function(item){existing[String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'')]=true;});
+        rows.forEach(function(media){
+          var title=media.title&&(media.title.english||media.title.romaji)||'';
+          var key=String(title).toLowerCase().replace(/[^a-z0-9]/g,'');
+          if(!title||existing[key])return;
+          existing[key]=true;
+          var description=String(media.description||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+          var episodes=Number(media.episodes)||0;
+          expandedAnimeCatalog.push({
+            id:'anilist-'+media.id,title:title.toUpperCase(),type:'Anime',
+            year:media.startDate&&media.startDate.year||null,
+            genres:Array.isArray(media.genres)?media.genres:[],
+            rating:media.averageScore?'AVG '+media.averageScore+'/100':'UNRATED',
+            description:description||'Anime catalog entry. Viewing availability depends on the provider.',
+            poster:media.coverImage&&(media.coverImage.extraLarge||media.coverImage.large)||'',
+            banner:media.bannerImage||'',popularity:Number(media.popularity)||0,
+            anilistId:media.id,jikanMetadata:true,episodeCount:episodes,
+            seasons:episodes?[{name:'Episode guide · '+episodes+' episodes',episodes:Array.from({length:Math.min(episodes,300)},function(_,i){return 'Episode '+(i+1);})}]:[],
+            audioSubtitleNote:'English dub and subtitle availability varies by title and provider.'
+          });
+        });
+        expandedCatalogLoaded=true;expandedCatalogLoading=false;
+        renderAll();
+        if(activeDetail&&String(activeDetail.id).indexOf('anilist-')===0)renderDetailSeasons(activeDetail);
+        if(activeView==='discover')applyDiscoverFilters();
+      })
+      .catch(function(){expandedCatalogLoading=false;notify('The live anime catalog could not load. Your saved catalog is still available.');});
+  }
   function parseXmltvDate(value){
     var m=String(value||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/);
     if(!m)return new Date(value);
@@ -1482,5 +1526,5 @@
   window.addEventListener('beforeunload',flushPlaybackOnExit);
   function applyPreferences(){document.body.classList.toggle('reduce-motion',!!state.preferences.reduceMotion);document.body.classList.toggle('large-controls',!!state.preferences.largeControls);}
   function renderInit(){restorePlaylistLibrary();renderAll();renderChannels();renderSourceManager();setView('home');}
-  applyPreferences();renderInit();loadCatalogArtwork();
+  applyPreferences();renderInit();loadCatalogArtwork();loadExpandedAnimeCatalog();
 })();
