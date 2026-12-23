@@ -62,7 +62,7 @@ def get_sitemap_urls():
 
 def ani_titles():
     titles = {}
-    query = """query ($page:Int) { Page(page:$page, perPage:50) { media(type:ANIME, isAdult:false, sort:POPULARITY_DESC) { id title { english romaji native } description(asHtml:false) startDate { year } genres episodes format averageScore popularity coverImage { extraLarge large } bannerImage } } }"""
+    query = """query ($page:Int) { Page(page:$page, perPage:50) { media(type:ANIME, isAdult:false, sort:POPULARITY_DESC) { id title { english romaji native } synonyms description(asHtml:false) startDate { year } genres episodes format averageScore popularity coverImage { extraLarge large } bannerImage } } }"""
     for page in range(1, 11):
         body = json.dumps({"query": query, "variables": {"page": page}}).encode()
         req = urllib.request.Request("https://graphql.anilist.co", data=body, headers={"User-Agent": UA, "Content-Type": "application/json", "Accept": "application/json"})
@@ -71,7 +71,7 @@ def ani_titles():
                 payload = json.loads(response.read().decode("utf-8"))
             for media in payload.get("data", {}).get("Page", {}).get("media", []):
                 t = media.get("title") or {}
-                names = [t.get("english"), t.get("romaji"), t.get("native")]
+                names = [t.get("english"), t.get("romaji"), t.get("native"), *(media.get("synonyms") or [])]
                 for name in names:
                     key = norm(name)
                     if key:
