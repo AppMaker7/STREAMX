@@ -47,26 +47,21 @@
 
     <section class="view active" id="home-view" aria-labelledby="page-title">
       <div class="hero" id="home-hero">
-        <img class="hero-image" id="hero-image" src="https://a.storyblok.com/f/178900/1000x1500/31344fd68a/b593a8fac4e43ff71bda4102cfa4ea6b1599175943_main.png/m/filters%3Aquality%2895%29format%28webp%29" alt="Jujutsu Kaisen artwork" fetchpriority="high">
+        <img class="hero-image" id="hero-image" src="" alt="Featured title artwork" fetchpriority="high">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-          <div class="hero-meta"><span class="live-dot"></span><span>FEATURED</span><span class="meta-divider"></span><span id="hero-kind">SERIES</span></div>
-          <h2 id="hero-title">JUJUTSU KAISEN</h2>
-          <p id="hero-description">Discover your next favorite and build your personal watchlist.</p>
+          <div class="hero-meta"><span class="live-dot"></span><span>FEATURED ON CINEMATIC</span><span class="meta-divider"></span><span id="hero-kind">SERIES</span></div>
+          <h2 id="hero-title">CINEMATIC</h2>
+          <p id="hero-description">Find your next favorite.</p>
           <div class="hero-buttons"><button class="btn btn-light" id="hero-details">VIEW TITLE <span>↗</span></button><button class="btn btn-ghost" id="hero-add">＋ MY LIST</button></div>
         </div>
-        <div class="hero-index"><span>FEATURED</span><b>01</b><i></i><small>04</small></div>
+        <div class="hero-index"><span>YOUR NEXT WATCH</span><b>01</b><i></i><small>04</small></div>
       </div>
-
-      <section class="content-section">
-        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue watching</h2></div><button class="text-button" data-view="mylist">VIEW MY LIST ↗</button></div>
-        <div class="continue-row" id="continue-row"><div class="empty-state compact"><span class="empty-symbol">▶</span><b>Nothing here yet</b><small>Play something from an authorized source and your progress will appear here.</small></div></div>
-      </section>
-      <section class="content-section">
-        <div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2></div><button class="text-button" data-view="mylist">VIEW ALL ↗</button></div>
-        <div class="poster-row" id="home-my-list-row"></div>
-      </section>
-
+      <section class="content-section home-catalog-row"><div class="section-heading"><div><span class="eyebrow">THE BIGGEST FILMS</span><h2>Popular Movies</h2></div><button class="text-button" data-view="movies">EXPLORE MOVIES ↗</button></div><div class="poster-row" id="home-popular-movies"></div></section>
+      <section class="content-section home-catalog-row"><div class="section-heading"><div><span class="eyebrow">BINGE-WORTHY SERIES</span><h2>Popular TV Shows</h2></div><button class="text-button" data-view="series">EXPLORE SERIES ↗</button></div><div class="poster-row" id="home-popular-series"></div></section>
+      <section class="content-section home-catalog-row"><div class="section-heading"><div><span class="eyebrow">ANIMATION SPOTLIGHT</span><h2>Popular Anime</h2></div><button class="text-button" data-view="anime">EXPLORE ANIME ↗</button></div><div class="poster-row" id="home-popular-anime"></div></section>
+      <section class="content-section"><div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue Watching</h2></div></div><div class="continue-row" id="continue-row"><div class="empty-state compact"><b>Nothing here yet</b><small>Your viewing progress will appear here.</small></div></div></section>
+      <section class="content-section"><div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My List</h2></div><button class="text-button" data-view="mylist">VIEW ALL ↗</button></div><div class="poster-row" id="home-my-list-row"></div></section>
     </section>
 
     <section class="view" id="movies-view">
