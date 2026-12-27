@@ -291,9 +291,8 @@
         watchMovie.style.margin = "8px 0 4px";
         watchMovie.style.minHeight = "48px";
         watchMovie.addEventListener("click", () => {
-          overlay.remove();
-          installEpisodeStyles();
-          openMoviePlayer(title, posterPath, tmdbId);
+          const params = new URLSearchParams({type:"movie",id:String(tmdbId || "")});
+          window.location.href = "./player.html?" + params.toString();
         });
         content.append(kicker,heading,meta,description,watchMovie,save);
       } else {
@@ -306,9 +305,8 @@
         episodes.textContent = "BROWSE EPISODES";
         episodes.style.marginTop = "12px";
         episodes.addEventListener("click", () => {
-          overlay.remove();
-          installEpisodeStyles();
-          openEpisodeBrowser(title, posterPath, tmdbId, seasons);
+          const params = new URLSearchParams({type:type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
+          window.location.href = "./player.html?" + params.toString();
         });
         content.appendChild(episodes);
       }
