@@ -1,0 +1,48 @@
+/* CINEMATIC authorized-source resolver.
+   Add streamUrl / streamUrls to catalog entries only for media you own,
+   have permission to distribute, or are authorized to embed. */
+(function (root) {
+  "use strict";
+  const STREAM_BASE_URL = ""; // Example: https://media.example.com
+
+  function safeUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+      const url = new URL(value, window.location.href);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+      return url.href;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function resolveStreamUrl(item, options) {
+    const settings = options || {};
+    const season = Number(settings.season || 1);
+    const episode = Number(settings.episode || 1);
+    if (!item) return null;
+
+    const episodic = item.streamUrls;
+    if (episodic && typeof episodic === "object") {
+      const key = season + ":" + episode;
+      const mapped = safeUrl(episodic[key] || (episodic[season] && episodic[season][episode]));
+      if (mapped) return mapped;
+    }
+
+    const direct = safeUrl(item.streamUrl);
+    if (direct) return direct;
+
+    if (STREAM_BASE_URL) {
+      const base = STREAM_BASE_URL.replace(/\/+$/, "");
+      const id = encodeURIComponent(String(item.id || ""));
+      if (!id) return null;
+      const path = item.type === "movie"
+        ? "/movies/" + id
+        : "/shows/" + id + "/s" + season + "/e" + episode;
+      return safeUrl(base + path);
+    }
+    return null;
+  }
+
+  root.CinematicSources = Object.freeze({ resolveStreamUrl });
+})(window);
