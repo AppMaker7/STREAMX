@@ -19,26 +19,32 @@
     let marvelPostersPromise;
     function loadMarvelPosters() {
       if (marvelPostersPromise) return marvelPostersPromise;
-    const titles = marvelMovies.map(movie => posterPages[movie[0]] || movie[0]);
-      const url = "https://en.wikipedia.org/w/api.php?action=query&titles=" +
-        encodeURIComponent(titles.join("|")) +
-        "&prop=pageimages&format=json&pithumbsize=500&origin=*";
-      marvelPostersPromise = fetch(url).then(response => {
-        if (!response.ok) throw new Error("Poster request failed");
-        return response.json();
-      }).then(payload => {
+      marvelPostersPromise = (async () => {
+        const entries = Object.entries(posterPages);
         const map = {};
-        Object.values(payload.query?.pages || {}).forEach(page => {
-          if (page.thumbnail?.source) map[page.title.toLowerCase()] = page.thumbnail.source;
+        const summaryUrl = title =>
+          "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+          encodeURIComponent(title.replaceAll(" ", "_"));
+        let cursor = 0;
+        const workers = Array.from({length: 6}, async () => {
+          while (cursor < entries.length) {
+            const [movieTitle, wikiTitle] = entries[cursor++];
+            try {
+              const response = await fetch(summaryUrl(wikiTitle), {
+                headers: {"Accept": "application/json"}
+              });
+              if (!response.ok) continue;
+              const page = await response.json();
+              const image = page.originalimage?.source || page.thumbnail?.source;
+              if (image) map[movieTitle.toLowerCase()] = image;
+            } catch (error) {
+              console.warn("CINEMATIC: poster unavailable for " + movieTitle, error);
+            }
+          }
         });
-        (payload.query?.normalized || []).forEach(entry => {
-          if (map[entry.to.toLowerCase()]) map[entry.from.toLowerCase()] = map[entry.to.toLowerCase()];
-        });
-        (payload.query?.redirects || []).forEach(entry => {
-          if (map[entry.to.toLowerCase()]) map[entry.from.toLowerCase()] = map[entry.to.toLowerCase()];
-        });
+        await Promise.all(workers);
         return map;
-      }).catch(error => {
+      })().catch(error => {
         console.warn("CINEMATIC: poster artwork could not be loaded.", error);
         return {};
       });
@@ -96,7 +102,7 @@
         section.querySelectorAll(".marvel-card").forEach((card,index) => {
           const title = marvelMovies[index][0];
           const image = card.querySelector("img");
-          const src = posters[(posterPages[title] || title).toLowerCase()];
+          const src = posters[title.toLowerCase()];
           if (src && image && image.isConnected) image.src = src;
           else if (image && image.isConnected) {
             image.remove();
