@@ -18,7 +18,8 @@
     let marvelPostersPromise;
     function loadMarvelPosters() {
       if (marvelPostersPromise) return marvelPostersPromise;
-      const titles = marvelMovies.map(movie => movie[0]);
+      const posterPages = {"Iron Man":"Iron Man (2008 film)","The Incredible Hulk":"The Incredible Hulk (film)","Iron Man 2":"Iron Man 2","Thor":"Thor (film)","Captain America: The First Avenger":"Captain America: The First Avenger","The Avengers":"The Avengers (2012 film)","Iron Man 3":"Iron Man 3","Thor: The Dark World":"Thor: The Dark World","Captain America: The Winter Soldier":"Captain America: The Winter Soldier","Guardians of the Galaxy":"Guardians of the Galaxy (film)","Avengers: Age of Ultron":"Avengers: Age of Ultron","Ant-Man":"Ant-Man (film)","Captain America: Civil War":"Captain America: Civil War","Doctor Strange":"Doctor Strange (2016 film)","Guardians of the Galaxy Vol. 2":"Guardians of the Galaxy Vol. 2","Spider-Man: Homecoming":"Spider-Man: Homecoming","Thor: Ragnarok":"Thor: Ragnarok","Black Panther":"Black Panther (film)","Avengers: Infinity War":"Avengers: Infinity War","Ant-Man and the Wasp":"Ant-Man and the Wasp","Captain Marvel":"Captain Marvel (film)","Avengers: Endgame":"Avengers: Endgame","Spider-Man: Far From Home":"Spider-Man: Far From Home","Black Widow":"Black Widow (2021 film)","Shang-Chi and the Legend of the Ten Rings":"Shang-Chi and the Legend of the Ten Rings (film)","Eternals":"Eternals (film)","Spider-Man: No Way Home":"Spider-Man: No Way Home","Doctor Strange in the Multiverse of Madness":"Doctor Strange in the Multiverse of Madness","Thor: Love and Thunder":"Thor: Love and Thunder","Black Panther: Wakanda Forever":"Black Panther: Wakanda Forever","Ant-Man and the Wasp: Quantumania":"Ant-Man and the Wasp: Quantumania","Guardians of the Galaxy Vol. 3":"Guardians of the Galaxy Vol. 3","The Marvels":"The Marvels (film)","Deadpool & Wolverine":"Deadpool & Wolverine","Captain America: Brave New World":"Captain America: Brave New World","Thunderbolts*":"Thunderbolts* (film)","The Fantastic Four: First Steps":"The Fantastic Four: First Steps","Spider-Man: Brand New Day":"Spider-Man: Brand New Day","Avengers: Doomsday":"Avengers: Doomsday"};
+    const titles = marvelMovies.map(movie => posterPages[movie[0]] || movie[0]);
       const url = "https://en.wikipedia.org/w/api.php?action=query&titles=" +
         encodeURIComponent(titles.join("|")) +
         "&prop=pageimages&format=json&pithumbsize=500&origin=*";
@@ -29,6 +30,12 @@
         const map = {};
         Object.values(payload.query?.pages || {}).forEach(page => {
           if (page.thumbnail?.source) map[page.title.toLowerCase()] = page.thumbnail.source;
+        });
+        (payload.query?.normalized || []).forEach(entry => {
+          if (map[entry.to.toLowerCase()]) map[entry.from.toLowerCase()] = map[entry.to.toLowerCase()];
+        });
+        (payload.query?.redirects || []).forEach(entry => {
+          if (map[entry.to.toLowerCase()]) map[entry.from.toLowerCase()] = map[entry.to.toLowerCase()];
         });
         return map;
       }).catch(error => {
@@ -89,7 +96,7 @@
         section.querySelectorAll(".marvel-card").forEach((card,index) => {
           const title = marvelMovies[index][0];
           const image = card.querySelector("img");
-          const src = posters[title.toLowerCase()];
+          const src = posters[(posterPages[title] || title).toLowerCase()];
           if (src && image && image.isConnected) image.src = src;
           else if (image && image.isConnected) {
             image.remove();
