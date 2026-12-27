@@ -14,6 +14,93 @@
 
     const catalogs = {"movies":{"title":"Movies","description":"Big stories. All in one place.","filters":["All","Action","Adventure","Drama","Sci-Fi","Animation"],"items":[["Dune: Part Two","2024","Sci-Fi","Epic science fiction","linear-gradient(145deg,#d2a36b,#42352d 58%,#11151e)"],["Spider-Man: Across the Spider-Verse","2023","Animation","Animated adventure","linear-gradient(145deg,#e65b4c,#402c66 60%,#11121d)"],["Oppenheimer","2023","Drama","Historical drama","linear-gradient(145deg,#d68a45,#482a24 58%,#11121a)"],["Interstellar","2014","Sci-Fi","Science fiction","linear-gradient(145deg,#8d9eae,#29394c 58%,#090d16)"],["The Batman","2022","Action","Superhero crime thriller","linear-gradient(145deg,#a23c35,#25202a 58%,#08090d)"],["Godzilla Minus One","2023","Action","Monster action drama","linear-gradient(145deg,#8794a0,#34414b 58%,#090b10)"],["Top Gun: Maverick","2022","Action","Action drama","linear-gradient(145deg,#9a8870,#34404b 58%,#0a0d12)"],["The Super Mario Bros. Movie","2023","Adventure","Animated adventure","linear-gradient(145deg,#68b7d5,#4c6c49 58%,#10141a)"],["John Wick: Chapter 4","2023","Action","Action thriller","linear-gradient(145deg,#8b5c74,#292b45 58%,#08090d)"],["Inside Out 2","2024","Animation","Animated family film","linear-gradient(145deg,#e9a5a0,#6d72ad 58%,#17172a)"],["The Lord of the Rings: The Fellowship of the Ring","2001","Adventure","Fantasy adventure","linear-gradient(145deg,#9b9662,#3c4938 58%,#10130e)"],["Everything Everywhere All at Once","2022","Sci-Fi","Sci-fi adventure","linear-gradient(145deg,#b77db9,#4c456f 58%,#11111b)"]]},"series":{"title":"TV Shows","description":"Your next series starts here.","filters":["All","Drama","Sci-Fi","Fantasy","Crime","Animation"],"items":[["Stranger Things","2016–","Sci-Fi","Mystery and science fiction","linear-gradient(145deg,#a34b36,#34233a 58%,#09090e)"],["Breaking Bad","2008–2013","Crime","Crime drama","linear-gradient(145deg,#b9a16c,#4a5137 58%,#11130f)"],["The Last of Us","2023–","Drama","Post-apocalyptic drama","linear-gradient(145deg,#81906b,#374438 58%,#10140f)"],["Arcane","2021–","Animation","Animated fantasy drama","linear-gradient(145deg,#bd7c9c,#42446b 58%,#11121c)"],["Wednesday","2022–","Fantasy","Supernatural mystery","linear-gradient(145deg,#8b83a3,#343344 58%,#0d0d13)"],["Fallout","2024–","Sci-Fi","Post-apocalyptic adventure","linear-gradient(145deg,#c49b5e,#666044 58%,#17170f)"],["One Piece","2023–","Adventure","Live-action adventure","linear-gradient(145deg,#6e9ca7,#3e5a68 58%,#10161b)"],["The Boys","2019–","Drama","Superhero satire","linear-gradient(145deg,#bd5749,#3d2b37 58%,#100d12)"],["House of the Dragon","2022–","Fantasy","Fantasy drama","linear-gradient(145deg,#b66e4b,#49323a 58%,#0e0d12)"],["Severance","2022–","Sci-Fi","Mystery thriller","linear-gradient(145deg,#9eb4b1,#44565c 58%,#101518)"],["Squid Game","2021–","Drama","Survival thriller","linear-gradient(145deg,#cf777e,#594052 58%,#141018)"],["Loki","2021–2023","Sci-Fi","Superhero fantasy","linear-gradient(145deg,#9ca56c,#465444 58%,#10150f)"]]},"anime":{"title":"Anime","description":"Explore series and films from the world of anime.","filters":["All","Action","Adventure","Fantasy","Drama","Sci-Fi"],"items":[["Solo Leveling","2024–","Action","Fantasy action","linear-gradient(145deg,#647da6,#252e4d 58%,#090b13)"],["Jujutsu Kaisen","2020–","Action","Supernatural action","linear-gradient(145deg,#9b7db5,#3b3156 58%,#100d18)"],["Demon Slayer","2019–","Action","Fantasy adventure","linear-gradient(145deg,#b85f4c,#3b5262 58%,#0e1118)"],["One Piece","1999–","Adventure","Pirate adventure","linear-gradient(145deg,#5d9bb1,#34566c 58%,#0c1119)"],["Naruto Shippuden","2007–2017","Adventure","Ninja adventure","linear-gradient(145deg,#d78c4c,#67402d 58%,#15100e)"],["Attack on Titan","2013–2023","Drama","Dark fantasy drama","linear-gradient(145deg,#a58b70,#4a4944 58%,#101112)"],["Frieren: Beyond Journey's End","2023–","Fantasy","Fantasy adventure","linear-gradient(145deg,#a6b9b0,#536e75 58%,#11171a)"],["Chainsaw Man","2022–","Action","Dark action","linear-gradient(145deg,#c45e4e,#4b2e32 58%,#100d10)"],["My Hero Academia","2016–","Action","Superhero adventure","linear-gradient(145deg,#83a36e,#3d5948 58%,#0d130f)"],["Bleach: Thousand-Year Blood War","2022–","Action","Supernatural action","linear-gradient(145deg,#9b8cb6,#48405f 58%,#100e17)"],["Spy x Family","2022–","Comedy","Spy comedy","linear-gradient(145deg,#c8a17c,#5a514b 58%,#141311)"],["Death Note","2006–2007","Drama","Psychological thriller","linear-gradient(145deg,#9a9aa4,#393945 58%,#0c0c12)"]]}};
 
+    const marvelMovies = [["Iron Man","2008",1],["The Incredible Hulk","2008",1],["Iron Man 2","2010",1],["Thor","2011",1],["Captain America: The First Avenger","2011",1],["The Avengers","2012",1],["Iron Man 3","2013",2],["Thor: The Dark World","2013",2],["Captain America: The Winter Soldier","2014",2],["Guardians of the Galaxy","2014",2],["Avengers: Age of Ultron","2015",2],["Ant-Man","2015",2],["Captain America: Civil War","2016",3],["Doctor Strange","2016",3],["Guardians of the Galaxy Vol. 2","2017",3],["Spider-Man: Homecoming","2017",3],["Thor: Ragnarok","2017",3],["Black Panther","2018",3],["Avengers: Infinity War","2018",3],["Ant-Man and the Wasp","2018",3],["Captain Marvel","2019",3],["Avengers: Endgame","2019",3],["Spider-Man: Far From Home","2019",3],["Black Widow","2021",4],["Shang-Chi and the Legend of the Ten Rings","2021",4],["Eternals","2021",4],["Spider-Man: No Way Home","2021",4],["Doctor Strange in the Multiverse of Madness","2022",4],["Thor: Love and Thunder","2022",4],["Black Panther: Wakanda Forever","2022",4],["Ant-Man and the Wasp: Quantumania","2023",5],["Guardians of the Galaxy Vol. 3","2023",5],["The Marvels","2023",5],["Deadpool & Wolverine","2024",5],["Captain America: Brave New World","2025",5],["Thunderbolts*","2025",5],["The Fantastic Four: First Steps","2025",6],["Spider-Man: Brand New Day","2026",6],["Avengers: Doomsday","2026",6]];
+    let marvelPostersPromise;
+    function loadMarvelPosters() {
+      if (marvelPostersPromise) return marvelPostersPromise;
+      const titles = marvelMovies.map(movie => movie[0]);
+      const url = "https://en.wikipedia.org/w/api.php?action=query&titles=" +
+        encodeURIComponent(titles.join("|")) +
+        "&prop=pageimages&format=json&pithumbsize=500&origin=*";
+      marvelPostersPromise = fetch(url).then(response => {
+        if (!response.ok) throw new Error("Poster request failed");
+        return response.json();
+      }).then(payload => {
+        const map = {};
+        Object.values(payload.query?.pages || {}).forEach(page => {
+          if (page.thumbnail?.source) map[page.title.toLowerCase()] = page.thumbnail.source;
+        });
+        return map;
+      }).catch(error => {
+        console.warn("CINEMATIC: poster artwork could not be loaded.", error);
+        return {};
+      });
+      return marvelPostersPromise;
+    }
+    function renderMarvelCollection() {
+      const section = document.createElement("section");
+      section.className = "marvel-collection";
+      const heading = document.createElement("div");
+      heading.className = "marvel-heading";
+      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL CINEMATIC UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
+      const track = document.createElement("div");
+      track.className = "marvel-track";
+      let lastPhase = 0;
+      marvelMovies.forEach((movie, index) => {
+        const [title, year, phase] = movie;
+        if (phase !== lastPhase) {
+          const divider = document.createElement("div");
+          divider.className = "marvel-phase";
+          divider.innerHTML = '<span>PHASE</span><strong>' + phase + '</strong>';
+          track.appendChild(divider);
+          lastPhase = phase;
+        }
+        const card = document.createElement("article");
+        card.className = "marvel-card";
+        const poster = document.createElement("div");
+        poster.className = "marvel-poster";
+        poster.style.background = "linear-gradient(145deg,#4a3b30,#171923 65%,#090a0e)";
+        const img = document.createElement("img");
+        img.alt = title + " official poster";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = "marvel-poster-image";
+        const fallback = document.createElement("div");
+        fallback.className = "marvel-poster-fallback";
+        fallback.textContent = title;
+        img.addEventListener("error", () => { img.remove(); poster.appendChild(fallback); }, {once:true});
+        poster.appendChild(img);
+        const meta = document.createElement("div");
+        meta.className = "marvel-card-meta";
+        const number = document.createElement("span");
+        number.className = "marvel-number";
+        number.textContent = String(index + 1).padStart(2,"0");
+        const name = document.createElement("h3");
+        name.textContent = title;
+        const date = document.createElement("p");
+        date.textContent = year;
+        meta.append(number,name,date);
+        card.append(poster,meta);
+        track.appendChild(card);
+      });
+      section.append(heading,track);
+      grid.appendChild(section);
+      loadMarvelPosters().then(posters => {
+        section.querySelectorAll(".marvel-card").forEach((card,index) => {
+          const title = marvelMovies[index][0];
+          const image = card.querySelector("img");
+          const src = posters[title.toLowerCase()];
+          if (src && image && image.isConnected) image.src = src;
+          else if (image && image.isConnected) {
+            image.remove();
+            const fallback = document.createElement("div");
+            fallback.className = "marvel-poster-fallback";
+            fallback.textContent = title;
+            card.querySelector(".marvel-poster").appendChild(fallback);
+          }
+        });
+      });
+    }
     let activeView = "home";
     let activeFilter = "All";
     let activeQuery = "";
@@ -29,11 +116,12 @@
       });
     }
     function renderCards() {
+      grid.replaceChildren();
+      if (activeView === "movies") renderMarvelCollection();
       const results = catalogs[activeView].items.filter(item =>
         (activeFilter === "All" || item[2] === activeFilter) &&
         (item[0] + " " + item[2] + " " + item[3]).toLowerCase().includes(activeQuery)
       );
-      grid.replaceChildren();
       if (!results.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
