@@ -232,6 +232,65 @@
         filters.appendChild(button);
       });
     }
+    function openTitleDetails(item, type) {
+      const [title, year, genre, overview, art, wikiTitle, posterPath] = item;
+      document.querySelector(".title-detail-overlay")?.remove();
+      const overlay = document.createElement("div");
+      overlay.className = "title-detail-overlay";
+      const panel = document.createElement("section");
+      panel.className = "title-detail-panel";
+      const poster = document.createElement("div");
+      poster.className = "title-detail-poster";
+      if (posterPath) poster.style.backgroundImage = "url(https://image.tmdb.org/t/p/w780" + posterPath + ")";
+      else poster.style.background = art;
+      const content = document.createElement("div");
+      content.className = "title-detail-content";
+      const close = document.createElement("button");
+      close.className = "detail-close";
+      close.type = "button";
+      close.textContent = "×";
+      close.setAttribute("aria-label","Close details");
+      close.addEventListener("click", () => overlay.remove());
+      const kicker = document.createElement("p");
+      kicker.className = "section-kicker";
+      kicker.textContent = type === "movies" ? "CINEMATIC FILM" : type === "anime" ? "CINEMATIC ANIME" : "CINEMATIC SERIES";
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      const meta = document.createElement("p");
+      meta.className = "detail-meta";
+      meta.textContent = [year,genre].filter(Boolean).join("  •  ");
+      const description = document.createElement("p");
+      description.className = "detail-overview";
+      description.textContent = overview || "No overview is available for this title yet.";
+      const save = document.createElement("button");
+      save.className = "primary-button detail-save";
+      save.type = "button";
+      const saved = () => {
+        try { return JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); }
+        catch { return []; }
+      };
+      const updateSaveLabel = () => {
+        save.textContent = saved().some(entry => entry.title === title && entry.type === type) ? "✓  IN MY LIST" : "+  ADD TO MY LIST";
+      };
+      updateSaveLabel();
+      save.addEventListener("click", () => {
+        const list = saved();
+        const index = list.findIndex(entry => entry.title === title && entry.type === type);
+        if (index >= 0) list.splice(index,1);
+        else list.push({title,year,genre,overview,art,posterPath,type});
+        localStorage.setItem("cinematic-my-list",JSON.stringify(list));
+        updateSaveLabel();
+      });
+      content.append(kicker,heading,meta,description,save);
+      panel.append(poster,content,close);
+      overlay.appendChild(panel);
+      overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+      document.addEventListener("keydown", function closeOnEscape(event) {
+        if (event.key === "Escape") { overlay.remove(); document.removeEventListener("keydown",closeOnEscape); }
+      });
+      document.body.appendChild(overlay);
+    }
+
     function renderCards() {
       grid.replaceChildren();
       if (activeView === "movies") renderMarvelCollection();
@@ -279,6 +338,11 @@
         info.textContent = year + " • " + genre;
         meta.append(name, info);
         card.append(poster, meta);
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-label","View details for " + title);
+        card.addEventListener("click", () => openTitleDetails(item, activeView));
+        card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openTitleDetails(item, activeView); } });
         grid.appendChild(card);
       });
       if (activeView === "movies") {
@@ -314,9 +378,38 @@
         renderCards();
       } else if (view === "my-list" || view === "history") {
         pageTitle.textContent = view === "my-list" ? "My List" : "Continue Watching";
-        pageDescription.textContent = view === "my-list" ? "Titles you save will appear here." : "Your recently watched titles will appear here.";
+        pageDescription.textContent = view === "my-list" ? "Your saved movies and shows." : "Your recently watched titles will appear here.";
         filters.replaceChildren();
-        grid.innerHTML = '<div class="empty-state"><span class="empty-mark">C</span><h2>Nothing here yet</h2><p>This space will fill up as you use CINEMATIC.</p></div>';
+        grid.replaceChildren();
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); } catch {}
+        if (view === "my-list" && saved.length) {
+          saved.forEach(entry => {
+            const item = [entry.title,entry.year,entry.genre,entry.overview,entry.art,"",entry.posterPath];
+            const card = document.createElement("article");
+            card.className = "library-card";
+            const poster = document.createElement("div");
+            poster.className = "library-poster";
+            if (entry.posterPath) {
+              const img = document.createElement("img");
+              img.className = "catalog-poster-image";
+              img.src = "https://image.tmdb.org/t/p/w500" + entry.posterPath;
+              img.alt = entry.title + " poster";
+              poster.appendChild(img);
+            }
+            const name = document.createElement("strong");
+            name.textContent = entry.title;
+            poster.appendChild(name);
+            const meta = document.createElement("div");
+            meta.className = "library-card-meta";
+            meta.textContent = [entry.year,entry.genre].filter(Boolean).join(" • ");
+            card.append(poster,meta);
+            card.addEventListener("click",() => openTitleDetails(item,entry.type));
+            grid.appendChild(card);
+          });
+        } else {
+          grid.innerHTML = '<div class="empty-state"><span class="empty-mark">C</span><h2>' + (view === "my-list" ? "Your list is empty" : "Nothing here yet") + '</h2><p>' + (view === "my-list" ? "Save titles with the Add to My List button." : "Your recently watched titles will appear here.") + '</p></div>';
+        }
       } else {
         return showView("home");
       }
