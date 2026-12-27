@@ -658,13 +658,18 @@
     $('results-count').textContent=items.length+(items.length===1?' title':' titles');
     fillGrid('discover-grid',items);
   }
-  function renderAnime(){
-    var genres={};allItems().filter(function(x){return x.type==='Anime';}).forEach(function(x){(x.genres||[]).forEach(function(g){genres[g]=true;});});
-    var chips=$('anime-chips');chips.innerHTML='';var all=document.createElement('button');all.className='chip selected';all.dataset.genre='all';all.textContent='ALL ANIME';chips.appendChild(all);
-    Object.keys(genres).sort().forEach(function(g){var b=document.createElement('button');b.className='chip';b.dataset.genre=g;b.textContent=g.toUpperCase();chips.appendChild(b);});
-    fillGrid('anime-grid',allItems().filter(function(x){return x.type==='Anime';}));
+  function renderGenreSection(type,chipId,gridId,label){
+    var items=allItems().filter(function(x){return x.type===type;}),genres={};
+    items.forEach(function(x){(x.genres||[]).forEach(function(g){genres[g]=true;});});
+    var chips=$(chipId);chips.innerHTML='';
+    var all=document.createElement('button');all.className='chip selected';all.dataset.genre='all';all.dataset.genreType=type;all.textContent='ALL '+label;chips.appendChild(all);
+    Object.keys(genres).sort().forEach(function(g){var b=document.createElement('button');b.className='chip';b.dataset.genre=g;b.dataset.genreType=type;b.textContent=g.toUpperCase();chips.appendChild(b);});
+    fillGrid(gridId,items);
   }
+  function renderAnime(){renderGenreSection('Anime','anime-chips','anime-grid','ANIME');}
   function renderByType(target,type){fillGrid(target,allItems().filter(function(x){return x.type===type;}));}
+  function renderMovies(){renderGenreSection('Movie','movies-chips','movies-grid','MOVIES');}
+  function renderSeries(){renderGenreSection('Series','series-chips','series-grid','TV SHOWS');}
   function openDetail(id){
     var item=getItem(id);if(!item){notify('That title is no longer in this profile.');return;}
     activeDetail=item;activeSeason=0;
@@ -1633,7 +1638,7 @@
     if(!event.target.closest('.top-actions'))hideSearchSuggestions();
     var itemButton=event.target.closest('[data-item-id]');if(itemButton){openDetail(itemButton.dataset.itemId);return;}
     var resume=event.target.closest('[data-resume-id]');if(resume){resumeHistory(resume.dataset.resumeId);return;}
-    var genre=event.target.closest('[data-genre]');if(genre){$('anime-chips').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('selected',c===genre);});var g=genre.dataset.genre;fillGrid('anime-grid',allItems().filter(function(x){return x.type==='Anime'&&(g==='all'||(x.genres||[]).indexOf(g)!==-1);}));return;}
+    var genre=event.target.closest('[data-genre]');if(genre){var type=genre.dataset.genreType||'Anime',gridId=type==='Anime'?'anime-grid':type==='Movie'?'movies-grid':'series-grid',chipsId=type==='Anime'?'anime-chips':type==='Movie'?'movies-chips':'series-chips',g=genre.dataset.genre;$(chipsId).querySelectorAll('.chip').forEach(function(c){c.classList.toggle('selected',c===genre);});fillGrid(gridId,allItems().filter(function(x){return x.type===type&&(g==='all'||(x.genres||[]).indexOf(g)!==-1);}));return;}
     var cat=event.target.closest('[data-channel-category]');if(cat){selectedChannelCategory=cat.dataset.channelCategory;renderChannels();return;}
     var collection=event.target.closest('[data-collection]');if(collection){activeCollection=collection.dataset.collection;renderMyList();return;}
     var close=event.target.closest('[data-close-modal]');if(close){closeModals();return;}
