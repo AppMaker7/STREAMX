@@ -285,7 +285,7 @@
   function loadFlixerVodCatalog(){
     if(flixerVodCatalogLoaded||flixerVodCatalogLoading)return;
     flixerVodCatalogLoading=true;
-    fetch('assets/flixer-vod-catalog.json?v=20261223-vod-catalog-2')
+    fetch('assets/flixer-vod-catalog.json?v=20261227-catalog-repair-1')
       .then(function(response){if(!response.ok)throw new Error('Flixer catalogue index unavailable');return response.json();})
       .then(function(payload){
         var rows=payload&&Array.isArray(payload.items)?payload.items:[];
@@ -308,7 +308,7 @@
   var approvedAnimeSources={};
   function allItems(){
     var seenIds=Object.create(null),seenTitles=Object.create(null);
-    return flixerCuratedCatalog.concat(expandedAnimeCatalog.filter(function(item){return Array.isArray(item.flixerEpisodeLinks)&&item.flixerEpisodeLinks.some(function(season){return Array.isArray(season)&&season.length;});}),profile().custom||[]).filter(function(item){
+    return flixerCuratedCatalog.concat(expandedAnimeCatalog,profile().custom||[]).filter(function(item){
       if(!item)return false;
       var id=String(item.id||'').toLowerCase(),title=String(item.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');
       if((id&&seenIds[id])||(title&&seenTitles[title]))return false;
@@ -545,7 +545,7 @@
     renderHomeCatalogRow('home-popular-movies','Movie');
     renderHomeCatalogRow('home-popular-series','Series');
     renderHomeCatalogRow('home-popular-anime','Anime');
-    $('list-count').textContent=profile().watchlist.length;
+    if($('list-count'))$('list-count').textContent=profile().watchlist.length;
     var savedRow=$('home-my-list-row');savedRow.innerHTML='';var savedItems=profile().watchlist.map(getItem).filter(Boolean);
     if(!savedItems.length){savedRow.innerHTML='<div class="empty-state compact"><b>Your list is empty</b><small>Save titles with the ＋ MY LIST button and they will appear here.</small></div>';}
     else savedItems.forEach(function(item){savedRow.appendChild(makePoster(item));});
