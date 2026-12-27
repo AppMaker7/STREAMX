@@ -851,3 +851,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* CINEMATIC wordmark */
 .brand-name{display:block;color:#f4c65e;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:1.4px}.brand-mark{display:grid;place-items:center;color:#111;background:#f4c65e;border:0;border-radius:10px;font:800 20px 'Space Grotesk',sans-serif;letter-spacing:0}.mobile-brand{color:#f4c65e;font:800 17px 'Space Grotesk',sans-serif;letter-spacing:1.8px}.mobile-brand span{color:inherit}.footer-brand{color:#f4c65e;font:800 15px 'Space Grotesk',sans-serif;letter-spacing:1.6px}.footer-brand span{color:inherit}
+
+/* CINEMATIC streaming-home layout */
+#home-view .hero{height:clamp(390px,43vw,570px);min-height:390px;border:0;border-radius:3px;background:#080808;margin:0 -4px 30px}
+#home-view .hero-image{object-position:center 25%;opacity:.88}
+#home-view .hero-overlay{background:linear-gradient(90deg,#080808 0%,#080808e8 24%,#08080875 52%,transparent 100%),linear-gradient(0deg,#080808 0%,transparent 48%)}
+#home-view .hero-content{left:clamp(24px,4vw,58px);bottom:clamp(34px,5vw,62px);max-width:480px}
+#home-view .hero-content h2{font-size:clamp(36px,5vw,64px);line-height:.98;text-transform:uppercase}
+#home-view .home-catalog-row{margin:27px 0 35px}
+#home-view .poster-row{gap:14px;scroll-snap-type:x proximity;padding:3px 2px 13px}
+#home-view .poster-card{flex-basis:clamp(125px,13vw,178px);border:0;border-radius:3px;background:transparent;scroll-snap-align:start}
+#home-view .poster-art{border-radius:3px;aspect-ratio:2/3}
+#home-view .poster-info{padding:8px 2px 3px}
+#home-view .poster-info b{font-size:11px}
+#home-view .poster-info small{font-size:9px}
+#home-view .section-heading h2{font-size:clamp(19px,2vw,24px)}
+@media(max-width:700px){#home-view .hero{height:440px;min-height:390px;margin:0 -12px 24px;border-radius:0}#home-view .hero-content{left:20px;right:20px;bottom:34px}#home-view .hero-content p{max-width:320px}#home-view .poster-card{flex-basis:132px}#home-view .content-section{margin:24px 0}}
