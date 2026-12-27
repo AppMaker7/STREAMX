@@ -284,6 +284,19 @@
         updateSaveLabel();
       });
       content.append(kicker,heading,meta,description,save);
+      if (type === "movies") {
+        const watchMovie = document.createElement("button");
+        watchMovie.className = "secondary-button";
+        watchMovie.type = "button";
+        watchMovie.textContent = "WATCH MOVIE";
+        watchMovie.style.marginTop = "12px";
+        watchMovie.addEventListener("click", () => {
+          overlay.remove();
+          installEpisodeStyles();
+          openMoviePlayer(title, posterPath, tmdbId);
+        });
+        content.appendChild(watchMovie);
+      }
       if (type === "series" || type === "anime") {
         const episodes = document.createElement("button");
         episodes.className = "secondary-button";
@@ -432,6 +445,66 @@
       document.body.appendChild(overlay);
     }
 
+    function openMoviePlayer(title, posterPath, tmdbId) {
+      document.querySelector(".episode-browser-overlay")?.remove();
+      const overlay = document.createElement("div");
+      overlay.className = "episode-browser-overlay";
+      const shell = document.createElement("section");
+      shell.className = "episode-browser";
+      const top = document.createElement("header");
+      top.className = "episode-browser-top";
+      const back = document.createElement("button");
+      back.className = "episode-back";
+      back.type = "button";
+      back.textContent = "← BACK TO DETAILS";
+      back.addEventListener("click", () => overlay.remove());
+      const brand = document.createElement("span");
+      brand.className = "episode-brand";
+      brand.textContent = "CINEMATIC";
+      top.append(back, brand);
+
+      const body = document.createElement("div");
+      body.className = "movie-player-body";
+      const player = document.createElement("div");
+      player.className = "cinematic-player movie-player-frame";
+      const frame = document.createElement("iframe");
+      frame.className = "cinematic-embed-test";
+      frame.title = title + " — Flixer movie player";
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+
+      const movieId = Number(tmdbId);
+      const empty = document.createElement("div");
+      empty.className = "player-empty";
+      const emptyTitle = document.createElement("h2");
+      const emptyText = document.createElement("p");
+      if (Number.isInteger(movieId) && movieId > 0) {
+        frame.src = "https://flixer.gd/watch/movie/" + movieId;
+        emptyTitle.textContent = "Loading " + title;
+        emptyText.textContent = "The movie player is loading.";
+      } else {
+        emptyTitle.textContent = "Movie unavailable";
+        emptyText.textContent = "This title is missing its TMDB movie ID.";
+      }
+      empty.append(emptyTitle, emptyText);
+      player.append(frame, empty);
+
+      const info = document.createElement("div");
+      info.className = "now-playing";
+      const heading = document.createElement("h1");
+      heading.textContent = title;
+      const meta = document.createElement("p");
+      meta.textContent = "FEATURE FILM";
+      info.append(heading, meta);
+      body.append(player, info);
+      shell.append(top, body);
+      overlay.append(shell);
+      overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+      document.body.appendChild(overlay);
+    }
+
     function installEpisodeStyles() {
       if (document.getElementById("cinematic-episode-styles")) return;
       const style = document.createElement("style");
@@ -443,6 +516,8 @@
       .episode-back{border:0;background:none;color:#d5c5a8;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer;padding:12px 0}
       .episode-brand{font-size:12px;font-weight:900;letter-spacing:.2em}
       .episode-browser-body{max-width:1500px;margin:0 auto;padding:34px 4vw 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+      .movie-player-body{max-width:1500px;margin:0 auto;padding:34px 4vw 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+      .movie-player-frame{width:100%}
       .cinematic-player{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#222630,#08090d 72%);border:1px solid #ffffff1b;border-radius:7px;overflow:hidden;display:grid;place-items:center}
       .cinematic-embed-test{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.cinematic-video{width:100%;height:100%;background:#000;object-fit:contain}.cinematic-video[hidden]{display:none}
       .player-empty{text-align:center;max-width:390px;padding:24px}.player-play-mark{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 20px;border:1px solid #c6a36a;border-radius:50%;color:#c6a36a;font-size:20px;padding-left:4px}
