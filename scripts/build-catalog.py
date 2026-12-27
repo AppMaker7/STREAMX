@@ -89,6 +89,23 @@ anime = collect("tv", [
     ("/discover/tv", {"with_genres": 16, "with_original_language": "ja", "sort_by": "popularity.desc"}),
 ], tv_genres, pages=8)
 
+# Add actual season numbers and episode counts for every catalogued show.
+tv_by_id = {item["id"]: item for item in series + anime}
+for index, (show_id, item) in enumerate(tv_by_id.items(), start=1):
+    details = get_json("/tv/" + str(show_id), {"language": "en-US"})
+    item["seasons"] = [
+        {
+            "season_number": season.get("season_number"),
+            "episode_count": season.get("episode_count") or 0,
+            "name": season.get("name") or ("Season " + str(season.get("season_number"))),
+        }
+        for season in details.get("seasons", [])
+        if int(season.get("season_number") or 0) > 0
+    ]
+    if index % 25 == 0:
+        print("Added season metadata for " + str(index) + "/" + str(len(tv_by_id)) + " shows.")
+    time.sleep(0.12)
+
 catalog = {
     "source": "TMDB",
     "generated_at": datetime.now(timezone.utc).isoformat(),
