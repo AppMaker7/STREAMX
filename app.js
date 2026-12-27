@@ -421,7 +421,7 @@
       .episode-brand{font-size:12px;font-weight:900;letter-spacing:.2em}
       .episode-browser-body{max-width:1500px;margin:0 auto;padding:34px 4vw 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
       .cinematic-player{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#222630,#08090d 72%);border:1px solid #ffffff1b;border-radius:7px;overflow:hidden;display:grid;place-items:center}
-      .cinematic-video{width:100%;height:100%;background:#000;object-fit:contain}.cinematic-video[hidden]{display:none}
+      .cinematic-embed-test{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.cinematic-video{width:100%;height:100%;background:#000;object-fit:contain}.cinematic-video[hidden]{display:none}
       .player-empty{text-align:center;max-width:390px;padding:24px}.player-play-mark{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 20px;border:1px solid #c6a36a;border-radius:50%;color:#c6a36a;font-size:20px;padding-left:4px}
       .player-empty h2{font-size:clamp(20px,3vw,30px);margin:0 0 10px}.player-empty p{font-size:13px;line-height:1.7;color:#aeb1bb;margin:0}
       .now-playing{padding:22px 2px}.now-playing h1{font-size:clamp(22px,3vw,34px);margin:0 0 7px;letter-spacing:-.04em}.now-playing p{color:#b5a17e;font-size:12px;margin:0}
