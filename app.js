@@ -189,7 +189,9 @@
           item.overview || "Discover more about this title.",
           "linear-gradient(145deg,#4a4b55,#171923 65%,#090a0e)",
           "",
-          item.poster || ""
+          item.poster || "",
+          item.id || null,
+          item.seasons || []
         ]);
         if (Array.isArray(data.movies) && data.movies.length) {
           catalogs.movies.items = toItems(data.movies);
@@ -233,7 +235,7 @@
       });
     }
     function openTitleDetails(item, type) {
-      const [title, year, genre, overview, art, wikiTitle, posterPath] = item;
+      const [title, year, genre, overview, art, wikiTitle, posterPath, tmdbId, seasons] = item;
       document.querySelector(".title-detail-overlay")?.remove();
       const overlay = document.createElement("div");
       overlay.className = "title-detail-overlay";
@@ -277,7 +279,7 @@
         const list = saved();
         const index = list.findIndex(entry => entry.title === title && entry.type === type);
         if (index >= 0) list.splice(index,1);
-        else list.push({title,year,genre,overview,art,posterPath,type});
+        else list.push({title,year,genre,overview,art,posterPath,type,tmdbId,seasons});
         localStorage.setItem("cinematic-my-list",JSON.stringify(list));
         updateSaveLabel();
       });
@@ -291,7 +293,7 @@
         episodes.addEventListener("click", () => {
           overlay.remove();
           installEpisodeStyles();
-          openEpisodeBrowser(title, posterPath);
+          openEpisodeBrowser(title, posterPath, tmdbId, seasons);
         });
         content.appendChild(episodes);
       }
@@ -305,7 +307,7 @@
     }
 
 
-    function openEpisodeBrowser(title, posterPath) {
+    function openEpisodeBrowser(title, posterPath, tmdbId, seasons) {
       document.querySelector(".episode-browser-overlay")?.remove();
       const overlay = document.createElement("div");
       overlay.className = "episode-browser-overlay";
@@ -331,7 +333,13 @@
       const frame = document.createElement("iframe");
       frame.className = "cinematic-embed-test";
       frame.title = title + " episode — embedded Flixer test";
-      frame.src = "https://flixer.gd/watch/tv/224377/1/1";
+      const showId = Number(tmdbId) || 224377;
+      const availableSeasons = Array.isArray(seasons) && seasons.length
+        ? seasons.filter(entry => Number(entry.season_number) > 0)
+        : [{season_number:1, episode_count:8, name:"Season 1"}];
+      const episodeUrl = (seasonNumber, episodeNumber) =>
+        "https://flixer.gd/watch/tv/" + showId + "/" + seasonNumber + "/" + episodeNumber;
+      frame.src = episodeUrl(availableSeasons[0].season_number, 1);
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";
@@ -363,10 +371,10 @@
       const season = document.createElement("select");
       season.className = "season-select";
       season.setAttribute("aria-label","Choose season");
-      [1,2,3,4].forEach(number => {
+      availableSeasons.forEach(entry => {
         const option = document.createElement("option");
-        option.value = String(number);
-        option.textContent = "Season " + number;
+        option.value = String(entry.season_number);
+        option.textContent = entry.name || ("Season " + entry.season_number);
         season.appendChild(option);
       });
       sideHeading.append(heading,season);
@@ -374,7 +382,9 @@
       list.className = "episode-list";
       const renderEpisodes = () => {
         list.replaceChildren();
-        for (let n = 1; n <= 8; n++) {
+        const seasonInfo = availableSeasons.find(entry => Number(entry.season_number) === Number(season.value));
+        const episodeCount = Math.max(0, Number(seasonInfo?.episode_count) || 0);
+        for (let n = 1; n <= episodeCount; n++) {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "episode-row" + (n === 1 ? " selected" : "");
@@ -393,11 +403,18 @@
             list.querySelectorAll(".episode-row").forEach(row => row.classList.remove("selected"));
             button.classList.add("selected");
             nowEpisode.textContent = "Season " + season.value + " · Episode " + n;
-            emptyTitle.textContent = "Episode " + n + " selected";
+            emptyTitle.textContent = "Season " + season.value + " · Episode " + n;
+            frame.src = episodeUrl(Number(season.value), n);
           });
           list.appendChild(button);
         }
-        nowEpisode.textContent = "Season " + season.value + " · Episode 1";
+        nowEpisode.textContent = episodeCount
+          ? "Season " + season.value + " · Episode 1"
+          : "No episodes listed for this season.";
+        if (episodeCount) {
+          emptyTitle.textContent = "Flixer embed";
+          frame.src = episodeUrl(Number(season.value), 1);
+        }
       };
       season.addEventListener("change",renderEpisodes);
       renderEpisodes();
@@ -531,7 +548,7 @@
         try { saved = JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); } catch {}
         if (view === "my-list" && saved.length) {
           saved.forEach(entry => {
-            const item = [entry.title,entry.year,entry.genre,entry.overview,entry.art,"",entry.posterPath];
+            const item = [entry.title,entry.year,entry.genre,entry.overview,entry.art,"",entry.posterPath,entry.tmdbId,entry.seasons || []];
             const card = document.createElement("article");
             card.className = "library-card";
             const poster = document.createElement("div");
