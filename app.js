@@ -283,19 +283,21 @@
         localStorage.setItem("cinematic-my-list",JSON.stringify(list));
         updateSaveLabel();
       });
-      content.append(kicker,heading,meta,description,save);
       if (type === "movies") {
         const watchMovie = document.createElement("button");
-        watchMovie.className = "secondary-button";
+        watchMovie.className = "primary-button";
         watchMovie.type = "button";
-        watchMovie.textContent = "WATCH MOVIE";
-        watchMovie.style.marginTop = "12px";
+        watchMovie.textContent = "▶  WATCH MOVIE";
+        watchMovie.style.margin = "8px 0 4px";
+        watchMovie.style.minHeight = "48px";
         watchMovie.addEventListener("click", () => {
           overlay.remove();
           installEpisodeStyles();
           openMoviePlayer(title, posterPath, tmdbId);
         });
-        content.appendChild(watchMovie);
+        content.append(kicker,heading,meta,description,watchMovie,save);
+      } else {
+        content.append(kicker,heading,meta,description,save);
       }
       if (type === "series" || type === "anime") {
         const episodes = document.createElement("button");
