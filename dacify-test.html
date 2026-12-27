@@ -15,7 +15,7 @@ main{max-width:1400px;margin:auto;padding:24px 4vw 48px}
 h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}
 p{color:#aeb1bb;font-size:13px;line-height:1.6}
 .screen{position:relative;width:100%;aspect-ratio:16/9;min-height:260px;background:#000;border:1px solid #ffffff25;border-radius:7px;overflow:hidden}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+iframe{position:absolute;top:0;left:0;width:100%;height:calc(100% + 140vh);transform:translateY(-140vh);border:0;background:#000}
 .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
 .note{margin-top:18px;padding:14px 16px;background:#111319;border:1px solid #ffffff18;border-radius:7px}
 @media(max-width:600px){header{padding:0 14px}main{padding:20px 14px 36px}.screen{min-height:220px}}
@@ -25,7 +25,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 <header><div class="brand">CINEMATIC</div><a href="./index.html">← BACK TO CATALOG</a></header>
 <main>
   <h1>Dacify iframe test</h1>
-  <p>Testing the supplied Dacify page inside CINEMATIC. This is a direct iframe load; no player URLs are extracted and no frame restrictions are bypassed.</p>
+  <p>Testing the supplied Dacify page inside CINEMATIC, shifted upward by about two mobile screen-heights to bring the lower player area into view. This is a direct iframe load; no player URLs are extracted and no frame restrictions are bypassed.</p>
   <div class="screen">
     <iframe
       title="Dacify movie page test"
