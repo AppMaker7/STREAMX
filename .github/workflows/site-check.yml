@@ -1,0 +1,19 @@
+name: CINEMATIC site check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check clean site shell
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          grep -q 'CINEMATIC' index.html
