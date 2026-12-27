@@ -150,7 +150,7 @@
     function loadMoviePosters() {
       if (moviePostersPromise) return moviePostersPromise;
       moviePostersPromise = (async () => {
-        const entries = catalogs.movies.items.map(item => [item[0], item[5]]);
+        const entries = catalogs.movies.items.filter(item => item[5]).map(item => [item[0], item[5]]);
         const map = {};
         let cursor = 0;
         const workers = Array.from({length: 6}, async () => {
@@ -175,6 +175,47 @@
         return {};
       });
       return moviePostersPromise;
+    }
+
+    async function loadTmdbCatalog() {
+      try {
+        const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
+        if (!response.ok) throw new Error("Catalog not generated yet");
+        const data = await response.json();
+        const toItems = items => (items || []).map(item => [
+          item.title || item.name || "Untitled",
+          item.year || "",
+          item.genre || "Other",
+          item.overview || "Discover more about this title.",
+          "linear-gradient(145deg,#4a4b55,#171923 65%,#090a0e)",
+          "",
+          item.poster || ""
+        ]);
+        if (Array.isArray(data.movies) && data.movies.length) {
+          catalogs.movies.items = toItems(data.movies);
+          catalogs.movies.filters = ["All", ...new Set(data.movies.map(item => item.genre).filter(Boolean).sort())];
+        }
+        if (Array.isArray(data.series) && data.series.length) {
+          catalogs.series.items = toItems(data.series);
+          catalogs.series.filters = ["All", ...new Set(data.series.map(item => item.genre).filter(Boolean).sort())];
+        }
+        if (Array.isArray(data.anime) && data.anime.length) {
+          catalogs.anime.items = toItems(data.anime);
+          catalogs.anime.filters = ["All", ...new Set(data.anime.map(item => item.genre).filter(Boolean).sort())];
+        }
+        if (catalogs[activeView]) {
+          renderFilters();
+          renderCards();
+        }
+        console.info("CINEMATIC: catalog loaded", {
+          movies: catalogs.movies.items.length,
+          series: catalogs.series.items.length,
+          anime: catalogs.anime.items.length,
+          generatedAt: data.generated_at || null
+        });
+      } catch (error) {
+        console.warn("CINEMATIC: using built-in catalog until the TMDB catalog is generated.", error);
+      }
     }
 
     let activeView = "home";
@@ -205,14 +246,15 @@
         grid.appendChild(empty);
         return;
       }
-      results.forEach(([title, year, genre, detail, art]) => {
+      results.forEach(item => {
+        const [title, year, genre, detail, art, wikiTitle, tmdbPoster] = item;
         const card = document.createElement("article");
         card.className = "library-card";
         const poster = document.createElement("div");
         poster.className = "library-poster";
         poster.style.background = art;
-        if (activeView === "movies") {
-          poster.dataset.movieTitle = title.toLowerCase();
+        if (tmdbPoster || activeView === "movies") {
+          if (activeView === "movies" && !tmdbPoster) poster.dataset.movieTitle = title.toLowerCase();
           const image = document.createElement("img");
           image.className = "catalog-poster-image";
           image.alt = title + " poster";
@@ -220,6 +262,7 @@
           image.decoding = "async";
           image.addEventListener("load", () => poster.classList.add("has-art"), {once:true});
           image.addEventListener("error", () => image.remove(), {once:true});
+          if (tmdbPoster) image.src = "https://image.tmdb.org/t/p/w500" + tmdbPoster;
           poster.appendChild(image);
         }
         const stamp = document.createElement("span");
@@ -299,6 +342,7 @@
     document.querySelector(".brand")?.addEventListener("click", event => { event.preventDefault(); showView("home"); });
     document.querySelector(".mobile-brand")?.addEventListener("click", () => showView("home"));
     window.cinematicShowView = showView;
+    loadTmdbCatalog();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
