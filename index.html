@@ -1,20 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="CINEMATIC — a fresh start.">
-  <title>CINEMATIC</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d"><meta name="description" content="CINEMATIC — movies, series and anime in one place.">
+<title>CINEMATIC</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
 <body>
-  <main class="start">
-    <p class="eyebrow">A NEW BEGINNING</p>
-    <h1>CINEMATIC</h1>
-    <p>The next chapter starts here.</p>
-  </main>
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar" aria-label="Main navigation">
+<a class="brand" href="#" aria-label="CINEMATIC home"><span class="brand-mark">C</span><span>CINEMATIC</span></a>
+<nav class="side-nav">
+<p class="nav-label">MENU</p>
+<button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+<button class="nav-link" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
+<button class="nav-link" data-view="series"><span class="nav-icon">▤</span><span>TV Shows</span></button>
+<button class="nav-link" data-view="anime"><span class="nav-icon">✧</span><span>Anime</span></button>
+<div class="nav-rule"></div><p class="nav-label">YOUR SPACE</p>
+<button class="nav-link" data-view="my-list"><span class="nav-icon">＋</span><span>My List</span></button>
+<button class="nav-link" data-view="history"><span class="nav-icon">◷</span><span>Continue Watching</span></button>
+</nav>
+<div class="sidebar-bottom"><span class="status-dot"></span><span>YOUR STREAMING SPACE</span></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div class="mobile-brand"><span class="brand-mark">C</span>CINEMATIC</div><div class="topbar-spacer"></div><button class="icon-button" id="search-button" aria-label="Search">⌕</button><button class="profile-button" aria-label="Profile">U</button></header>
+<section class="hero" aria-label="Featured">
+<div class="hero-art"><div class="hero-orb"></div><div class="hero-horizon"></div><span class="hero-art-label">CINEMATIC ORIGINALS</span></div>
+<div class="hero-shade"></div><div class="hero-copy"><p class="kicker"><span class="kicker-line"></span> YOUR NEXT FAVORITE</p><p class="hero-overline">THE CINEMATIC COLLECTION</p><h1>Stories worth<br><em>staying in for.</em></h1><p class="hero-description">Movies, series and anime — all in one place. Your next watch starts here.</p><div class="hero-actions"><button class="primary-button" id="explore-button"><span>▶</span> EXPLORE LIBRARY</button><button class="secondary-button" data-view="my-list">＋ MY LIST</button></div></div>
+<div class="hero-caption"><span>01</span><i></i><span>FEATURED</span></div>
+</section>
+<section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">THE BIG SCREEN</p><h2>Popular Movies</h2></div><button class="see-all" data-view="movies">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="movie-track"><article class="poster sample-poster p1"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">AFTER<br>THE LIGHT</div><small>FEATURE FILM</small></article><article class="poster sample-poster p2"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">THE<br>DEEP</div><small>FEATURE FILM</small></article><article class="poster sample-poster p3"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">RED<br>HORIZON</div><small>FEATURE FILM</small></article><article class="poster sample-poster p4"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">NIGHT<br>DRIVE</div><small>FEATURE FILM</small></article><article class="poster sample-poster p5"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">THE<br>ASCENT</div><small>FEATURE FILM</small></article></div></section>
+<section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">YOUR NEXT BINGE</p><h2>Popular TV Shows</h2></div><button class="see-all" data-view="series">VIEW ALL <span>↗</span></button></div><div class="poster-track"><article class="poster sample-poster s1"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">OUTER<br>RANGE</div><small>TELEVISION</small></article><article class="poster sample-poster s2"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">THE<br>ARCHIVE</div><small>TELEVISION</small></article><article class="poster sample-poster s3"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">SILENT<br>CITY</div><small>TELEVISION</small></article><article class="poster sample-poster s4"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">NORTH<br>STAR</div><small>TELEVISION</small></article><article class="poster sample-poster s5"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">ZERO<br>HOUR</div><small>TELEVISION</small></article></div></section>
+<section class="catalog-section last-section"><div class="section-heading"><div><p class="section-kicker">ANIMATION SPOTLIGHT</p><h2>Popular Anime</h2></div><button class="see-all" data-view="anime">VIEW ALL <span>↗</span></button></div><div class="poster-track"><article class="poster sample-poster a1"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">SKY<br>BOUND</div><small>ANIMATION</small></article><article class="poster sample-poster a2"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">EMBER</div><small>ANIMATION</small></article><article class="poster sample-poster a3"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">LAST<br>ORBIT</div><small>ANIMATION</small></article><article class="poster sample-poster a4"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">MOON<br>FALL</div><small>ANIMATION</small></article><article class="poster sample-poster a5"><span class="sample-tag">SAMPLE ART</span><div class="poster-title">WILD<br>SOUL</div><small>ANIMATION</small></article></div></section>
+<footer class="footer">CINEMATIC <span>DESIGNED FOR YOUR NEXT WATCH</span></footer>
+</main></div>
+</body></html>
