@@ -76,18 +76,20 @@ movies = collect("movie", [
     ("/movie/top_rated", {}),
     ("/movie/upcoming", {}),
     ("/movie/now_playing", {}),
-], movie_genres, pages=5)
+    ("/trending/movie/week", {}),
+], movie_genres, pages=10)
 
 series = collect("tv", [
     ("/tv/popular", {}),
     ("/tv/top_rated", {}),
     ("/tv/on_the_air", {}),
     ("/tv/airing_today", {}),
-], tv_genres, pages=5)
+    ("/trending/tv/week", {}),
+], tv_genres, pages=10)
 
 anime = collect("tv", [
     ("/discover/tv", {"with_genres": 16, "with_original_language": "ja", "sort_by": "popularity.desc"}),
-], tv_genres, pages=8)
+], tv_genres, pages=20)
 
 # Add actual season numbers and episode counts for every catalogued show.
 tv_by_id = {item["id"]: item for item in series + anime}
