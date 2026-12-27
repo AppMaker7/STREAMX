@@ -33,5 +33,6 @@ jobs:
             echo "Catalog is already up to date."
           else
             git commit -m "Refresh CINEMATIC movie and TV catalog"
+            git pull --rebase origin main
             git push
           fi
