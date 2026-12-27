@@ -37,7 +37,27 @@
 @media(max-width:760px){.library-view{padding:27px 0 40px}.library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 11px}.library-poster{height:clamp(145px,48vw,225px);padding:10px}.library-poster strong{font-size:16px}.library-card-meta h3{font-size:11px}.library-toolbar{align-items:stretch}.library-search{width:100%}}
 @media(max-width:390px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-poster{height:225px}}
 
-</style><script src="app.js?v=20261226-3" defer></script>
+
+.marvel-collection{grid-column:1/-1;min-width:0;margin:0 0 42px;padding:0 0 24px;border-bottom:1px solid #ffffff16}
+.marvel-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 17px}
+.marvel-heading h2{font-size:25px;letter-spacing:-.04em;margin:0 0 7px}
+.marvel-heading p:last-child{font-size:12px;color:#999ca6;margin:0;line-height:1.5}
+.marvel-count{font-size:9px;letter-spacing:.15em;color:#c6a36a;white-space:nowrap;padding-bottom:4px}
+.marvel-track{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 15px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#6c5737 #111}
+.marvel-phase{flex:0 0 58px;min-height:218px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-left:1px solid #c6a36a55;border-right:1px solid #c6a36a22;color:#c6a36a;scroll-snap-align:start}
+.marvel-phase span{font-size:8px;letter-spacing:.15em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.marvel-phase strong{font-family:Georgia,serif;font-size:34px;font-weight:400}
+.marvel-card{flex:0 0 142px;min-width:0;scroll-snap-align:start}
+.marvel-poster{height:207px;border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 20px #0008;background:#171923}
+.marvel-poster-image{width:100%;height:100%;object-fit:cover;display:block}
+.marvel-poster-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#f5e9d5;font-family:Georgia,serif;font-size:20px;line-height:1.1;background:radial-gradient(ellipse at 50% 30%,#a67c4c55,transparent 50%),linear-gradient(145deg,#35302b,#11131c 65%,#08090d)}
+.marvel-card-meta{display:grid;grid-template-columns:24px 1fr;column-gap:6px;padding:9px 2px 0}
+.marvel-number{grid-row:span 2;color:#c6a36a;font-size:10px;font-weight:800;padding-top:2px}
+.marvel-card-meta h3{font-size:11px;line-height:1.3;margin:0;font-weight:650}
+.marvel-card-meta p{font-size:10px;color:#858994;margin:4px 0 0}
+@media(max-width:640px){.marvel-collection{margin-bottom:30px;padding-bottom:19px}.marvel-heading h2{font-size:21px}.marvel-heading p:last-child{font-size:10px;max-width:260px}.marvel-card{flex-basis:126px}.marvel-poster{height:184px}.marvel-phase{min-height:194px;flex-basis:45px}.marvel-poster-fallback{font-size:17px}}
+
+</style><script src="app.js?v=20261226-4" defer></script>
 </head>
 <body>
 <div class="app-shell">
