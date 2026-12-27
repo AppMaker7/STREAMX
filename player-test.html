@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>CINEMATIC — Isolated Player Test</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#080808;color:#f5f5f5;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;border-bottom:1px solid #292929}
+  .brand{font-weight:800;letter-spacing:.12em;font-size:13px}
+  a{color:#fff;text-decoration:none;background:#292929;border:1px solid #444;padding:11px 14px;border-radius:8px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+  main{width:min(1100px,100%);margin:0 auto;padding:26px 18px}
+  h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}
+  p{color:#aaa;line-height:1.5}
+  .frame{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #333;border-radius:12px;overflow:hidden;margin-top:20px}
+  iframe{display:block;width:100%;height:100%;border:0;background:#000}
+  .note{font-size:12px;color:#888;margin-top:14px}
+  @media(max-width:480px){header{padding:0 12px}.brand{font-size:11px}main{padding:22px 12px}a{padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CINEMATIC / PLAYER TEST</div>
+  <a href="./index.html">Return to CINEMATIC</a>
+</header>
+<main>
+  <h1>Isolated player test</h1>
+  <p>This page uses a public sample video inside a locally hosted player page. It tests the layout, iframe boundary, playback controls, and fullscreen without connecting an unverified streaming site.</p>
+  <div class="frame">
+    <iframe
+      title="Big Buck Bunny sample video player"
+      src="./player-demo.html"
+      sandbox=""
+      allow="fullscreen; autoplay"
+      allowfullscreen
+      referrerpolicy="no-referrer">
+    </iframe>
+  </div>
+  <p class="note">No third-party player scripts, pop-ups, or top-level navigation permissions are enabled. A successful test here does not certify any other website as safe.</p>
+</main>
+</body>
+</html>
