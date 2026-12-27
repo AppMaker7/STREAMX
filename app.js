@@ -1368,7 +1368,7 @@
     state.profiles.forEach(function(p){var b=document.createElement('button');b.className='settings-profile';b.type='button';var av=document.createElement('span');av.className='avatar';av.textContent=p.avatar||p.name.charAt(0).toUpperCase();var t=document.createElement('span');t.textContent=p.name;b.appendChild(av);b.appendChild(t);b.addEventListener('click',function(){state.activeProfileId=p.id;saveState();renderAll();setView('home');notify('Switched profile.');});list.appendChild(b);});
     $('reduce-motion').checked=!!state.preferences.reduceMotion;$('large-controls').checked=!!state.preferences.largeControls;
   }
-  function renderAll(){renderProfileHeader();renderHome();renderAnime();renderByType('movies-grid','Movie');renderByType('series-grid','Series');renderMyList();renderSettings();renderCalendar();}
+  function renderAll(){renderProfileHeader();renderHome();renderAnime();renderMovies();renderSeries();renderMyList();renderSettings();renderCalendar();}
   function addCustomTitle(){
     openForm('Add anime to your library',[
       {name:'title',label:'Title',placeholder:'My saved title',required:true,maxlength:65},
