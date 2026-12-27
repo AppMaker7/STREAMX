@@ -282,6 +282,19 @@
         updateSaveLabel();
       });
       content.append(kicker,heading,meta,description,save);
+      if (type === "series" || type === "anime") {
+        const episodes = document.createElement("button");
+        episodes.className = "secondary-button";
+        episodes.type = "button";
+        episodes.textContent = "BROWSE EPISODES";
+        episodes.style.marginTop = "12px";
+        episodes.addEventListener("click", () => {
+          overlay.remove();
+          installEpisodeStyles();
+          openEpisodeBrowser(title, posterPath);
+        });
+        content.appendChild(episodes);
+      }
       panel.append(poster,content,close);
       overlay.appendChild(panel);
       overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
@@ -289,6 +302,139 @@
         if (event.key === "Escape") { overlay.remove(); document.removeEventListener("keydown",closeOnEscape); }
       });
       document.body.appendChild(overlay);
+    }
+
+
+    function openEpisodeBrowser(title, posterPath) {
+      document.querySelector(".episode-browser-overlay")?.remove();
+      const overlay = document.createElement("div");
+      overlay.className = "episode-browser-overlay";
+      const shell = document.createElement("section");
+      shell.className = "episode-browser";
+      const top = document.createElement("header");
+      top.className = "episode-browser-top";
+      const back = document.createElement("button");
+      back.className = "episode-back";
+      back.type = "button";
+      back.textContent = "← BACK TO DETAILS";
+      back.addEventListener("click", () => overlay.remove());
+      const brand = document.createElement("span");
+      brand.className = "episode-brand";
+      brand.textContent = "CINEMATIC";
+      top.append(back, brand);
+      const body = document.createElement("div");
+      body.className = "episode-browser-body";
+      const watch = document.createElement("div");
+      watch.className = "episode-watch";
+      const player = document.createElement("div");
+      player.className = "cinematic-player";
+      const video = document.createElement("video");
+      video.className = "cinematic-video";
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", title + " episode player");
+      video.hidden = true;
+      const empty = document.createElement("div");
+      empty.className = "player-empty";
+      const playMark = document.createElement("span");
+      playMark.className = "player-play-mark";
+      playMark.textContent = "▶";
+      const emptyTitle = document.createElement("h2");
+      emptyTitle.textContent = "Your episode player";
+      const emptyText = document.createElement("p");
+      emptyText.textContent = "The CINEMATIC player is ready for an authorized video source. Playback isn't connected yet.";
+      empty.append(playMark, emptyTitle, emptyText);
+      player.append(video, empty);
+      const now = document.createElement("div");
+      now.className = "now-playing";
+      const nowTitle = document.createElement("h1");
+      nowTitle.textContent = title;
+      const nowEpisode = document.createElement("p");
+      nowEpisode.textContent = "Select an episode to begin";
+      now.append(nowTitle, nowEpisode);
+      watch.append(player, now);
+      const side = document.createElement("aside");
+      side.className = "episode-list-panel";
+      const sideHeading = document.createElement("div");
+      sideHeading.className = "episode-list-heading";
+      const heading = document.createElement("h2");
+      heading.textContent = "Episodes";
+      const season = document.createElement("select");
+      season.className = "season-select";
+      season.setAttribute("aria-label","Choose season");
+      [1,2,3,4].forEach(number => {
+        const option = document.createElement("option");
+        option.value = String(number);
+        option.textContent = "Season " + number;
+        season.appendChild(option);
+      });
+      sideHeading.append(heading,season);
+      const list = document.createElement("div");
+      list.className = "episode-list";
+      const renderEpisodes = () => {
+        list.replaceChildren();
+        for (let n = 1; n <= 8; n++) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "episode-row" + (n === 1 ? " selected" : "");
+          const number = document.createElement("span");
+          number.className = "episode-number";
+          number.textContent = String(n).padStart(2,"0");
+          const details = document.createElement("span");
+          details.className = "episode-row-copy";
+          const name = document.createElement("strong");
+          name.textContent = "Episode " + n;
+          const meta = document.createElement("small");
+          meta.textContent = "Season " + season.value;
+          details.append(name,meta);
+          button.append(number,details);
+          button.addEventListener("click", () => {
+            list.querySelectorAll(".episode-row").forEach(row => row.classList.remove("selected"));
+            button.classList.add("selected");
+            nowEpisode.textContent = "Season " + season.value + " · Episode " + n;
+            emptyTitle.textContent = "Episode " + n + " selected";
+          });
+          list.appendChild(button);
+        }
+        nowEpisode.textContent = "Season " + season.value + " · Episode 1";
+      };
+      season.addEventListener("change",renderEpisodes);
+      renderEpisodes();
+      side.append(sideHeading,list);
+      body.append(watch,side);
+      shell.append(top,body);
+      overlay.append(shell);
+      overlay.addEventListener("click",event => { if (event.target === overlay) overlay.remove(); });
+      document.body.appendChild(overlay);
+    }
+
+    function installEpisodeStyles() {
+      if (document.getElementById("cinematic-episode-styles")) return;
+      const style = document.createElement("style");
+      style.id = "cinematic-episode-styles";
+      style.textContent = `
+      .episode-browser-overlay{position:fixed;z-index:1200;inset:0;background:#08090d;overflow:auto}
+      .episode-browser{min-height:100vh;color:#f6f4ef;background:radial-gradient(ellipse at 70% 0%,#25232a 0,transparent 42%),#08090d}
+      .episode-browser-top{height:66px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
+      .episode-back{border:0;background:none;color:#d5c5a8;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer;padding:12px 0}
+      .episode-brand{font-size:12px;font-weight:900;letter-spacing:.2em}
+      .episode-browser-body{max-width:1500px;margin:0 auto;padding:34px 4vw 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+      .cinematic-player{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#222630,#08090d 72%);border:1px solid #ffffff1b;border-radius:7px;overflow:hidden;display:grid;place-items:center}
+      .cinematic-video{width:100%;height:100%;background:#000;object-fit:contain}.cinematic-video[hidden]{display:none}
+      .player-empty{text-align:center;max-width:390px;padding:24px}.player-play-mark{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 20px;border:1px solid #c6a36a;border-radius:50%;color:#c6a36a;font-size:20px;padding-left:4px}
+      .player-empty h2{font-size:clamp(20px,3vw,30px);margin:0 0 10px}.player-empty p{font-size:13px;line-height:1.7;color:#aeb1bb;margin:0}
+      .now-playing{padding:22px 2px}.now-playing h1{font-size:clamp(22px,3vw,34px);margin:0 0 7px;letter-spacing:-.04em}.now-playing p{color:#b5a17e;font-size:12px;margin:0}
+      .episode-list-panel{background:#111319;border:1px solid #ffffff16;border-radius:7px;padding:19px;align-self:start}
+      .episode-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.episode-list-heading h2{font-size:19px;margin:0}
+      .season-select{background:#20232c;color:#fff;border:1px solid #ffffff25;border-radius:4px;padding:9px;font-size:11px}
+      .episode-list{display:grid;gap:7px;max-height:570px;overflow:auto}
+      .episode-row{display:flex;align-items:center;gap:13px;text-align:left;padding:13px;background:#ffffff06;border:1px solid transparent;border-radius:4px;color:#fff;cursor:pointer;min-height:58px}
+      .episode-row:hover,.episode-row.selected{background:#c6a36a16;border-color:#c6a36a88}
+      .episode-number{font-size:17px;color:#c6a36a;font-weight:700}.episode-row-copy{display:grid;gap:5px}.episode-row-copy strong{font-size:12px}.episode-row-copy small{font-size:10px;color:#9296a1}
+      @media(max-width:850px){.episode-browser-body{grid-template-columns:1fr;gap:12px;padding-top:18px}.episode-list-panel{order:2}.episode-list{max-height:310px}.episode-browser-top{height:58px}}
+      `;
+      document.head.appendChild(style);
     }
 
     function renderCards() {
