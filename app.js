@@ -530,11 +530,21 @@
     var el=$(id);if(!el)return;el.innerHTML='';items.forEach(function(item){el.appendChild(makePoster(item));});
     if(!items.length){var empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<span class="empty-symbol">⌕</span><b>No matches found</b><small>Try another title, type, or genre.</small>';el.appendChild(empty);}
   }
+  function renderHomeCatalogRow(id,type){
+    var items=allItems().filter(function(x){return x.type===type;});
+    items.sort(function(a,b){return (b.popularity||0)-(a.popularity||0);});
+    fillGrid(id,items.slice(0,14));
+  }
   function renderHome(){
-    var featured=allItems()[0]||catalog[0];
-    $('hero-title').textContent=featured.title;$('hero-description').textContent=featured.description;$('hero-kind').textContent=featured.type.toUpperCase();
-    $('hero-image').src=featured.poster||'';$('hero-image').onerror=function(){this.style.display='none';};$('hero-image').onload=function(){this.style.display='';};
-    $('hero-details').onclick=function(){openDetail(featured.id);};$('hero-add').onclick=function(){toggleWatchlist(featured.id);};
+    var featured=allItems().slice().sort(function(a,b){return (b.popularity||0)-(a.popularity||0);})[0]||catalog[0];
+    if(featured){
+      $('hero-title').textContent=featured.title;$('hero-description').textContent=featured.description||'Discover your next favorite on CINEMATIC.';$('hero-kind').textContent=featured.type.toUpperCase();
+      $('hero-image').src=featured.poster||'';$('hero-image').alt=featured.title+' featured artwork';$('hero-image').onerror=function(){this.style.display='none';};$('hero-image').onload=function(){this.style.display='';};
+      $('hero-details').onclick=function(){openDetail(featured.id);};$('hero-add').onclick=function(){toggleWatchlist(featured.id);};
+    }
+    renderHomeCatalogRow('home-popular-movies','Movie');
+    renderHomeCatalogRow('home-popular-series','Series');
+    renderHomeCatalogRow('home-popular-anime','Anime');
     $('list-count').textContent=profile().watchlist.length;
     var savedRow=$('home-my-list-row');savedRow.innerHTML='';var savedItems=profile().watchlist.map(getItem).filter(Boolean);
     if(!savedItems.length){savedRow.innerHTML='<div class="empty-state compact"><b>Your list is empty</b><small>Save titles with the ＋ MY LIST button and they will appear here.</small></div>';}
@@ -542,7 +552,7 @@
     var recents=profile().history.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0);});
     var row=$('continue-row');row.innerHTML='';
     var resumable=recents.filter(function(h){return h.progress>0&&h.progress<0.96;}).slice(0,5);
-    if(!resumable.length)row.innerHTML='<div class="empty-state compact"><span class="empty-symbol">▶</span><b>Nothing here yet</b><small>Play a video from a source you are authorized to use and your progress will appear here.</small></div>';
+    if(!resumable.length)row.innerHTML='<div class="empty-state compact"><b>Nothing here yet</b><small>Play something from a source you are authorized to use and your progress will appear here.</small></div>';
     else resumable.forEach(function(h){
       var item=getItem(h.id)||{id:h.id,title:h.name,type:h.type||'Video',year:'',poster:h.poster||''};
       var card=document.createElement('button');card.type='button';card.className='continue-card';card.dataset.resumeId=h.id;
