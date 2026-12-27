@@ -477,8 +477,8 @@
     var labels={home:'Home',movies:'Movies',series:'TV Shows',anime:'Anime',mylist:'My List',settings:'Settings'};
     $('page-title').textContent=labels[view]||labels.home;
     if(view==='home')renderHome();if(view==='discover')renderDiscover();if(view==='anime')renderAnime();if(view==='mcu')renderMcu();
-    if(view==='movies'){renderByType('movies-grid','Movie');try{renderPlaylistVod('movie');}catch(e){console.error('Movie playlist render failed',e);}}
-    if(view==='series'){renderByType('series-grid','Series');try{renderPlaylistVod('series');}catch(e){console.error('TV playlist render failed',e);}}
+    if(view==='movies'){renderMovies();try{renderPlaylistVod('movie');}catch(e){console.error('Movie playlist render failed',e);}}
+    if(view==='series'){renderSeries();try{renderPlaylistVod('series');}catch(e){console.error('TV playlist render failed',e);}}
     if(view==='mylist')renderMyList();if(view==='live'){renderChannels();renderEpgGuide();}if(view==='sports')renderSports();if(view==='calendar')renderCalendar();if(view==='settings')renderSettings();
     window.scrollTo(0,0);
   }
