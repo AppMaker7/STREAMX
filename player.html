@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>CINEMATIC — Player</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08090d;color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
+header{height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{font-size:12px;font-weight:900;letter-spacing:.2em}a{color:#d6c09a;text-decoration:none;font-size:11px}
+main{max-width:1450px;margin:auto;padding:28px 4vw 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #ffffff20;border-radius:7px;overflow:hidden;display:grid;place-items:center}
+iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.notice{max-width:470px;padding:25px;text-align:center}.notice h2{font-size:22px;margin:0 0 10px}.notice p{font-size:13px;line-height:1.7;color:#aeb1bb;margin:0}
+.info{padding:20px 2px}.eyebrow{font-size:9px;letter-spacing:.2em;color:#c6a36a;font-weight:800}.info h1{font-size:clamp(24px,4vw,38px);margin:8px 0}.muted{color:#a5a7b0;font-size:13px;line-height:1.6}
+.panel{background:#111319;border:1px solid #ffffff18;border-radius:7px;padding:17px;align-self:start}
+.panel h2{font-size:18px;margin:0 0 14px}.controls{display:flex;gap:8px;margin-bottom:14px}.controls select{min-width:0;flex:1;background:#20232c;color:white;border:1px solid #ffffff25;padding:9px;border-radius:4px}
+.episodes{display:grid;gap:7px;max-height:550px;overflow:auto}.episode{border:1px solid transparent;background:#ffffff08;color:#eee;text-align:left;padding:12px;border-radius:4px;cursor:pointer}.episode.active{border-color:#c6a36a;background:#c6a36a16}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.panel{order:2}.episodes{max-height:280px}main{padding:18px 14px 45px}header{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">CINEMATIC</div><a href="./index.html">← BACK TO CATALOG</a></header>
+<main>
+  <div class="layout">
+    <section>
+      <div class="screen" id="screen"><div class="notice"><h2>Loading title…</h2><p>Retrieving catalog details.</p></div></div>
+      <div class="info"><div class="eyebrow" id="kind">PLAYER</div><h1 id="title">CINEMATIC</h1><p class="muted" id="metadata"></p><p class="muted" id="overview"></p></div>
+    </section>
+    <aside class="panel" id="episode-panel" hidden>
+      <h2>Episodes</h2><div class="controls"><select id="season" aria-label="Choose season"></select></div><div class="episodes" id="episodes"></div>
+    </aside>
+  </div>
+</main>
+<script src="./sources.js"></script>
+<script>
+(async function(){
+  const params=new URLSearchParams(location.search);
+  const requestedType=params.get("type");
+  const id=String(params.get("id")||"");
+  const seasonParam=Math.max(1,Number(params.get("season")||1));
+  const episodeParam=Math.max(1,Number(params.get("episode")||1));
+  const $=id=>document.getElementById(id);
+  const screen=$("screen"), titleNode=$("title"), metaNode=$("metadata"), overviewNode=$("overview");
+  const panel=$("episode-panel"), seasonSelect=$("season"), episodeList=$("episodes");
+  const typeMap={movie:"movies",tv:"series",anime:"anime"};
+  const category=typeMap[requestedType];
+  const notice=(heading,message)=>{
+    screen.replaceChildren();
+    const box=document.createElement("div");box.className="notice";
+    const h=document.createElement("h2");h.textContent=heading;
+    const p=document.createElement("p");p.textContent=message;
+    box.append(h,p);screen.append(box);
+  };
+  if(!category||!id){notice("Invalid player link","Return to the catalog and choose a title.");return;}
+  try{
+    const response=await fetch("./catalog.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("Catalog unavailable");
+    const catalog=await response.json();
+    const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
+    if(!item){notice("Title not found","This title is not present in the current catalog.");return;}
+    const title=item.title||item.name||"Untitled";
+    titleNode.textContent=title;
+    $("kind").textContent=requestedType==="movie"?"FEATURE FILM":requestedType==="anime"?"ANIME SERIES":"TV SERIES";
+    metaNode.textContent=[item.year,item.genre,item.rating?("Rating "+item.rating):""].filter(Boolean).join(" · ");
+    overviewNode.textContent=item.overview||"";
+    let currentSeason=seasonParam,currentEpisode=episodeParam;
+    const seasons=Array.isArray(item.seasons)?item.seasons.filter(s=>Number(s.season_number)>0):[];
+    if(requestedType!=="movie"&&seasons.length){
+      panel.hidden=false;
+      seasons.forEach(s=>{const option=document.createElement("option");option.value=String(s.season_number);option.textContent=s.name||("Season "+s.season_number);seasonSelect.append(option);});
+      if(!seasons.some(s=>Number(s.season_number)===currentSeason))currentSeason=Number(seasons[0].season_number);
+      seasonSelect.value=String(currentSeason);
+    }else if(requestedType!=="movie"){
+      panel.hidden=false;
+      const option=document.createElement("option");option.value="1";option.textContent="Season details unavailable";seasonSelect.append(option);
+      notice("Episode information unavailable","This catalog entry does not include season metadata.");
+    }
+    function loadSelected(){
+      const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
+      const url=source?new URL(source,location.href):null;
+      if(!url){notice("Source not connected","No authorized stream URL is mapped to this title or episode yet. Add a streamUrl to this catalog entry, or configure your authorized media host in sources.js.");return;}
+      screen.replaceChildren();
+      const media=document.createElement(url.pathname.match(/\.(mp4|webm|ogg|m3u8)(\?|$)/i)?"video":"iframe");
+      if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true;media.src=url.href;}
+      else{media.title=title+" player";media.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";media.allowFullscreen=true;media.referrerPolicy="strict-origin-when-cross-origin";media.src=url.href;}
+      screen.append(media);
+      const qs=new URLSearchParams({type:requestedType,id,season:String(currentSeason),episode:String(currentEpisode)});
+      history.replaceState(null,"","?"+qs.toString());
+    }
+    function renderEpisodes(){
+      episodeList.replaceChildren();
+      const info=seasons.find(s=>Number(s.season_number)===currentSeason);
+      const count=Math.max(0,Number(info?.episode_count)||0);
+      for(let n=1;n<=count;n++){
+        const button=document.createElement("button");button.type="button";
+        button.className="episode"+(n===currentEpisode?" active":"");
+        button.textContent="Episode "+n;
+        button.addEventListener("click",()=>{currentEpisode=n;renderEpisodes();loadSelected();});
+        episodeList.append(button);
+      }
+      if(!count){const p=document.createElement("p");p.className="muted";p.textContent="Episode list unavailable.";episodeList.append(p);}
+      loadSelected();
+    }
+    seasonSelect.addEventListener("change",()=>{currentSeason=Number(seasonSelect.value);currentEpisode=1;renderEpisodes();});
+    if(requestedType==="movie")loadSelected();else renderEpisodes();
+  }catch(error){console.error(error);notice("Could not load player","The catalog could not be loaded. Check the connection and try again.");}
+})();
+</script>
+</body>
+</html>
