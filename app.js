@@ -333,15 +333,21 @@
       const frame = document.createElement("iframe");
       frame.className = "cinematic-embed-test";
       frame.title = title + " episode — embedded Flixer test";
-      const showId = Number(tmdbId) || 224377;
-      const availableSeasons = Array.isArray(seasons) && seasons.length
+      const showId = Number(tmdbId);
+      const availableSeasons = Array.isArray(seasons)
         ? seasons.filter(entry => Number(entry.season_number) > 0)
-        : [{season_number:1, episode_count:8, name:"Season 1"}];
+        : [];
       const episodeUrl = (seasonNumber, episodeNumber) =>
         "https://flixer.gd/watch/tv/" + showId + "/" + seasonNumber + "/" + episodeNumber;
-      frame.src = episodeUrl(availableSeasons[0].season_number, 1);
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
+      if (Number.isInteger(showId) && showId > 0 && availableSeasons.length) {
+        frame.src = episodeUrl(availableSeasons[0].season_number, 1);
+      } else {
+        emptyTitle.textContent = "Episode information unavailable";
+        emptyText.textContent = "This title is missing its Flixer ID or season metadata.";
+      }
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       const empty = document.createElement("div");
       empty.className = "player-empty";
