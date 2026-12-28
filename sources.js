@@ -25,7 +25,9 @@
     const itemId = String(item.id || "");
 
     // User-provided AniZone mapping: Jujutsu Kaisen S1E1.
-    if (item.type === "anime" && itemId === "95479" && season === 1 && episode === 1) {
+    const normalizedTitle = String(item.title || item.name || "").trim().toLowerCase();
+    const isJujutsuKaisen = itemId === "95479" || normalizedTitle === "jujutsu kaisen";
+    if (item.type === "anime" && isJujutsuKaisen && season === 1 && episode === 1) {
       return safeUrl("https://anizone.to/anime/tcqul04r/1");
     }
 
