@@ -8,7 +8,7 @@
     const filters = document.getElementById("library-filters");
     const searchInput = document.getElementById("library-search");
     if (!library || !pageTitle || !pageDescription || !grid || !filters || !searchInput) {
-      console.error("Veyra: library markup is missing.");
+      console.error("CINEMATIC: library markup is missing.");
       return;
     }
 
@@ -69,14 +69,14 @@
               const image = page.originalimage?.source || page.thumbnail?.source;
               if (image) map[movieTitle.toLowerCase()] = image;
             } catch (error) {
-              console.warn("Veyra: poster unavailable for " + movieTitle, error);
+              console.warn("CINEMATIC: poster unavailable for " + movieTitle, error);
             }
           }
         });
         await Promise.all(workers);
         return map;
       })().catch(error => {
-        console.warn("Veyra: poster artwork could not be loaded.", error);
+        console.warn("CINEMATIC: poster artwork could not be loaded.", error);
         return {};
       });
       return marvelPostersPromise;
@@ -86,7 +86,7 @@
       section.className = "marvel-collection";
       const heading = document.createElement("div");
       heading.className = "marvel-heading";
-      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL Veyra UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
+      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL CINEMATIC UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
       const track = document.createElement("div");
       track.className = "marvel-track";
       let lastPhase = 0;
@@ -164,14 +164,14 @@
               const image = page.originalimage?.source || page.thumbnail?.source;
               if (image) map[movieTitle.toLowerCase()] = image;
             } catch (error) {
-              console.warn("Veyra: movie poster unavailable for " + movieTitle, error);
+              console.warn("CINEMATIC: movie poster unavailable for " + movieTitle, error);
             }
           }
         });
         await Promise.all(workers);
         return map;
       })().catch(error => {
-        console.warn("Veyra: movie artwork could not be loaded.", error);
+        console.warn("CINEMATIC: movie artwork could not be loaded.", error);
         return {};
       });
       return moviePostersPromise;
@@ -187,11 +187,15 @@
       picks.slice(0, 36).forEach(item => {
         const tile = document.createElement("div");
         tile.className = "mosaic-poster";
-        tile.style.backgroundImage = "url(https://image.tmdb.org/t/p/w500" + item.poster + ")";
-        tile.setAttribute("aria-label", item.title || item.name || "Catalog artwork");
+        const image = document.createElement("img");
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.src = "https://image.tmdb.org/t/p/w342" + item.poster;
+        tile.appendChild(image);
         fragment.appendChild(tile);
       });
-      mosaic.appendChild(fragment);
+      mosaic.replaceChildren(fragment);
     }
 
     const CONTINUE_KEY = "relics-continue-watching";
@@ -206,12 +210,12 @@
       const key = entry.type + "-" + entry.id;
       const next = [entry, ...readContinueWatching().filter(item => item.type + "-" + item.id !== key)]
         .sort((a,b) => (Number(b.updatedAt)||0) - (Number(a.updatedAt)||0)).slice(0,30);
-      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Veyra: could not update Continue Watching.",error); }
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("CINEMATIC: could not update Continue Watching.",error); }
       refreshContinueWatchingViews();
     }
     function removeContinueWatching(key) {
       const next = readContinueWatching().filter(entry => entry.type + "-" + entry.id !== key);
-      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Veyra: could not update Continue Watching.",error); }
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("CINEMATIC: could not update Continue Watching.",error); }
       refreshContinueWatchingViews();
     }
     function refreshContinueWatchingViews() {
@@ -253,7 +257,6 @@
       else grid.innerHTML='<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
     }
     function renderHomeTracks(data) {
-      renderFeaturedHero(data);
       renderContinueWatching(data);
       const definitions = [
         ["movie-track", data.movies || [], "movie", "FILM"],
@@ -301,6 +304,7 @@
         const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
+        renderFeaturedHero(data);
         renderHomeTracks(data);
         const toItems = items => (items || []).map(item => [
           item.title || item.name || "Untitled",
@@ -330,14 +334,14 @@
           renderFilters();
           renderCards();
         }
-        console.info("Veyra: catalog loaded", {
+        console.info("CINEMATIC: catalog loaded", {
           movies: catalogs.movies.items.length,
           series: catalogs.series.items.length,
           anime: catalogs.anime.items.length,
           generatedAt: data.generated_at || null
         });
       } catch (error) {
-        console.warn("Veyra: using built-in catalog until the TMDB catalog is generated.", error);
+        console.warn("CINEMATIC: using built-in catalog until the TMDB catalog is generated.", error);
       }
     }
 
@@ -375,7 +379,7 @@
       content.className = "title-detail-content";
       const kicker = document.createElement("p");
       kicker.className = "detail-kicker";
-      kicker.textContent = type === "movies" ? "Veyra  /  FILM" : type === "anime" ? "Veyra  /  ANIME" : "Veyra  /  SERIES";
+      kicker.textContent = type === "movies" ? "CINEMATIC  /  FILM" : type === "anime" ? "CINEMATIC  /  ANIME" : "CINEMATIC  /  SERIES";
       const heading = document.createElement("h2");
       heading.textContent = title;
       const meta = document.createElement("p");
