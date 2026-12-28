@@ -268,7 +268,7 @@
       if(!statusResponse.ok)return;
       const status=await statusResponse.json();
       if(!status.connected)return;
-      const activityKey="cinematic-simkl-playback-activity";
+      const activityKey="cinematic-simkl-playback-activity-v2";
       let previous="";
       try{previous=localStorage.getItem(activityKey)||"";}catch{}
       try{
