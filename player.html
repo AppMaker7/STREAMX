@@ -20,6 +20,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
 [hidden]{display:none!important}
 .panel h2{font-size:18px;margin:0 0 14px}.controls{display:flex;gap:8px;margin-bottom:14px}.controls select{min-width:0;flex:1;background:#20232c;color:white;border:1px solid #ffffff25;padding:9px;border-radius:4px}
 .episodes{display:grid;gap:7px;max-height:550px;overflow:auto;scrollbar-width:thin}.episode{border:1px solid transparent;background:#ffffff08;color:#eee;text-align:left;padding:12px;border-radius:4px;cursor:pointer}.episode.active{border-color:#c6a36a;background:#c6a36a16}
+ .provider-diagnostics{margin-top:12px;padding:12px;background:#111319;border:1px solid #ffffff20;border-radius:6px;color:#aeb1bb;font-size:12px}.provider-diagnostics strong{color:#f6f4ef}.provider-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;margin:8px 0 0;color:#d6c09a;font:11px/1.5 ui-monospace,monospace}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.panel{order:2}.episodes{max-height:55vh}main{padding:18px 14px 45px}header{padding:0 14px}}
 
 </style>
@@ -30,6 +31,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   <div class="layout">
     <section>
       <div class="screen" id="screen"><div class="notice"><h2>Loading title…</h2><p>Retrieving catalog details.</p></div></div>
+      <div class="provider-diagnostics" id="provider-diagnostics" hidden><strong>Dulo connection diagnostics</strong><div id="diagnostic-status">Waiting for player messages…</div><pre id="diagnostic-data">No messages received yet.</pre></div>
       <div class="info"><div class="eyebrow" id="kind">PLAYER</div><h1 id="title">Cinematic</h1><p class="muted" id="metadata"></p><p class="muted" id="overview"></p></div>
     </section>
     <aside class="panel" id="episode-panel" hidden>
@@ -51,6 +53,8 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   const $=id=>document.getElementById(id);
   const screen=$("screen"), titleNode=$("title"), metaNode=$("metadata"), overviewNode=$("overview");
   const panel=$("episode-panel"), seasonSelect=$("season"), episodeList=$("episodes");
+  const diagnosticPanel=$("provider-diagnostics"),diagnosticStatus=$("diagnostic-status"),diagnosticData=$("diagnostic-data");
+  let providerMessageCount=0;
   panel.hidden=true;
   const typeMap={movie:"movies",tv:"series",anime:"anime"};
   const category=typeMap[requestedType];
@@ -114,14 +118,21 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       if(messageDiagnosticController)messageDiagnosticController.abort();
       messageDiagnosticController=new AbortController();
       const signal=messageDiagnosticController.signal;
-      console.info("[Cinematic diagnostic] Listening for messages from:",frame.src);
+      providerMessageCount=0;
+      diagnosticPanel.hidden=false;
+      diagnosticStatus.textContent="Listening to the Dulo iframe. Play or pause, then wait for messages.";
+      diagnosticData.textContent="No messages received yet.";
       window.addEventListener("message",event=>{
         if(event.source!==frame.contentWindow)return;
+        providerMessageCount++;
         let parsed=event.data;
         if(typeof event.data==="string"){
-          try{parsed=JSON.parse(event.data);}catch{parsed="[not JSON]";}
+          try{parsed=JSON.parse(event.data);}catch{parsed="[plain text] "+event.data;}
         }
-        console.debug("[Cinematic diagnostic] Provider message",{origin:event.origin,raw:event.data,parsed});
+        let printable;
+        try{printable=JSON.stringify(parsed,null,2);}catch{printable=String(parsed);}
+        diagnosticStatus.textContent="Received "+providerMessageCount+" message"+(providerMessageCount===1?"":"s")+" from "+(event.origin||"unknown origin")+".";
+        diagnosticData.textContent=printable.slice(0,12000);
       },{signal});
     }
     function saveContinueWatching(savedSeconds,context={season:currentSeason,episode:currentEpisode}){
