@@ -264,8 +264,10 @@
       else grid.innerHTML='<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
     }
     async function syncSimklPlayback() {
-      const connectButton=document.getElementById("simkl-connect");
-      if(!connectButton?.classList.contains("is-connected"))return;
+      const statusResponse=await fetch("/api/auth/simkl/status",{credentials:"same-origin",cache:"no-store"});
+      if(!statusResponse.ok)return;
+      const status=await statusResponse.json();
+      if(!status.connected)return;
       const activityKey="cinematic-simkl-playback-activity";
       let previous="";
       try{previous=localStorage.getItem(activityKey)||"";}catch{}
@@ -286,10 +288,11 @@
           const type=playback.type==="movie"?"movie":playback.anime?"anime":"tv";
           const category=type==="movie"?"movies":type==="anime"?"anime":"series";
           const catalogItem=(catalog[category]||[]).find(item=>String(item.id)===String(tmdbId));
+          if(!catalogItem)return;
           const updatedAt=Date.parse(playback.paused_at)||Date.now();
           imported.push({
-            id:String(tmdbId),type,title:media.title,year:media.year||"",
-            poster:catalogItem?.poster||"",backdrop:catalogItem?.backdrop||"",
+            id:String(tmdbId),type,title:catalogItem.title||media.title,year:catalogItem.year||media.year||"",
+            poster:catalogItem.poster||"",backdrop:catalogItem.backdrop||"",
             season:type==="movie"?1:Number(playback.episode?.season)||1,
             episode:type==="movie"?1:Number(playback.episode?.number)||1,
             updatedAt,simklProgress:Number(playback.progress)||0,
