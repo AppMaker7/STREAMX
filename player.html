@@ -35,14 +35,16 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     </aside>
   </div>
 </main>
-<script src="./sources.js?v=2"></script>
+<script src="./sources.js?v=3"></script>
 <script>
 (async function(){
   const params=new URLSearchParams(location.search);
   const requestedType=params.get("type");
   const id=String(params.get("id")||"");
-  const seasonParam=Math.max(1,Number(params.get("season")||1));
-  const episodeParam=Math.max(1,Number(params.get("episode")||1));
+  const rawSeason=Number(params.get("season")||1);
+  const seasonParam=Number.isInteger(rawSeason)&&rawSeason>=0?rawSeason:1;
+  const rawEpisode=Number(params.get("episode")||1);
+  const episodeParam=Number.isInteger(rawEpisode)&&rawEpisode>0?rawEpisode:1;
   const $=id=>document.getElementById(id);
   const screen=$("screen"), titleNode=$("title"), metaNode=$("metadata"), overviewNode=$("overview");
   const panel=$("episode-panel"), seasonSelect=$("season"), episodeList=$("episodes");
@@ -68,16 +70,29 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     metaNode.textContent=[item.year,item.genre,item.rating?("Rating "+item.rating):""].filter(Boolean).join(" · ");
     overviewNode.textContent=item.overview||"";
     let currentSeason=seasonParam,currentEpisode=episodeParam;
-    const seasons=Array.isArray(item.seasons)?item.seasons.filter(s=>Number(s.season_number)>0):[];
+    const seasons=Array.isArray(item.seasons)
+      ? item.seasons.filter(s=>Number.isInteger(Number(s.season_number))&&Number(s.season_number)>=0)
+        .sort((a,b)=>Number(a.season_number)-Number(b.season_number))
+      : [];
     if(requestedType!=="movie"&&seasons.length){
       panel.hidden=false;
-      seasons.forEach(s=>{const option=document.createElement("option");option.value=String(s.season_number);option.textContent=s.name||("Season "+s.season_number);seasonSelect.append(option);});
-      if(!seasons.some(s=>Number(s.season_number)===currentSeason))currentSeason=Number(seasons[0].season_number);
+      seasons.forEach(s=>{
+        const seasonNumber=Number(s.season_number);
+        const option=document.createElement("option");
+        option.value=String(seasonNumber);
+        option.textContent=s.name||(seasonNumber===0?"Specials":"Season "+seasonNumber);
+        seasonSelect.append(option);
+      });
+      if(!seasons.some(s=>Number(s.season_number)===currentSeason)){
+        const firstRegular=seasons.find(s=>Number(s.season_number)>0);
+        currentSeason=Number((firstRegular||seasons[0]).season_number);
+      }
       seasonSelect.value=String(currentSeason);
+      const selectedSeason=seasons.find(s=>Number(s.season_number)===currentSeason);
+      const availableEpisodes=Math.max(0,Number(selectedSeason?.episode_count)||0);
+      if(availableEpisodes>0&&currentEpisode>availableEpisodes)currentEpisode=1;
     }else if(requestedType!=="movie"){
-      panel.hidden=false;
-      const option=document.createElement("option");option.value="1";option.textContent="Season details unavailable";seasonSelect.append(option);
-      notice("Episode information unavailable","This catalog entry does not include season metadata.");
+      panel.hidden=true;
     }
     function loadSelected(){
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
