@@ -35,7 +35,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     </aside>
   </div>
 </main>
-<script src="./sources.js?v=8"></script>
+<script src="./sources.js?v=9"></script>
 <script>
 (async function(){
   const params=new URLSearchParams(location.search);
@@ -48,6 +48,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   const $=id=>document.getElementById(id);
   const screen=$("screen"), titleNode=$("title"), metaNode=$("metadata"), overviewNode=$("overview");
   const panel=$("episode-panel"), seasonSelect=$("season"), episodeList=$("episodes");
+  panel.hidden=true;
   const typeMap={movie:"movies",tv:"series",anime:"anime"};
   const category=typeMap[requestedType];
   const notice=(heading,message)=>{
@@ -106,7 +107,11 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true;media.src=url.href;}
       else{media.title=title+" player";media.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";media.allowFullscreen=true;media.referrerPolicy="strict-origin-when-cross-origin";media.src=url.href;}
       screen.append(media);
-      const qs=new URLSearchParams({type:requestedType,id,season:String(currentSeason),episode:String(currentEpisode)});
+      const qs=new URLSearchParams({type:requestedType,id});
+      if(requestedType!=="movie"){
+        qs.set("season",String(currentSeason));
+        qs.set("episode",String(currentEpisode));
+      }
       history.replaceState(null,"","?"+qs.toString());
     }
     function renderEpisodes(){
