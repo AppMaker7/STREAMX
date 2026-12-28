@@ -21,12 +21,6 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
 .episodes{display:grid;gap:7px;max-height:550px;overflow:auto;scrollbar-width:thin}.episode{border:1px solid transparent;background:#ffffff08;color:#eee;text-align:left;padding:12px;border-radius:4px;cursor:pointer}.episode.active{border-color:#c6a36a;background:#c6a36a16}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.panel{order:2}.episodes{max-height:55vh}main{padding:18px 14px 45px}header{padding:0 14px}}
 
-/* Temporary Dulo message diagnostics — remove after progress support is verified */
-.player-debug{margin:28px 0 0;padding:16px;background:#10131a;border:1px solid #c6a36a66;border-radius:7px}
-.player-debug h2{margin:0 0 6px;font-size:15px;letter-spacing:.02em}
-.player-debug .debug-hint{margin:0 0 12px;color:#aeb1bb;font-size:12px;line-height:1.55}
-.debug-status{font-size:11px;color:#d8bd8d;margin-bottom:9px}
-.debug-output{margin:0;min-height:70px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#07090d;border:1px solid #ffffff18;border-radius:4px;padding:11px;color:#e5e7eb;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
 </style>
 </head>
 <body>
@@ -41,12 +35,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       <h2>Episodes</h2><div class="controls"><select id="season" aria-label="Choose season"></select></div><div class="episodes" id="episodes"></div>
     </aside>
   </div>
-  <section class="player-debug" id="player-debug" aria-live="polite">
-    <h2>Temporary Player Diagnostics</h2>
-    <p class="debug-hint">This panel captures messages received by Cinematic while the embedded player is open. Play, pause, and scrub to check whether Dulo sends playback progress.</p>
-    <div class="debug-status" id="debug-status">Listening for player messages…</div>
-    <pre class="debug-output" id="debug-output">No messages received yet.</pre>
-  </section>
+
 </main>
 <script src="./sources.js?v=9"></script>
 <script>
@@ -61,26 +50,6 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   const $=id=>document.getElementById(id);
   const screen=$("screen"), titleNode=$("title"), metaNode=$("metadata"), overviewNode=$("overview");
   const panel=$("episode-panel"), seasonSelect=$("season"), episodeList=$("episodes");
-  const debugStatus=$("debug-status"), debugOutput=$("debug-output");
-  let debugMessageCount=0;
-  const debugEvents=[];
-  window.addEventListener("message",event=>{
-    debugMessageCount++;
-    let payload;
-    if(typeof event.data==="string"){
-      payload="RAW STRING:\n"+event.data;
-      try{payload+="\nPARSED JSON:\n"+JSON.stringify(JSON.parse(event.data),null,2);}catch{}
-    }else{
-      try{payload=JSON.stringify(event.data,null,2);}catch{payload=String(event.data);}
-    }
-    if(payload===undefined)payload=String(event.data);
-    if(payload.length>3500)payload=payload.slice(0,3500)+"\n…[truncated]";
-    const origin=event.origin||"(unknown origin)";
-    debugEvents.unshift("#"+debugMessageCount+" · "+new Date().toLocaleTimeString()+" · "+origin+"\n"+payload);
-    if(debugEvents.length>12)debugEvents.length=12;
-    debugStatus.textContent=debugMessageCount+" message"+(debugMessageCount===1?"":"s")+" received · latest origin: "+origin;
-    debugOutput.textContent=debugEvents.join("\n\n------------------------------\n\n");
-  });
   panel.hidden=true;
   const typeMap={movie:"movies",tv:"series",anime:"anime"};
   const category=typeMap[requestedType];
@@ -108,10 +77,14 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       const next=[entry,...readContinueWatching().filter(saved=>saved.type+"-"+saved.id!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
       try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Cinematic: could not save Continue Watching.",error);}
     }
-    function saveContinueWatching(){
-      upsertContinueWatching({id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()});
+    function saveContinueWatching(savedSeconds){
+      const previous=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
+      const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()};
+      const seconds=Number(savedSeconds);
+      if(Number.isFinite(seconds)&&seconds>=0)entry.savedSeconds=seconds;
+      else if(Number.isFinite(Number(previous?.savedSeconds))&&Number(previous.savedSeconds)>=0)entry.savedSeconds=Number(previous.savedSeconds);
+      upsertContinueWatching(entry);
     }
-    $("player-debug").hidden=false;
     titleNode.textContent=title;
     $("kind").textContent=requestedType==="movie"?"FEATURE FILM":requestedType==="anime"?"ANIME SERIES":"TV SERIES";
     metaNode.textContent=[item.year,item.genre,item.rating?("Rating "+item.rating):""].filter(Boolean).join(" · ");
