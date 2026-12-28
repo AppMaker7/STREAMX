@@ -3,21 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090d">
-<title>Cinematic — Anime Source Test</title>
+<meta name="theme-color" content="#000000">
+<title>Cinematic Player Test</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
-header{height:44px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#08090d}
-.brand{font-size:14px;font-weight:750;letter-spacing:.02em}
-a{color:#d6c09a;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.08em}
-.screen{width:100%;height:calc(100dvh - 44px);height:calc(100vh - 44px);background:#000;overflow:hidden}
-@supports(height:100dvh){.screen{height:calc(100dvh - 44px)}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+main{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000}
 iframe{display:block;width:100%;height:100%;border:0;background:#000}
 </style>
 </head>
 <body>
-<header><div class="brand">Cinematic</div><a href="./index.html">BACK TO CATALOG</a></header>
-<main class="screen"><iframe src="https://anime.uniquestream.net/watch/48gcw1oj/Ryomen-Sukuna" title="AnimeStream compatibility test" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+<main><iframe src="https://anime.uniquestream.net/watch/48gcw1oj/Ryomen-Sukuna" title="AnimeStream video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
 </body>
 </html>
