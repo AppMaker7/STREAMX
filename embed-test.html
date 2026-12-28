@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>Cinematic — Embed Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08090d;--panel:#111319;--line:#ffffff20;--muted:#a4a7b1;--gold:#c6a36a}
+body{margin:0;background:var(--bg);color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
+header{height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:16px;font-weight:700;letter-spacing:.06em;color:#fff;text-decoration:none}
+a{color:#d6c09a;text-decoration:none;font-size:11px}
+main{width:min(1100px,100%);margin:auto;padding:32px 4vw 60px}
+.kicker{font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;margin:9px 0}
+.intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:650px;margin:0 0 25px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+label{display:block;font-size:11px;color:#d8d9de;margin-bottom:8px}
+.entry{display:flex;gap:9px}
+input{flex:1;min-width:0;height:45px;border:1px solid #ffffff2b;border-radius:5px;background:#090b10;color:#fff;padding:0 12px;font-size:13px}
+button{min-height:45px;padding:0 16px;border:0;border-radius:5px;background:#e8e2d7;color:#151515;font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+button.secondary{background:#ffffff0d;color:#eee;border:1px solid #ffffff28}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint{font-size:11px;line-height:1.6;color:#969aa5;margin:13px 0 0}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.viewer-head h2{font-size:15px;margin:0}
+.status{font-size:10px;color:#b9a17b}
+.frame-wrap{position:relative;width:100%;aspect-ratio:16/9;min-height:220px;background:#000;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.warning{color:#c8cbd2;font-size:11px;line-height:1.7;margin:12px 0 0}
+@media(max-width:600px){header{padding:0 14px}main{padding:25px 14px 45px}.entry{flex-direction:column}.entry button{width:100%}.frame-wrap{min-height:200px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html">Cinematic</a><a href="./index.html">← BACK TO CATALOG</a></header>
+<main>
+<p class="kicker">PLAYER SANDBOX</p>
+<h1>Embed Lab</h1>
+<p class="intro">Test whether a video or watch page allows playback inside Cinematic. Paste an HTTPS or HTTP URL, load it in the frame, and compare it with opening the same address directly.</p>
+<section class="panel">
+<label for="embed-url">Page or embed URL</label>
+<div class="entry"><input id="embed-url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/embed/..." aria-label="Page or embed URL"><button id="load-frame" type="button">LOAD IN FRAME</button></div>
+<div class="actions"><button class="secondary" id="open-direct" type="button">OPEN DIRECTLY</button><button class="secondary" id="clear-frame" type="button">CLEAR FRAME</button></div>
+<p class="hint">Only test sources you are allowed to access and embed. Some sites intentionally prevent iframe playback; this tool does not bypass those restrictions.</p>
+</section>
+<section class="panel">
+<div class="viewer-head"><h2>Embedded preview</h2><span class="status" id="frame-status" aria-live="polite">Waiting for a URL</span></div>
+<div class="frame-wrap" id="frame-wrap"><div style="position:absolute;inset:0;display:grid;place-items:center;padding:25px;text-align:center;color:#888;font-size:13px">Your test page will appear here.</div></div>
+<p class="warning">If the preview shows a refused-to-connect or sad-face message, the browser may be enforcing the site's framing policy. Cinematic cannot read cross-origin frame errors directly. Use OPEN DIRECTLY to compare behavior; an authorized embed URL from the provider is needed when framing is blocked.</p>
+</section>
+</main>
+<script>
+(()=>{
+ const input=document.getElementById("embed-url");
+ const wrap=document.getElementById("frame-wrap");
+ const status=document.getElementById("frame-status");
+ let current="";
+ function readUrl(){
+   let parsed;
+   try{parsed=new URL(input.value.trim());}catch{status.textContent="Enter a valid URL";return null;}
+   if(!["http:","https:"].includes(parsed.protocol)){status.textContent="Only HTTP(S) URLs are supported";return null;}
+   return parsed.href;
+ }
+ function load(){
+   const url=readUrl();if(!url)return;
+   current=url;wrap.replaceChildren();
+   const frame=document.createElement("iframe");
+   frame.title="External embed test preview";
+   frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+   frame.allowFullscreen=true;
+   frame.referrerPolicy="strict-origin-when-cross-origin";
+   frame.src=url;
+   wrap.append(frame);
+   status.textContent="Frame requested — check the preview";
+ }
+ document.getElementById("load-frame").addEventListener("click",load);
+ input.addEventListener("keydown",event=>{if(event.key==="Enter")load();});
+ document.getElementById("open-direct").addEventListener("click",()=>{
+   const url=readUrl();if(url)window.open(url,"_blank","noopener,noreferrer");
+ });
+ document.getElementById("clear-frame").addEventListener("click",()=>{
+   wrap.replaceChildren();current="";status.textContent="Frame cleared";
+   const empty=document.createElement("div");empty.style.cssText="position:absolute;inset:0;display:grid;place-items:center;padding:25px;text-align:center;color:#888;font-size:13px";empty.textContent="Your test page will appear here.";wrap.append(empty);
+ });
+})();
+</script>
+</body>
+</html>
