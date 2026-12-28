@@ -89,16 +89,8 @@
       heading.innerHTML = '<div><p class="section-kicker">THE MARVEL Cinematic UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">36 FILMS</span>';
       const track = document.createElement("div");
       track.className = "marvel-track";
-      let lastPhase = 0;
       marvelMovies.forEach((movie, index) => {
-        const [title, year, phase] = movie;
-        if (phase !== lastPhase) {
-          const divider = document.createElement("div");
-          divider.className = "marvel-phase";
-          divider.innerHTML = '<span>PHASE</span><strong>' + phase + '</strong>';
-          track.appendChild(divider);
-          lastPhase = phase;
-        }
+        const [title, year] = movie;
         const card = document.createElement("article");
         card.className = "marvel-card";
         const poster = document.createElement("div");
