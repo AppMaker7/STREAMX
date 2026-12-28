@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>CINEMATIC — Dulo Embed Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
+header{height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
+.brand{font-size:12px;font-weight:900;letter-spacing:.2em}
+a{color:#d6c09a;text-decoration:none;font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:20px;margin:0 0 8px}
+p{color:#aeb1bb;font-size:13px;line-height:1.6}
+.screen{position:relative;width:100%;aspect-ratio:16/9;min-height:220px;background:#000;border:1px solid #ffffff25;border-radius:7px;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.actions a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #ffffff30;border-radius:5px}
+.note{margin-top:18px;padding:14px;background:#111319;border:1px solid #ffffff18;border-radius:6px}
+@media(max-width:600px){main{padding:18px 12px 32px}.screen{min-height:210px}}
+</style>
+</head>
+<body>
+<header><div class="brand">CINEMATIC / TEST</div><a href="./index.html">← BACK TO CATALOG</a></header>
+<main>
+  <h1>Dulo player embed test</h1>
+  <p>Testing the supplied movie watch page inside CINEMATIC's player frame. This page is isolated and does not change the main player or source resolver.</p>
+  <div class="screen">
+    <iframe
+      src="https://dulo.foo/watch/movie/1003596"
+      title="Dulo movie player test"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+  <div class="actions">
+    <a href="https://dulo.foo/watch/movie/1003596" target="_blank" rel="noopener noreferrer">Open Dulo directly</a>
+  </div>
+  <div class="note">
+    <p><strong>Test on your phone:</strong> check whether the video appears, starts playing, and enters fullscreen. If the frame stays blank or shows an error, the site may not permit this page to be embedded.</p>
+    <p>TV episode URL behavior is a separate test; this page only tests the supplied movie URL.</p>
+  </div>
+</main>
+</body>
+</html>
