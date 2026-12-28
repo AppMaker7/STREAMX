@@ -86,10 +86,10 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
         (requestedType==="movie"||(Number(entry.season)===currentSeason&&Number(entry.episode)===currentEpisode)));
       return Math.max(0,Number(entry?.savedSeconds)||Number(entry?.simklResumeSeconds)||0);
     }
-    function storeProgress(seconds,duration,sourceId){
+    function storeProgress(seconds,duration,sourceId,identityKey=playbackIdentity()){
       const current=Number(seconds),total=Number(duration);
       if(!Number.isFinite(current)||current<15)return;
-      const all=readProgress(),key=playbackIdentity();
+      const all=readProgress(),key=identityKey;
       if(Number.isFinite(total)&&total>0&&current/total>=0.93){delete all[key];}
       else{all[key]={currentTime:current,duration:Number.isFinite(total)&&total>0?total:null,updatedAt:Date.now(),sourceId:sourceId||"native"};}
       try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch(error){console.warn("Cinematic: could not save playback progress.",error);}
@@ -119,10 +119,10 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
         console.debug("[Cinematic diagnostic] Provider message",{origin:event.origin,raw:event.data,parsed});
       },{signal});
     }
-    function saveContinueWatching(savedSeconds){
+    function saveContinueWatching(savedSeconds,context={season:currentSeason,episode:currentEpisode}){
       if(savedSeconds===undefined && activeMedia?.tagName==="VIDEO") savedSeconds=activeMedia.currentTime;
       const previous=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
-      const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()};
+      const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:context.season,episode:context.episode,updatedAt:Date.now()};
       if(previous?.source==="simkl"){entry.source="simkl";entry.simklProgress=previous.simklProgress;entry.simklRuntime=previous.simklRuntime;entry.simklResumeSeconds=previous.simklResumeSeconds;entry.simklId=previous.simklId;}
       const seconds=Number(savedSeconds);
       if(Number.isFinite(seconds)&&seconds>=0)entry.savedSeconds=seconds;
