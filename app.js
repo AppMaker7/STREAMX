@@ -246,7 +246,7 @@
       meta.textContent=baseMeta+(Number.isFinite(Number(entry.simklProgress))?" · SIMKL "+Math.round(Number(entry.simklProgress))+"% saved":"");
       const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent=Number.isFinite(Number(entry.simklProgress))?"▶  OPEN EPISODE":"▶  RESUME"; if(compact) resume.style.marginTop="10px";
       const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
-      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=54&"+params.toString();};
+      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}if(Number(entry.simklResumeSeconds)>0)params.set("t",String(Math.floor(Number(entry.simklResumeSeconds))));window.location.href="./player.html?build=55&"+params.toString();};
       resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
       remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();removeContinueWatching(entry.type+"-"+entry.id);});
       card.append(name,meta,resume,remove);
@@ -278,7 +278,7 @@
         if(!response.ok)return;
         const result=await response.json();
         if(!result.changed)return;
-        const catalogResponse=await fetch("./catalog.json?v=build54",{cache:"force-cache"});
+        const catalogResponse=await fetch("./catalog.json?v=build55",{cache:"force-cache"});
         const catalog=catalogResponse.ok?await catalogResponse.json():{};
         const imported=[];
         (Array.isArray(result.playbacks)?result.playbacks:[]).forEach(playback=>{
@@ -296,7 +296,9 @@
             season:type==="movie"?1:Number(playback.episode?.season)||1,
             episode:type==="movie"?1:Number(playback.episode?.number)||1,
             updatedAt,simklProgress:Number(playback.progress)||0,
-            simklId:media.ids?.simkl||null,source:"simkl"
+            simklRuntime:Number(media.runtime||playback.runtime)||0,
+            simklResumeSeconds:Number(media.runtime||playback.runtime)>0?Math.round((Number(playback.progress)||0)/100*Number(media.runtime||playback.runtime)*60):0,
+            simklId:media.ids?.simkl||media.ids?.simkl_id||null,source:"simkl"
           });
         });
         const existing=readContinueWatching().filter(entry=>entry.source!=="simkl");
@@ -348,7 +350,7 @@
           card.append(name, meta);
           const watch = () => {
             const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
-            window.location.href = "./player.html?build=54&" + params.toString();
+            window.location.href = "./player.html?build=55&" + params.toString();
           };
           card.addEventListener("click", watch);
           card.addEventListener("keydown", event => {
@@ -361,7 +363,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?v=build54", {cache:"force-cache"});
+        const response = await fetch("./catalog.json?v=build55", {cache:"force-cache"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
@@ -456,7 +458,7 @@
       play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
       play.addEventListener("click", () => {
         const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-        window.location.href = "./player.html?build=54&" + params.toString();
+        window.location.href = "./player.html?build=55&" + params.toString();
       });
       const save = document.createElement("button");
       save.className = "detail-list";
