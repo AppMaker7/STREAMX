@@ -1,6 +1,6 @@
 (() => {
   function init() {
-    const homeSections = [...document.querySelectorAll(".main-content > .hero, .main-content > .catalog-section, .main-content > .footer")];
+    const homeSections = [...document.querySelectorAll(".main-content > .poster-mosaic-hero, .main-content > .catalog-section, .main-content > .footer")];
     const library = document.getElementById("library-view");
     const pageTitle = document.getElementById("library-title");
     const pageDescription = document.getElementById("library-description");
@@ -177,29 +177,21 @@
       return moviePostersPromise;
     }
 
-    let featuredMovie = null;
-
     function renderFeaturedHero(data) {
-      const hero = document.querySelector(".hero");
-      const title = hero?.querySelector("h1");
-      const overline = hero?.querySelector(".hero-overline");
-      const description = hero?.querySelector(".hero-description");
-      const playButton = document.getElementById("featured-play");
-      const item = (data.movies || []).find(movie => movie && movie.id && (movie.backdrop || movie.poster));
-      if (!hero || !title || !item) return;
-      featuredMovie = item;
-      hero.classList.add("has-featured-art");
-      const art = item.backdrop || item.poster;
-      const artSize = item.backdrop ? "w1280" : "w780";
-      const artUrl = "https://image.tmdb.org/t/p/" + artSize + art;
-      hero.querySelector(".hero-art").style.backgroundImage =
-        "linear-gradient(90deg,rgba(8,9,13,.25),rgba(8,9,13,.05)),url('" + artUrl + "')";
-      title.textContent = item.title || item.name || "Featured";
-      overline.textContent = [item.year || "", item.genre || "FEATURED FILM"].filter(Boolean).join("  ·  ");
-      description.textContent = item.overview || "Your next watch starts here.";
-      const caption = hero.querySelector(".hero-caption");
-      if (caption) caption.lastElementChild.textContent = "NOW FEATURED";
-      if (playButton) playButton.setAttribute("aria-label", "Play " + (item.title || "featured movie"));
+      const mosaic = document.getElementById("poster-mosaic");
+      if (!mosaic) return;
+      mosaic.replaceChildren();
+      const groups = [data.movies || [], data.series || [], data.anime || []];
+      const picks = groups.flatMap(group => group.filter(item => item && item.poster).slice(0, 12));
+      const fragment = document.createDocumentFragment();
+      picks.slice(0, 36).forEach(item => {
+        const tile = document.createElement("div");
+        tile.className = "mosaic-poster";
+        tile.style.backgroundImage = "url(https://image.tmdb.org/t/p/w500" + item.poster + ")";
+        tile.setAttribute("aria-label", item.title || item.name || "Catalog artwork");
+        fragment.appendChild(tile);
+      });
+      mosaic.appendChild(fragment);
     }
 
     function renderHomeTracks(data) {
@@ -516,11 +508,6 @@
       if (!control) return;
       event.preventDefault();
       showView(control.dataset.view);
-    });
-    document.getElementById("featured-play")?.addEventListener("click", () => {
-      if (!featuredMovie?.id) return;
-      const params = new URLSearchParams({type:"movie",id:String(featuredMovie.id)});
-      window.location.href = "./player.html?" + params.toString();
     });
     searchInput.addEventListener("input", event => {
       activeQuery = event.target.value.trim().toLowerCase();
