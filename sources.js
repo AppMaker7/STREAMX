@@ -28,7 +28,8 @@
     if (item.type === "movie" && /^\d+$/.test(itemId)) {
       return safeUrl("https://dulo.foo/watch/movie/" + itemId);
     }
-    if (item.type !== "movie" && itemId === "224377") {
+    // TV catalog entries also use TMDB IDs; resolve every numeric show ID.
+    if (item.type === "tv" && /^\d+$/.test(itemId)) {
       return safeUrl("https://dulo.foo/watch/tv/" + itemId + "?s=" + season + "&e=" + episode);
     }
 
