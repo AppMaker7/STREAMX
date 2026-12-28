@@ -25,7 +25,7 @@
     // Dulo uses TMDB movie IDs in its /watch/movie/{id} route.
     // All 646 CINEMATIC movie catalog entries use numeric TMDB IDs.
     const itemId = String(item.id || "");
-    if (item.type === "movie" && /^\\d+$/.test(itemId)) {
+    if (item.type === "movie" && /^\d+$/.test(itemId)) {
       return safeUrl("https://dulo.foo/watch/movie/" + itemId);
     }
     if (item.type !== "movie" && itemId === "224377") {
