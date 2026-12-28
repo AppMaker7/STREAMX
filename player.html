@@ -97,12 +97,17 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     function readContinueWatching(){
       try{const entries=JSON.parse(localStorage.getItem(CONTINUE_KEY)||"[]");return(Array.isArray(entries)?entries:[]).filter(entry=>entry&&entry.id&&entry.type).sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);}catch{return[];}
     }
+    function continueKey(entry){
+      return entry.type+"-"+entry.id+(entry.type==="movie"?"":"-"+(entry.season||1)+"-"+(entry.episode||1));
+    }
     function upsertContinueWatching(entry){
-      const key=entry.type+"-"+entry.id;
-      const next=[entry,...readContinueWatching().filter(saved=>saved.type+"-"+saved.id!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
+      const key=continueKey(entry);
+      const next=[entry,...readContinueWatching().filter(saved=>continueKey(saved)!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
       try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Cinematic: could not save Continue Watching.",error);}
     }
     let activeMedia=null;
+    let activeProgressKey=null;
+    let activePlaybackContext=null;
     let lastProgressWrite=0;
     let messageDiagnosticController=null;
     function watchProviderMessages(frame){
@@ -121,13 +126,21 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     }
     function saveContinueWatching(savedSeconds,context={season:currentSeason,episode:currentEpisode}){
       if(savedSeconds===undefined && activeMedia?.tagName==="VIDEO") savedSeconds=activeMedia.currentTime;
-      const previous=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
       const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:context.season,episode:context.episode,updatedAt:Date.now()};
+      const previous=readContinueWatching().find(saved=>continueKey(saved)===continueKey(entry));
       if(previous?.source==="simkl"){entry.source="simkl";entry.simklProgress=previous.simklProgress;entry.simklRuntime=previous.simklRuntime;entry.simklResumeSeconds=previous.simklResumeSeconds;entry.simklId=previous.simklId;}
       const seconds=Number(savedSeconds);
       if(Number.isFinite(seconds)&&seconds>=0)entry.savedSeconds=seconds;
       else if(Number.isFinite(Number(previous?.savedSeconds))&&Number(previous.savedSeconds)>=0)entry.savedSeconds=Number(previous.savedSeconds);
       upsertContinueWatching(entry);
+    }
+    function flushActivePlayback(){
+      if(activeMedia?.tagName!=="VIDEO")return;
+      const seconds=Number(activeMedia.currentTime),duration=Number(activeMedia.duration);
+      if(!Number.isFinite(seconds)||seconds<15)return;
+      const context=activePlaybackContext||{season:currentSeason,episode:currentEpisode};
+      storeProgress(seconds,duration,"native",activeProgressKey||playbackIdentity());
+      saveContinueWatching(seconds,context);
     }
     titleNode.textContent=title;
     $("kind").textContent=requestedType==="movie"?"FEATURE FILM":requestedType==="anime"?"ANIME SERIES":"TV SERIES";
