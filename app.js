@@ -242,8 +242,9 @@
       } else if (!compact) card.style.backgroundImage="linear-gradient(145deg,#353b43,#111319)";
       const name=document.createElement("strong"); if(!compact) name.className="poster-title"; name.textContent=entry.title||"Untitled";
       const meta=document.createElement(compact?"div":"small"); if(compact) meta.className="library-card-meta";
-      meta.textContent=entry.type==="movie"?(compact?"Movie · Resume from start":"MOVIE"):(entry.type==="anime"?"ANIME":"TV SHOW")+" · S"+(entry.season||1)+" E"+(entry.episode||1);
-      const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent="▶  RESUME"; if(compact) resume.style.marginTop="10px";
+      const baseMeta=entry.type==="movie"?(compact?"Movie · Resume from start":"MOVIE"):(entry.type==="anime"?"ANIME":"TV SHOW")+" · S"+(entry.season||1)+" E"+(entry.episode||1);
+      meta.textContent=baseMeta+(Number.isFinite(Number(entry.simklProgress))?" · SIMKL "+Math.round(Number(entry.simklProgress))+"% saved":"");
+      const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent=Number.isFinite(Number(entry.simklProgress))?"▶  OPEN EPISODE":"▶  RESUME"; if(compact) resume.style.marginTop="10px";
       const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
       const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=54&"+params.toString();};
       resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
@@ -262,6 +263,50 @@
       if(entries.length) entries.forEach(entry=>grid.appendChild(makeContinueWatchingCard(entry,true)));
       else grid.innerHTML='<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
     }
+    async function syncSimklPlayback() {
+      const connectButton=document.getElementById("simkl-connect");
+      if(!connectButton?.classList.contains("is-connected"))return;
+      const activityKey="cinematic-simkl-playback-activity";
+      let previous="";
+      try{previous=localStorage.getItem(activityKey)||"";}catch{}
+      try{
+        const response=await fetch("/api/simkl/playback?since="+encodeURIComponent(previous),{
+          credentials:"same-origin",cache:"no-store"
+        });
+        if(!response.ok)return;
+        const result=await response.json();
+        if(!result.changed)return;
+        const catalogResponse=await fetch("./catalog.json?v=build54",{cache:"force-cache"});
+        const catalog=catalogResponse.ok?await catalogResponse.json():{};
+        const imported=[];
+        (Array.isArray(result.playbacks)?result.playbacks:[]).forEach(playback=>{
+          const media=playback.type==="movie"?playback.movie:(playback.anime||playback.show);
+          const tmdbId=media?.ids?.tmdb;
+          if(!media?.title||!tmdbId)return;
+          const type=playback.type==="movie"?"movie":playback.anime?"anime":"tv";
+          const category=type==="movie"?"movies":type==="anime"?"anime":"series";
+          const catalogItem=(catalog[category]||[]).find(item=>String(item.id)===String(tmdbId));
+          const updatedAt=Date.parse(playback.paused_at)||Date.now();
+          imported.push({
+            id:String(tmdbId),type,title:media.title,year:media.year||"",
+            poster:catalogItem?.poster||"",backdrop:catalogItem?.backdrop||"",
+            season:type==="movie"?1:Number(playback.episode?.season)||1,
+            episode:type==="movie"?1:Number(playback.episode?.number)||1,
+            updatedAt,simklProgress:Number(playback.progress)||0,
+            simklId:media.ids?.simkl||null,source:"simkl"
+          });
+        });
+        const existing=readContinueWatching().filter(entry=>entry.source!=="simkl");
+        const merged=[...existing,...imported]
+          .sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
+        try{
+          localStorage.setItem(CONTINUE_KEY,JSON.stringify(merged));
+          if(typeof result.fingerprint==="string")localStorage.setItem(activityKey,result.fingerprint);
+        }catch(error){console.warn("Cinematic: could not save SIMKL playback sync.",error);}
+        refreshContinueWatchingViews();
+      }catch(error){console.warn("Cinematic: SIMKL playback sync unavailable.",error);}
+    }
+
     function renderHomeTracks(data) {
       renderContinueWatching(data);
       const definitions = [
@@ -600,6 +645,7 @@
     document.querySelector(".mobile-brand")?.addEventListener("click", () => showView("home"));
     window.cinematicShowView = showView;
     loadTmdbCatalog();
+    syncSimklPlayback();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
