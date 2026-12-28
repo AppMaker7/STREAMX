@@ -194,8 +194,54 @@
       mosaic.appendChild(fragment);
     }
 
+    function readContinueWatching() {
+      try {
+        const entries = JSON.parse(localStorage.getItem("relics-continue-watching") || "[]");
+        return Array.isArray(entries) ? entries.filter(entry => entry && entry.id && entry.type) : [];
+      } catch { return []; }
+    }
+
+    function renderContinueWatching(data) {
+      const section = document.getElementById("continue-watching-section");
+      const track = document.getElementById("continue-track");
+      if (!section || !track) return;
+      const entries = readContinueWatching();
+      track.replaceChildren();
+      section.hidden = entries.length === 0;
+      entries.forEach(entry => {
+        const card = document.createElement("article");
+        card.className = "poster home-poster";
+        card.tabIndex = 0;
+        card.setAttribute("role","link");
+        card.setAttribute("aria-label","Resume " + entry.title);
+        if (entry.poster) card.style.backgroundImage = "linear-gradient(90deg,rgba(8,9,13,.94),rgba(8,9,13,.22)),url(https://image.tmdb.org/t/p/w500" + entry.poster + ")";
+        else card.style.backgroundImage = "linear-gradient(145deg,#353b43,#111319)";
+        const name = document.createElement("strong");
+        name.className = "poster-title";
+        name.textContent = entry.title || "Untitled";
+        const meta = document.createElement("small");
+        meta.textContent = entry.type === "movie" ? "MOVIE" : (entry.type === "anime" ? "ANIME" : "TV SHOW") + "  ·  " + "S" + (entry.season || 1) + " E" + (entry.episode || 1);
+        const resume = document.createElement("span");
+        resume.className = "resume-label";
+        resume.textContent = "▶  RESUME";
+        card.append(name,meta,resume);
+        const go = () => {
+          const params = new URLSearchParams({type:entry.type,id:String(entry.id)});
+          if (entry.type !== "movie") {
+            params.set("season",String(entry.season || 1));
+            params.set("episode",String(entry.episode || 1));
+          }
+          window.location.href = "./player.html?" + params.toString();
+        };
+        card.addEventListener("click",go);
+        card.addEventListener("keydown",event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();go();} });
+        track.appendChild(card);
+      });
+    }
+
     function renderHomeTracks(data) {
       renderFeaturedHero(data);
+      renderContinueWatching(data);
       const definitions = [
         ["movie-track", data.movies || [], "movie", "FILM"],
         ["series-track", data.series || [], "tv", "SERIES"],
@@ -470,7 +516,44 @@
         grid.replaceChildren();
         let saved = [];
         try { saved = JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); } catch {}
-        if (view === "my-list" && saved.length) {
+        if (view === "history") {
+          const entries = readContinueWatching();
+          if (entries.length) {
+            entries.forEach(entry => {
+              const card = document.createElement("article");
+              card.className = "library-card";
+              const poster = document.createElement("div");
+              poster.className = "library-poster";
+              if (entry.poster) {
+                const img = document.createElement("img");
+                img.className = "catalog-poster-image";
+                img.src = "https://image.tmdb.org/t/p/w500" + entry.poster;
+                img.alt = entry.title + " poster";
+                poster.appendChild(img);
+              }
+              const name = document.createElement("strong");
+              name.textContent = entry.title || "Untitled";
+              poster.appendChild(name);
+              const meta = document.createElement("div");
+              meta.className = "library-card-meta";
+              meta.textContent = entry.type === "movie" ? "Movie · Resume from start" : (entry.type === "anime" ? "Anime" : "TV Show") + " · Season " + (entry.season || 1) + ", Episode " + (entry.episode || 1);
+              const resume = document.createElement("button");
+              resume.className = "detail-play";
+              resume.type = "button";
+              resume.textContent = "▶  RESUME";
+              resume.style.marginTop = "10px";
+              resume.addEventListener("click",() => {
+                const params = new URLSearchParams({type:entry.type,id:String(entry.id)});
+                if(entry.type !== "movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}
+                window.location.href = "./player.html?" + params.toString();
+              });
+              card.append(poster,meta,resume);
+              grid.appendChild(card);
+            });
+          } else {
+            grid.innerHTML = '<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
+          }
+        } else if (view === "my-list" && saved.length) {
           saved.forEach(entry => {
             const item = [entry.title,entry.year,entry.genre,entry.overview,entry.art,"",entry.posterPath,entry.tmdbId,entry.seasons || []];
             const card = document.createElement("article");
@@ -495,7 +578,7 @@
             grid.appendChild(card);
           });
         } else {
-          grid.innerHTML = '<div class="empty-state"><span class="empty-mark">C</span><h2>' + (view === "my-list" ? "Your list is empty" : "Nothing here yet") + '</h2><p>' + (view === "my-list" ? "Save titles with the Add to My List button." : "Your recently watched titles will appear here.") + '</p></div>';
+          grid.innerHTML = '<div class="empty-state"><span class="empty-mark">C</span><h2>' + ("Your list is empty") + '</h2><p>' + ("Save titles with the Add to My List button.") + '</p></div>';
         }
       } else {
         return showView("home");
