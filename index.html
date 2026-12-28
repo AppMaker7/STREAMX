@@ -107,7 +107,7 @@
 .mosaic-explore span{margin-left:12px;font-size:14px}
 .mosaic-label{position:absolute;right:22px;top:22px;color:#ffffffb0;font-size:8px;letter-spacing:.22em}
 @media(max-width:640px){.poster-mosaic-hero{height:290px;margin-bottom:31px;border-radius:5px}.poster-mosaic{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:5px;inset:-8px}.mosaic-poster{opacity:.72}.mosaic-shade{background:linear-gradient(90deg,#08090df2 0%,#08090dd9 38%,#08090d8a 100%),linear-gradient(0deg,#08090dc4,transparent 65%)}.mosaic-copy{left:21px;right:18px;bottom:25px}.mosaic-copy h1{font-size:clamp(39px,10vw,48px)}.mosaic-copy>p:not(.section-kicker){font-size:11px;margin:12px 0 16px}.mosaic-label{right:12px;top:13px;font-size:7px}}
-</style><script src="app.js?v=20261227-27" defer></script>
+.continue-section .poster{flex-basis:190px;height:125px;justify-content:center;padding:12px;background-position:center 35%;}.continue-section .poster:after{background:linear-gradient(90deg,#08090df0,#08090d55 85%),linear-gradient(0deg,#08090d88,transparent)}.continue-section .poster-title{font-size:14px}.continue-section .resume-label{font-size:8px;letter-spacing:.14em;color:#fff;margin-top:8px;position:relative;z-index:1}.continue-section .resume-progress{height:3px;background:#ffffff40;position:absolute;left:0;right:0;bottom:0}.continue-section .resume-progress span{display:block;height:100%;width:100%;background:#fff}@media(max-width:640px){.continue-section .poster{flex-basis:165px;height:112px}}\n</style><script src="app.js?v=20261227-28" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -130,9 +130,10 @@
 <section id="library-view" class="library-view" hidden><div class="library-heading"><p class="section-kicker">THE RELICS COLLECTION</p><h1 id="library-title">Movies</h1><p id="library-description"></p></div><div class="library-toolbar"><div id="library-filters" class="library-filters"></div><input id="library-search" class="library-search" type="search" placeholder="Search this section..." aria-label="Search this section"></div><div id="library-grid" class="library-grid"></div></section>
 
 <section class="poster-mosaic-hero" aria-label="Find your next watch"><div class="poster-mosaic" id="poster-mosaic" aria-hidden="true"></div><div class="mosaic-shade"></div><div class="mosaic-copy"><p class="section-kicker">MOVIES · SERIES · ANIME</p><h1>Find your<br><em>next watch.</em></h1><p>All your favorites, together in one place.</p><button class="mosaic-explore" data-view="movies">EXPLORE THE COLLECTION <span>↗</span></button></div><span class="mosaic-label">THE RELICS COLLECTION</span></section>
+<section class="catalog-section continue-section" id="continue-watching-section" hidden><div class="section-heading"><div><p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p><h2>Continue Watching</h2></div><button class="see-all" data-view="history">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="continue-track"></div></section>
 <section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">THE BIG SCREEN</p><h2>Popular Movies</h2></div><button class="see-all" data-view="movies">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="movie-track"></div></section>
 <section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">YOUR NEXT BINGE</p><h2>Popular TV Shows</h2></div><button class="see-all" data-view="series">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="series-track"></div></section>
 <section class="catalog-section last-section"><div class="section-heading"><div><p class="section-kicker">ANIMATION SPOTLIGHT</p><h2>Popular Anime</h2></div><button class="see-all" data-view="anime">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="anime-track"></div></section>
-<footer class="footer">Relics <span>BUILD 17 · DESIGNED FOR YOUR NEXT WATCH</span></footer>
+<footer class="footer">Relics <span>BUILD 18 · DESIGNED FOR YOUR NEXT WATCH</span></footer>
 </main></div>
 </body></html>
