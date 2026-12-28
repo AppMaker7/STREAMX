@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>Cinematic — Anime Source Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
+header{height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{font-size:17px;font-weight:750;letter-spacing:.02em}
+a{color:#d6c09a;text-decoration:none;font-size:12px}
+main{width:min(1100px,92vw);margin:32px auto 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:#c6a36a;font-weight:800}
+h1{font-size:clamp(25px,4vw,38px);margin:8px 0}
+p{color:#aeb1bb;font-size:13px;line-height:1.65}
+.screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #ffffff24;border-radius:8px;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.open{display:inline-flex;padding:12px 16px;background:#c6a36a;color:#111319;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.note{margin-top:18px;padding:14px 16px;border:1px solid #ffffff18;border-radius:6px;background:#ffffff06}
+@media(max-width:600px){header{padding:0 14px}main{width:auto;margin:22px 14px 40px}.screen{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<header><div class="brand">Cinematic</div><a href="./index.html">← BACK TO CATALOG</a></header>
+<main>
+<p class="kicker">PROVIDER COMPATIBILITY CHECK</p>
+<h1>Anime source test</h1>
+<p>Testing the AnimeStream page supplied for this integration. This is a separate test page; it does not change the main anime player.</p>
+<div class="screen"><iframe src="https://anime.uniquestream.net/watch/48gcw1oj/Ryomen-Sukuna" title="AnimeStream compatibility test" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="actions"><a class="open" href="https://anime.uniquestream.net/watch/48gcw1oj/Ryomen-Sukuna" target="_blank" rel="noopener noreferrer">OPEN SOURCE DIRECTLY</a></div>
+<div class="note"><p><strong>Test:</strong> Check whether the player appears inside the box, whether playback starts, and whether it works in mobile fullscreen. If the box stays blank or shows a refusal message, the provider may block iframe embedding.</p></div>
+</main>
+</body>
+</html>
