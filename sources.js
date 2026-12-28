@@ -22,9 +22,15 @@
     const episode = Number(settings.episode || 1);
     if (!item) return null;
 
-    // Explicitly tested Dulo embeds. Keep mappings limited to verified title IDs.
+    // Movie IDs extracted from the Dulo Movies catalog page.
+    // Dulo movie watch routes use /watch/movie/{id}.
     const itemId = String(item.id || "");
-    if (item.type === "movie" && itemId === "1003596") {
+    const duloMovieIds = new Set([
+      "1003596", "1170608", "1620334", "969681", "1457866",
+      "771", "1145110", "940009", "1260649", "1368337",
+      "1562642", "1623160", "693134", "1300968", "438631"
+    ]);
+    if (item.type === "movie" && duloMovieIds.has(itemId)) {
       return safeUrl("https://dulo.foo/watch/movie/" + itemId);
     }
     if (item.type !== "movie" && itemId === "224377") {
