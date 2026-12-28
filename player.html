@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<title>Relics — Player</title>
+<title>Veyra — Player</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08090d;color:#f6f4ef;font-family:Inter,system-ui,sans-serif}
 header{height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
-.brand{font-size:12px;font-weight:900;letter-spacing:.2em}a{color:#d6c09a;text-decoration:none;font-size:11px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em}.player-brand-mark{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center}.player-brand-mark svg{width:30px;height:30px}a{color:#d6c09a;text-decoration:none;font-size:11px}
 main{max-width:1450px;margin:auto;padding:28px 4vw 60px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
 .screen{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #ffffff20;border-radius:7px;overflow:hidden;display:grid;place-items:center}
@@ -30,12 +30,12 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
 </style>
 </head>
 <body>
-<header><div class="brand">Relics</div><a href="./index.html">← BACK TO CATALOG</a></header>
+<header><div class="brand"><span class="player-brand-mark"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false"><path d="M18 2.8 31.2 10.4v15.2L18 33.2 4.8 25.6V10.4L18 2.8Z" fill="none" stroke="#d9dde5" stroke-width="1.45"/><path d="m11.3 11.2 6.7 14.1 6.7-14.1" fill="none" stroke="#f2f3f5" stroke-width="2.15" stroke-linecap="square" stroke-linejoin="miter"/><path d="M18 5.9v4.2" stroke="#c5a978" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Veyra</span></div><a href="./index.html">← BACK TO CATALOG</a></header>
 <main>
   <div class="layout">
     <section>
       <div class="screen" id="screen"><div class="notice"><h2>Loading title…</h2><p>Retrieving catalog details.</p></div></div>
-      <div class="info"><div class="eyebrow" id="kind">PLAYER</div><h1 id="title">CINEMATIC</h1><p class="muted" id="metadata"></p><p class="muted" id="overview"></p></div>
+      <div class="info"><div class="eyebrow" id="kind">PLAYER</div><h1 id="title">Veyra</h1><p class="muted" id="metadata"></p><p class="muted" id="overview"></p></div>
     </section>
     <aside class="panel" id="episode-panel" hidden>
       <h2>Episodes</h2><div class="controls"><select id="season" aria-label="Choose season"></select></div><div class="episodes" id="episodes"></div>
@@ -43,7 +43,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   </div>
   <section class="player-debug" id="player-debug" aria-live="polite">
     <h2>Temporary Player Diagnostics</h2>
-    <p class="debug-hint">This panel captures messages received by Relics while the embedded player is open. Play, pause, and scrub to check whether Dulo sends playback progress.</p>
+    <p class="debug-hint">This panel captures messages received by Veyra while the embedded player is open. Play, pause, and scrub to check whether Dulo sends playback progress.</p>
     <div class="debug-status" id="debug-status">Listening for player messages…</div>
     <pre class="debug-output" id="debug-output">No messages received yet.</pre>
   </section>
@@ -106,7 +106,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     function upsertContinueWatching(entry){
       const key=entry.type+"-"+entry.id;
       const next=[entry,...readContinueWatching().filter(saved=>saved.type+"-"+saved.id!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
-      try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Relics: could not save Continue Watching.",error);}
+      try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Veyra: could not save Continue Watching.",error);}
     }
     function saveContinueWatching(){
       upsertContinueWatching({id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()});
