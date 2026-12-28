@@ -8,7 +8,7 @@
     const filters = document.getElementById("library-filters");
     const searchInput = document.getElementById("library-search");
     if (!library || !pageTitle || !pageDescription || !grid || !filters || !searchInput) {
-      console.error("CINEMATIC: library markup is missing.");
+      console.error("Cinematic: library markup is missing.");
       return;
     }
 
@@ -69,14 +69,14 @@
               const image = page.originalimage?.source || page.thumbnail?.source;
               if (image) map[movieTitle.toLowerCase()] = image;
             } catch (error) {
-              console.warn("CINEMATIC: poster unavailable for " + movieTitle, error);
+              console.warn("Cinematic: poster unavailable for " + movieTitle, error);
             }
           }
         });
         await Promise.all(workers);
         return map;
       })().catch(error => {
-        console.warn("CINEMATIC: poster artwork could not be loaded.", error);
+        console.warn("Cinematic: poster artwork could not be loaded.", error);
         return {};
       });
       return marvelPostersPromise;
@@ -86,7 +86,7 @@
       section.className = "marvel-collection";
       const heading = document.createElement("div");
       heading.className = "marvel-heading";
-      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL CINEMATIC UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
+      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL Cinematic UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
       const track = document.createElement("div");
       track.className = "marvel-track";
       let lastPhase = 0;
@@ -164,14 +164,14 @@
               const image = page.originalimage?.source || page.thumbnail?.source;
               if (image) map[movieTitle.toLowerCase()] = image;
             } catch (error) {
-              console.warn("CINEMATIC: movie poster unavailable for " + movieTitle, error);
+              console.warn("Cinematic: movie poster unavailable for " + movieTitle, error);
             }
           }
         });
         await Promise.all(workers);
         return map;
       })().catch(error => {
-        console.warn("CINEMATIC: movie artwork could not be loaded.", error);
+        console.warn("Cinematic: movie artwork could not be loaded.", error);
         return {};
       });
       return moviePostersPromise;
@@ -210,12 +210,12 @@
       const key = entry.type + "-" + entry.id;
       const next = [entry, ...readContinueWatching().filter(item => item.type + "-" + item.id !== key)]
         .sort((a,b) => (Number(b.updatedAt)||0) - (Number(a.updatedAt)||0)).slice(0,30);
-      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("CINEMATIC: could not update Continue Watching.",error); }
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Cinematic: could not update Continue Watching.",error); }
       refreshContinueWatchingViews();
     }
     function removeContinueWatching(key) {
       const next = readContinueWatching().filter(entry => entry.type + "-" + entry.id !== key);
-      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("CINEMATIC: could not update Continue Watching.",error); }
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Cinematic: could not update Continue Watching.",error); }
       refreshContinueWatchingViews();
     }
     function refreshContinueWatchingViews() {
@@ -276,7 +276,13 @@
           card.setAttribute("aria-label", "Watch " + title);
           card.title = "Watch " + title;
           if (item.poster) {
-            card.style.backgroundImage = "linear-gradient(0deg,rgba(8,9,13,.96),rgba(8,9,13,0) 72%),url(https://image.tmdb.org/t/p/w500" + item.poster + ")";
+            const artwork = document.createElement("img");
+            artwork.className = "home-poster-art";
+            artwork.alt = "";
+            artwork.loading = "lazy";
+            artwork.decoding = "async";
+            artwork.src = "https://image.tmdb.org/t/p/w342" + item.poster;
+            card.appendChild(artwork);
           } else {
             card.style.backgroundImage = "linear-gradient(145deg,#4a4b55,#171923 65%,#090a0e)";
           }
@@ -301,7 +307,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
+        const response = await fetch("./catalog.json?v=build30", {cache:"force-cache"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
@@ -334,14 +340,14 @@
           renderFilters();
           renderCards();
         }
-        console.info("CINEMATIC: catalog loaded", {
+        console.info("Cinematic: catalog loaded", {
           movies: catalogs.movies.items.length,
           series: catalogs.series.items.length,
           anime: catalogs.anime.items.length,
           generatedAt: data.generated_at || null
         });
       } catch (error) {
-        console.warn("CINEMATIC: using built-in catalog until the TMDB catalog is generated.", error);
+        console.warn("Cinematic: using built-in catalog until the TMDB catalog is generated.", error);
       }
     }
 
@@ -379,7 +385,7 @@
       content.className = "title-detail-content";
       const kicker = document.createElement("p");
       kicker.className = "detail-kicker";
-      kicker.textContent = type === "movies" ? "CINEMATIC  /  FILM" : type === "anime" ? "CINEMATIC  /  ANIME" : "CINEMATIC  /  SERIES";
+      kicker.textContent = type === "movies" ? "Cinematic  /  FILM" : type === "anime" ? "Cinematic  /  ANIME" : "Cinematic  /  SERIES";
       const heading = document.createElement("h2");
       heading.textContent = title;
       const meta = document.createElement("p");
