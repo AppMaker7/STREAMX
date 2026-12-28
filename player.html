@@ -147,8 +147,8 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     metaNode.textContent=[item.year,item.genre,item.rating?("Rating "+item.rating):""].filter(Boolean).join(" · ");
     overviewNode.textContent=item.overview||"";
     let currentSeason=seasonParam,currentEpisode=episodeParam;
-    window.addEventListener("pagehide",()=>saveContinueWatching());
-    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveContinueWatching();});
+    window.addEventListener("pagehide",flushActivePlayback);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushActivePlayback();});
     const seasons=Array.isArray(item.seasons)
       ? item.seasons.filter(s=>Number.isInteger(Number(s.season_number))&&Number(s.season_number)>=0)
         .sort((a,b)=>Number(a.season_number)-Number(b.season_number))
@@ -176,7 +176,10 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     }
     function loadSelected(){
       if(messageDiagnosticController){messageDiagnosticController.abort();messageDiagnosticController=null;}
-      saveContinueWatching();
+      flushActivePlayback();
+      activeMedia=null;
+      activeProgressKey=playbackIdentity();
+      activePlaybackContext={season:currentSeason,episode:currentEpisode};
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
       const url=source?new URL(source,location.href):null;
       const resumeAt=Math.max(0,Math.floor(getSavedSeconds()||Number(params.get("t"))||0));
@@ -189,15 +192,16 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       activeMedia=media;
       if(media.tagName==="VIDEO"){
         media.controls=true;media.playsInline=true;media.src=url.href;
-        const saved=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
         media.addEventListener("loadedmetadata",()=>{
-          const resumeAt=Number(saved?.savedSeconds)||0;
+          const resumeAt=getSavedSeconds();
           if(resumeAt>0&&Number.isFinite(media.duration)&&resumeAt<media.duration-3) media.currentTime=resumeAt;
         },{once:true});
         media.addEventListener("timeupdate",()=>{
           const now=Date.now();
-          if(now-lastProgressWrite>8000){lastProgressWrite=now;saveContinueWatching(media.currentTime);}
+          if(now-lastProgressWrite>10000){lastProgressWrite=now;storeProgress(media.currentTime,media.duration,"native",activeProgressKey);saveContinueWatching(media.currentTime,activePlaybackContext);}
         });
+        media.addEventListener("pause",flushActivePlayback);
+        media.addEventListener("ended",()=>{storeProgress(media.duration,media.duration,"native",activeProgressKey);});
       }else{
         watchProviderMessages(media);
         media.title=title+" player";media.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
