@@ -94,7 +94,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     metaNode.textContent=[item.year,item.genre,item.rating?("Rating "+item.rating):""].filter(Boolean).join(" · ");
     overviewNode.textContent=item.overview||"";
     let currentSeason=seasonParam,currentEpisode=episodeParam;
-    window.addEventListener("pagehide",saveContinueWatching);
+    window.addEventListener("pagehide",()=>saveContinueWatching());
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveContinueWatching();});
     const seasons=Array.isArray(item.seasons)
       ? item.seasons.filter(s=>Number.isInteger(Number(s.season_number))&&Number(s.season_number)>=0)
