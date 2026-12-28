@@ -234,7 +234,8 @@
           "",
           item.poster || "",
           item.id || null,
-          item.seasons || []
+          item.seasons || [],
+          item.backdrop || ""
         ]);
         if (Array.isArray(data.movies) && data.movies.length) {
           catalogs.movies.items = toItems(data.movies);
@@ -278,90 +279,86 @@
       });
     }
     function openTitleDetails(item, type) {
-      const [title, year, genre, overview, art, wikiTitle, posterPath, tmdbId, seasons] = item;
+      const [title, year, genre, overview, art, wikiTitle, posterPath, tmdbId, seasons, backdropPath] = item;
       document.querySelector(".title-detail-overlay")?.remove();
       const overlay = document.createElement("div");
       overlay.className = "title-detail-overlay";
       const panel = document.createElement("section");
       panel.className = "title-detail-panel";
-      const poster = document.createElement("div");
-      poster.className = "title-detail-poster";
-      if (posterPath) poster.style.backgroundImage = "url(https://image.tmdb.org/t/p/w780" + posterPath + ")";
-      else poster.style.background = art;
-      const content = document.createElement("div");
-      content.className = "title-detail-content";
+      const backdrop = backdropPath || posterPath;
+      if (backdrop) panel.style.backgroundImage = "linear-gradient(90deg,#08090df5 0%,#08090dbd 43%,#08090d30 100%),linear-gradient(0deg,#08090df2 0%,transparent 70%),url(https://image.tmdb.org/t/p/original" + backdrop + ")";
+      else panel.style.backgroundImage = "linear-gradient(90deg,#08090df2,#08090d55),"+art;
       const close = document.createElement("button");
       close.className = "detail-close";
       close.type = "button";
       close.textContent = "×";
       close.setAttribute("aria-label","Close details");
       close.addEventListener("click", () => overlay.remove());
+      const content = document.createElement("div");
+      content.className = "title-detail-content";
       const kicker = document.createElement("p");
-      kicker.className = "section-kicker";
-      kicker.textContent = type === "movies" ? "CINEMATIC FILM" : type === "anime" ? "CINEMATIC ANIME" : "CINEMATIC SERIES";
+      kicker.className = "detail-kicker";
+      kicker.textContent = type === "movies" ? "CINEMATIC  /  FILM" : type === "anime" ? "CINEMATIC  /  ANIME" : "CINEMATIC  /  SERIES";
       const heading = document.createElement("h2");
       heading.textContent = title;
       const meta = document.createElement("p");
       meta.className = "detail-meta";
-      meta.textContent = [year,genre].filter(Boolean).join("  •  ");
+      meta.textContent = [year,genre].filter(Boolean).join("   •   ");
       const description = document.createElement("p");
       description.className = "detail-overview";
       description.textContent = overview || "No overview is available for this title yet.";
+      const actions = document.createElement("div");
+      actions.className = "detail-actions";
+      const play = document.createElement("button");
+      play.className = "detail-play";
+      play.type = "button";
+      play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
+      play.addEventListener("click", () => {
+        const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
+        window.location.href = "./player.html?" + params.toString();
+      });
       const save = document.createElement("button");
-      save.className = "primary-button detail-save";
+      save.className = "detail-list";
       save.type = "button";
       const saved = () => {
         try { return JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); }
         catch { return []; }
       };
       const updateSaveLabel = () => {
-        save.textContent = saved().some(entry => entry.title === title && entry.type === type) ? "✓  IN MY LIST" : "+  ADD TO MY LIST";
+        const isSaved = saved().some(entry => entry.title === title && entry.type === type);
+        save.textContent = isSaved ? "✓  IN MY LIST" : "+  MY LIST";
+        save.classList.toggle("is-saved",isSaved);
       };
       updateSaveLabel();
       save.addEventListener("click", () => {
         const list = saved();
         const index = list.findIndex(entry => entry.title === title && entry.type === type);
         if (index >= 0) list.splice(index,1);
-        else list.push({title,year,genre,overview,art,posterPath,type,tmdbId,seasons});
+        else list.push({title,year,genre,overview,art,posterPath,backdropPath,type,tmdbId,seasons});
         localStorage.setItem("cinematic-my-list",JSON.stringify(list));
         updateSaveLabel();
       });
-      if (type === "movies") {
-        const watchMovie = document.createElement("button");
-        watchMovie.className = "primary-button";
-        watchMovie.type = "button";
-        watchMovie.textContent = "▶  WATCH MOVIE";
-        watchMovie.style.margin = "8px 0 4px";
-        watchMovie.style.minHeight = "48px";
-        watchMovie.addEventListener("click", () => {
-          const params = new URLSearchParams({type:"movie",id:String(tmdbId || "")});
-          window.location.href = "./player.html?" + params.toString();
-        });
-        content.append(kicker,heading,meta,description,watchMovie,save);
-      } else {
-        content.append(kicker,heading,meta,description,save);
+      actions.append(play,save);
+      content.append(kicker,heading,meta,description,actions);
+      if ((type === "series" || type === "anime") && Array.isArray(seasons) && seasons.length) {
+        const seasonInfo = document.createElement("p");
+        seasonInfo.className = "detail-season-info";
+        const total = seasons.reduce((sum,s)=>sum+(Number(s.episode_count)||0),0);
+        seasonInfo.textContent = seasons.length + (seasons.length===1?" season":" seasons") + "  ·  " + total + " episodes listed";
+        content.append(seasonInfo);
       }
-      if (type === "series" || type === "anime") {
-        const episodes = document.createElement("button");
-        episodes.className = "secondary-button";
-        episodes.type = "button";
-        episodes.textContent = "BROWSE EPISODES";
-        episodes.style.marginTop = "12px";
-        episodes.addEventListener("click", () => {
-          const params = new URLSearchParams({type:type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-          window.location.href = "./player.html?" + params.toString();
-        });
-        content.appendChild(episodes);
-      }
-      panel.append(poster,content,close);
+      panel.append(content,close);
       overlay.appendChild(panel);
       overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
-      document.addEventListener("keydown", function closeOnEscape(event) {
-        if (event.key === "Escape") { overlay.remove(); document.removeEventListener("keydown",closeOnEscape); }
-      });
+      const closeOnEscape = event => {
+        if (event.key === "Escape") {
+          overlay.remove();
+          document.removeEventListener("keydown",closeOnEscape);
+        }
+      };
+      document.addEventListener("keydown",closeOnEscape);
       document.body.appendChild(overlay);
     }
-
 
     function renderCards() {
       grid.replaceChildren();
