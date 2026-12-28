@@ -101,7 +101,7 @@
         const openMovie = () => {
           if (!movieId) return;
           const params = new URLSearchParams({type:"movie",id:String(movieId),title,year});
-          window.location.href = "./player.html?build=57&" + params.toString();
+          window.location.href = "./player.html?build=58&" + params.toString();
         };
         card.addEventListener("click",openMovie);
         card.addEventListener("keydown",event => {
@@ -246,7 +246,7 @@
       meta.textContent=baseMeta+(Number.isFinite(Number(entry.simklProgress))?" · SIMKL "+Math.round(Number(entry.simklProgress))+"% · RESUME "+Math.max(0,Math.floor(Number(entry.simklResumeSeconds)||0))+"s":"");
       const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent=Number.isFinite(Number(entry.simklProgress))?"▶  OPEN EPISODE":"▶  RESUME"; if(compact) resume.style.marginTop="10px";
       const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
-      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}if(Number(entry.simklResumeSeconds)>0)params.set("t",String(Math.floor(Number(entry.simklResumeSeconds))));window.location.href="./player.html?build=57&"+params.toString();};
+      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}if(Number(entry.simklResumeSeconds)>0)params.set("t",String(Math.floor(Number(entry.simklResumeSeconds))));window.location.href="./player.html?build=58&"+params.toString();};
       resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
       remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();removeContinueWatching(entry.type+"-"+entry.id);});
       card.append(name,meta,resume,remove);
@@ -276,20 +276,25 @@
         });
         if(!response.ok)return;
         const result=await response.json();
-        const catalogResponse=await fetch("./catalog.json?v=build57",{cache:"no-store"});
+        const catalogResponse=await fetch("./catalog.json?v=build58",{cache:"no-store"});
         const catalog=catalogResponse.ok?await catalogResponse.json():{};
         const imported=[];
         (Array.isArray(result.playbacks)?result.playbacks:[]).forEach(playback=>{
           const media=playback.type==="movie"?playback.movie:(playback.anime||playback.show);
-          const tmdbId=media?.ids?.tmdb;
-          if(!media?.title||!tmdbId)return;
+          if(!media?.title)return;
           const type=playback.type==="movie"?"movie":playback.anime?"anime":"tv";
           const category=type==="movie"?"movies":type==="anime"?"anime":"series";
-          const catalogItem=(catalog[category]||[]).find(item=>String(item.id)===String(tmdbId));
+          const rows=catalog[category]||[];
+          const tmdbId=media.ids?.tmdb||media.ids?.tmdb_id||media.ids?.themoviedb;
+          const normalizedTitle=String(media.title).trim().toLowerCase().replace(/[^a-z0-9]+/g," ");
+          const catalogItem=rows.find(item=>tmdbId&&String(item.id)===String(tmdbId))
+            ||rows.find(item=>String(item.title||item.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ")===normalizedTitle
+              &&(!media.year||!item.year||String(item.year)===String(media.year)));
           if(!catalogItem)return;
+          const matchedTmdbId=tmdbId||catalogItem.id;
           const updatedAt=Date.parse(playback.paused_at)||Date.now();
           imported.push({
-            id:String(tmdbId),type,title:catalogItem.title||media.title,year:catalogItem.year||media.year||"",
+            id:String(matchedTmdbId),type,title:catalogItem.title||media.title,year:catalogItem.year||media.year||"",
             poster:catalogItem.poster||"",backdrop:catalogItem.backdrop||"",
             season:type==="movie"?1:Number(playback.episode?.season)||1,
             episode:type==="movie"?1:Number(playback.episode?.number)||1,
@@ -360,7 +365,7 @@
           card.append(name, meta);
           const watch = () => {
             const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
-            window.location.href = "./player.html?build=57&" + params.toString();
+            window.location.href = "./player.html?build=58&" + params.toString();
           };
           card.addEventListener("click", watch);
           card.addEventListener("keydown", event => {
@@ -373,7 +378,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?v=build57", {cache:"force-cache"});
+        const response = await fetch("./catalog.json?v=build58", {cache:"force-cache"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
@@ -468,7 +473,7 @@
       play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
       play.addEventListener("click", () => {
         const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-        window.location.href = "./player.html?build=57&" + params.toString();
+        window.location.href = "./player.html?build=58&" + params.toString();
       });
       const save = document.createElement("button");
       save.className = "detail-list";
