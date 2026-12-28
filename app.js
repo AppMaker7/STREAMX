@@ -268,7 +268,7 @@
       if(!statusResponse.ok)return;
       const status=await statusResponse.json();
       if(!status.connected)return;
-      const activityKey="cinematic-simkl-playback-activity-v2";
+      const activityKey="cinematic-simkl-playback-activity-v3";
       let previous="";
       try{previous=localStorage.getItem(activityKey)||"";}catch{}
       try{
@@ -278,7 +278,7 @@
         if(!response.ok)return;
         const result=await response.json();
         if(!result.changed)return;
-        const catalogResponse=await fetch("./catalog.json?v=build55",{cache:"force-cache"});
+        const catalogResponse=await fetch("./catalog.json?v=build56",{cache:"force-cache"});
         const catalog=catalogResponse.ok?await catalogResponse.json():{};
         const imported=[];
         (Array.isArray(result.playbacks)?result.playbacks:[]).forEach(playback=>{
@@ -297,7 +297,7 @@
             episode:type==="movie"?1:Number(playback.episode?.number)||1,
             updatedAt,simklProgress:Number(playback.progress)||0,
             simklRuntime:Number(media.runtime||playback.runtime)||0,
-            simklResumeSeconds:Number(media.runtime||playback.runtime)>0?Math.round((Number(playback.progress)||0)/100*Number(media.runtime||playback.runtime)*60):0,
+            simklResumeSeconds:Number(playback.resume_seconds)>0?Math.floor(Number(playback.resume_seconds)):(Number(media.runtime||playback.runtime)>0?Math.round((Number(playback.progress)||0)/100*Number(media.runtime||playback.runtime)*60):0),
             simklId:media.ids?.simkl||media.ids?.simkl_id||null,source:"simkl"
           });
         });
@@ -363,7 +363,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?v=build55", {cache:"force-cache"});
+        const response = await fetch("./catalog.json?v=build56", {cache:"force-cache"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
