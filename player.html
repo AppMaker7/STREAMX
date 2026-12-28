@@ -70,6 +70,30 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     const item=catalogItem||{id:Number(id),title:params.get("title")||"Untitled",year:params.get("year")||"",genre:"",overview:"",poster:"",backdrop:"",seasons:[]};
     const title=item.title||item.name||params.get("title")||"Untitled";
     const CONTINUE_KEY="relics-continue-watching";
+    const PROGRESS_KEY="cinematic-playback-progress-v1";
+    function playbackIdentity(){
+      return requestedType==="movie"
+        ? "movie:"+item.id
+        : "tv:"+item.id+":s"+currentSeason+":e"+currentEpisode;
+    }
+    function readProgress(){
+      try{const value=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return{};}
+    }
+    function getSavedSeconds(){
+      const saved=readProgress()[playbackIdentity()];
+      if(Number.isFinite(Number(saved?.currentTime))&&Number(saved.currentTime)>0)return Number(saved.currentTime);
+      const entry=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id)&&
+        (requestedType==="movie"||(Number(entry.season)===currentSeason&&Number(entry.episode)===currentEpisode)));
+      return Math.max(0,Number(entry?.savedSeconds)||Number(entry?.simklResumeSeconds)||0);
+    }
+    function storeProgress(seconds,duration,sourceId){
+      const current=Number(seconds),total=Number(duration);
+      if(!Number.isFinite(current)||current<15)return;
+      const all=readProgress(),key=playbackIdentity();
+      if(Number.isFinite(total)&&total>0&&current/total>=0.93){delete all[key];}
+      else{all[key]={currentTime:current,duration:Number.isFinite(total)&&total>0?total:null,updatedAt:Date.now(),sourceId:sourceId||"native"};}
+      try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch(error){console.warn("Cinematic: could not save playback progress.",error);}
+    }
     function readContinueWatching(){
       try{const entries=JSON.parse(localStorage.getItem(CONTINUE_KEY)||"[]");return(Array.isArray(entries)?entries:[]).filter(entry=>entry&&entry.id&&entry.type).sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);}catch{return[];}
     }
@@ -142,7 +166,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       saveContinueWatching();
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
       const url=source?new URL(source,location.href):null;
-      const resumeAt=Math.max(0,Math.floor(Number(params.get("t"))||0));
+      const resumeAt=Math.max(0,Math.floor(getSavedSeconds()||Number(params.get("t"))||0));
       if(url&&resumeAt>0&&url.hostname==="dulo.foo")url.searchParams.set("t",String(resumeAt));
       if(!url){notice("Source not connected","No authorized stream URL is mapped to this title or episode yet. Add a streamUrl to this catalog entry, or configure your authorized media host in sources.js.");return;}
       const isDacifyShowEmbed=requestedType!=="movie"&&url.hostname.toLowerCase()==="dacify.net"&&/^\/tv\.html$/i.test(url.pathname);
