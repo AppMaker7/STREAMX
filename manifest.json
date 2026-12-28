@@ -1,7 +1,7 @@
 {
-  "name": "CINEMATIC",
-  "short_name": "CINEMATIC",
-  "description": "A cinematic home for movies, series, and anime.",
+  "name": "Veyra",
+  "short_name": "Veyra",
+  "description": "Movies, series, and anime in one place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
