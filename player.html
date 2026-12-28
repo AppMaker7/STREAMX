@@ -63,7 +63,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   };
   if(!category||!id){notice("Invalid player link","Return to the catalog and choose a title.");return;}
   try{
-    const response=await fetch("./catalog.json?v=build54",{cache:"force-cache"});
+    const response=await fetch("./catalog.json?v=build55",{cache:"force-cache"});
     if(!response.ok)throw new Error("Catalog unavailable");
     const catalog=await response.json();
     const catalogItem=(catalog[category]||[]).find(entry=>String(entry.id)===id);
@@ -99,6 +99,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       if(savedSeconds===undefined && activeMedia?.tagName==="VIDEO") savedSeconds=activeMedia.currentTime;
       const previous=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
       const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()};
+      if(previous?.source==="simkl"){entry.source="simkl";entry.simklProgress=previous.simklProgress;entry.simklRuntime=previous.simklRuntime;entry.simklResumeSeconds=previous.simklResumeSeconds;entry.simklId=previous.simklId;}
       const seconds=Number(savedSeconds);
       if(Number.isFinite(seconds)&&seconds>=0)entry.savedSeconds=seconds;
       else if(Number.isFinite(Number(previous?.savedSeconds))&&Number(previous.savedSeconds)>=0)entry.savedSeconds=Number(previous.savedSeconds);
@@ -141,6 +142,8 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       saveContinueWatching();
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
       const url=source?new URL(source,location.href):null;
+      const resumeAt=Math.max(0,Math.floor(Number(params.get("t"))||0));
+      if(url&&resumeAt>0&&url.hostname==="dulo.foo")url.searchParams.set("t",String(resumeAt));
       if(!url){notice("Source not connected","No authorized stream URL is mapped to this title or episode yet. Add a streamUrl to this catalog entry, or configure your authorized media host in sources.js.");return;}
       const isDacifyShowEmbed=requestedType!=="movie"&&url.hostname.toLowerCase()==="dacify.net"&&/^\/tv\.html$/i.test(url.pathname);
       panel.hidden=isDacifyShowEmbed;
@@ -164,6 +167,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
         media.allowFullscreen=true;media.referrerPolicy="strict-origin-when-cross-origin";media.src=url.href;
       }      screen.append(media);
       const qs=new URLSearchParams({type:requestedType,id});
+      if(resumeAt>0)qs.set("t",String(resumeAt));
       if(requestedType!=="movie"){
         qs.set("season",String(currentSeason));
         qs.set("episode",String(currentEpisode));
