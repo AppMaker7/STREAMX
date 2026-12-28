@@ -194,51 +194,64 @@
       mosaic.appendChild(fragment);
     }
 
+    const CONTINUE_KEY = "relics-continue-watching";
     function readContinueWatching() {
       try {
-        const entries = JSON.parse(localStorage.getItem("relics-continue-watching") || "[]");
-        return Array.isArray(entries) ? entries.filter(entry => entry && entry.id && entry.type) : [];
+        const entries = JSON.parse(localStorage.getItem(CONTINUE_KEY) || "[]");
+        return (Array.isArray(entries) ? entries : []).filter(entry => entry && entry.id && entry.type)
+          .sort((a,b) => (Number(b.updatedAt)||0) - (Number(a.updatedAt)||0)).slice(0,30);
       } catch { return []; }
     }
-
-    function renderContinueWatching(data) {
-      const section = document.getElementById("continue-watching-section");
-      const track = document.getElementById("continue-track");
-      if (!section || !track) return;
-      const entries = readContinueWatching();
-      track.replaceChildren();
-      section.hidden = entries.length === 0;
-      entries.forEach(entry => {
-        const card = document.createElement("article");
-        card.className = "poster home-poster";
-        card.tabIndex = 0;
-        card.setAttribute("role","link");
-        card.setAttribute("aria-label","Resume " + entry.title);
-        if (entry.poster) card.style.backgroundImage = "linear-gradient(90deg,rgba(8,9,13,.94),rgba(8,9,13,.22)),url(https://image.tmdb.org/t/p/w500" + entry.poster + ")";
-        else card.style.backgroundImage = "linear-gradient(145deg,#353b43,#111319)";
-        const name = document.createElement("strong");
-        name.className = "poster-title";
-        name.textContent = entry.title || "Untitled";
-        const meta = document.createElement("small");
-        meta.textContent = entry.type === "movie" ? "MOVIE" : (entry.type === "anime" ? "ANIME" : "TV SHOW") + "  ·  " + "S" + (entry.season || 1) + " E" + (entry.episode || 1);
-        const resume = document.createElement("span");
-        resume.className = "resume-label";
-        resume.textContent = "▶  RESUME";
-        card.append(name,meta,resume);
-        const go = () => {
-          const params = new URLSearchParams({type:entry.type,id:String(entry.id)});
-          if (entry.type !== "movie") {
-            params.set("season",String(entry.season || 1));
-            params.set("episode",String(entry.episode || 1));
-          }
-          window.location.href = "./player.html?" + params.toString();
-        };
-        card.addEventListener("click",go);
-        card.addEventListener("keydown",event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();go();} });
-        track.appendChild(card);
-      });
+    function upsertContinueWatching(entry) {
+      const key = entry.type + "-" + entry.id;
+      const next = [entry, ...readContinueWatching().filter(item => item.type + "-" + item.id !== key)]
+        .sort((a,b) => (Number(b.updatedAt)||0) - (Number(a.updatedAt)||0)).slice(0,30);
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Relics: could not update Continue Watching.",error); }
+      refreshContinueWatchingViews();
+    }
+    function removeContinueWatching(key) {
+      const next = readContinueWatching().filter(entry => entry.type + "-" + entry.id !== key);
+      try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(next)); } catch(error) { console.warn("Relics: could not update Continue Watching.",error); }
+      refreshContinueWatchingViews();
+    }
+    function refreshContinueWatchingViews() {
+      renderContinueWatching();
+      if (activeView === "history") renderHistoryCards();
     }
 
+    function makeContinueWatchingCard(entry, compact) {
+      const card = document.createElement("article");
+      card.className = compact ? "library-card continue-history-card" : "poster home-poster continue-home-card";
+      if (!compact) { card.tabIndex=0; card.setAttribute("role","link"); }
+      if (entry.poster) {
+        if (compact) {
+          const poster=document.createElement("div"); poster.className="library-poster";
+          const img=document.createElement("img"); img.className="catalog-poster-image";
+          img.src="https://image.tmdb.org/t/p/w500"+entry.poster; img.alt=(entry.title||"Title")+" poster"; poster.append(img); card.append(poster);
+        } else card.style.backgroundImage="linear-gradient(90deg,rgba(8,9,13,.94),rgba(8,9,13,.22)),url(https://image.tmdb.org/t/p/w500"+entry.poster+")";
+      } else if (!compact) card.style.backgroundImage="linear-gradient(145deg,#353b43,#111319)";
+      const name=document.createElement("strong"); if(!compact) name.className="poster-title"; name.textContent=entry.title||"Untitled";
+      const meta=document.createElement(compact?"div":"small"); if(compact) meta.className="library-card-meta";
+      meta.textContent=entry.type==="movie"?(compact?"Movie · Resume from start":"MOVIE"):(entry.type==="anime"?"ANIME":"TV SHOW")+" · S"+(entry.season||1)+" E"+(entry.episode||1);
+      const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent="▶  RESUME"; if(compact) resume.style.marginTop="10px";
+      const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
+      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?"+params.toString();};
+      resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
+      remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();removeContinueWatching(entry.type+"-"+entry.id);});
+      card.append(name,meta,resume,remove);
+      if(!compact){card.setAttribute("aria-label","Resume "+entry.title);card.addEventListener("click",go);card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go();}});}
+      return card;
+    }
+    function renderContinueWatching() {
+      const section=document.getElementById("continue-watching-section"),track=document.getElementById("continue-track");
+      if(!section||!track)return; const entries=readContinueWatching(); track.replaceChildren(); section.hidden=entries.length===0;
+      entries.forEach(entry=>track.appendChild(makeContinueWatchingCard(entry,false)));
+    }
+    function renderHistoryCards() {
+      if(activeView!=="history")return; grid.replaceChildren(); const entries=readContinueWatching();
+      if(entries.length) entries.forEach(entry=>grid.appendChild(makeContinueWatchingCard(entry,true)));
+      else grid.innerHTML='<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
+    }
     function renderHomeTracks(data) {
       renderFeaturedHero(data);
       renderContinueWatching(data);
@@ -517,42 +530,7 @@
         let saved = [];
         try { saved = JSON.parse(localStorage.getItem("cinematic-my-list") || "[]"); } catch {}
         if (view === "history") {
-          const entries = readContinueWatching();
-          if (entries.length) {
-            entries.forEach(entry => {
-              const card = document.createElement("article");
-              card.className = "library-card";
-              const poster = document.createElement("div");
-              poster.className = "library-poster";
-              if (entry.poster) {
-                const img = document.createElement("img");
-                img.className = "catalog-poster-image";
-                img.src = "https://image.tmdb.org/t/p/w500" + entry.poster;
-                img.alt = entry.title + " poster";
-                poster.appendChild(img);
-              }
-              const name = document.createElement("strong");
-              name.textContent = entry.title || "Untitled";
-              poster.appendChild(name);
-              const meta = document.createElement("div");
-              meta.className = "library-card-meta";
-              meta.textContent = entry.type === "movie" ? "Movie · Resume from start" : (entry.type === "anime" ? "Anime" : "TV Show") + " · Season " + (entry.season || 1) + ", Episode " + (entry.episode || 1);
-              const resume = document.createElement("button");
-              resume.className = "detail-play";
-              resume.type = "button";
-              resume.textContent = "▶  RESUME";
-              resume.style.marginTop = "10px";
-              resume.addEventListener("click",() => {
-                const params = new URLSearchParams({type:entry.type,id:String(entry.id)});
-                if(entry.type !== "movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}
-                window.location.href = "./player.html?" + params.toString();
-              });
-              card.append(poster,meta,resume);
-              grid.appendChild(card);
-            });
-          } else {
-            grid.innerHTML = '<div class="empty-state"><span class="empty-mark">R</span><h2>Nothing here yet</h2><p>Start watching a movie or show and it will appear here.</p></div>';
-          }
+          renderHistoryCards();
         } else if (view === "my-list" && saved.length) {
           saved.forEach(entry => {
             const item = [entry.title,entry.year,entry.genre,entry.overview,entry.art,"",entry.posterPath,entry.tmdbId,entry.seasons || []];
@@ -586,6 +564,7 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
 
+    window.addEventListener("storage", event => { if (event.key === CONTINUE_KEY) refreshContinueWatchingViews(); });
     document.addEventListener("click", event => {
       const control = event.target.closest("[data-view]");
       if (!control) return;
