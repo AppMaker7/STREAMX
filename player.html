@@ -66,19 +66,17 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
     if(!item){notice("Title not found","This title is not present in the current catalog.");return;}
     const title=item.title||item.name||"Untitled";
-    function saveContinueWatching() {
-      try {
-        const key = "relics-continue-watching";
-        const entries = JSON.parse(localStorage.getItem(key) || "[]");
-        const record = {
-          id:String(item.id), type:requestedType, title,
-          year:item.year || "", genre:item.genre || "",
-          poster:item.poster || "", backdrop:item.backdrop || "",
-          season:currentSeason, episode:currentEpisode, updatedAt:Date.now()
-        };
-        const next = [record, ...(Array.isArray(entries) ? entries.filter(entry => !(String(entry.id)===record.id && entry.type===record.type)) : [])].slice(0,30);
-        localStorage.setItem(key,JSON.stringify(next));
-      } catch(error) { console.warn("Relics: could not save Continue Watching.",error); }
+    const CONTINUE_KEY="relics-continue-watching";
+    function readContinueWatching(){
+      try{const entries=JSON.parse(localStorage.getItem(CONTINUE_KEY)||"[]");return(Array.isArray(entries)?entries:[]).filter(entry=>entry&&entry.id&&entry.type).sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);}catch{return[];}
+    }
+    function upsertContinueWatching(entry){
+      const key=entry.type+"-"+entry.id;
+      const next=[entry,...readContinueWatching().filter(saved=>saved.type+"-"+saved.id!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
+      try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Relics: could not save Continue Watching.",error);}
+    }
+    function saveContinueWatching(){
+      upsertContinueWatching({id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()});
     }
     titleNode.textContent=title;
     $("kind").textContent=requestedType==="movie"?"FEATURE FILM":requestedType==="anime"?"ANIME SERIES":"TV SERIES";
