@@ -301,7 +301,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json", {cache:"default"});
+        const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
