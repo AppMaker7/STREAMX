@@ -45,13 +45,120 @@
 ["The Incredibles","2004","Animation","Animated superhero film","linear-gradient(145deg,#c85e46,#54302e 58%,#100d10)","The Incredibles"]
 ]},"series":{"title":"TV Shows","description":"Your next series starts here.","filters":["All","Drama","Sci-Fi","Fantasy","Crime","Animation"],"items":[["Stranger Things","2016–","Sci-Fi","Mystery and science fiction","linear-gradient(145deg,#a34b36,#34233a 58%,#09090e)"],["Breaking Bad","2008–2013","Crime","Crime drama","linear-gradient(145deg,#b9a16c,#4a5137 58%,#11130f)"],["The Last of Us","2023–","Drama","Post-apocalyptic drama","linear-gradient(145deg,#81906b,#374438 58%,#10140f)"],["Arcane","2021–","Animation","Animated fantasy drama","linear-gradient(145deg,#bd7c9c,#42446b 58%,#11121c)"],["Wednesday","2022–","Fantasy","Supernatural mystery","linear-gradient(145deg,#8b83a3,#343344 58%,#0d0d13)"],["Fallout","2024–","Sci-Fi","Post-apocalyptic adventure","linear-gradient(145deg,#c49b5e,#666044 58%,#17170f)"],["One Piece","2023–","Adventure","Live-action adventure","linear-gradient(145deg,#6e9ca7,#3e5a68 58%,#10161b)"],["The Boys","2019–","Drama","Superhero satire","linear-gradient(145deg,#bd5749,#3d2b37 58%,#100d12)"],["House of the Dragon","2022–","Fantasy","Fantasy drama","linear-gradient(145deg,#b66e4b,#49323a 58%,#0e0d12)"],["Severance","2022–","Sci-Fi","Mystery thriller","linear-gradient(145deg,#9eb4b1,#44565c 58%,#101518)"],["Squid Game","2021–","Drama","Survival thriller","linear-gradient(145deg,#cf777e,#594052 58%,#141018)"],["Loki","2021–2023","Sci-Fi","Superhero fantasy","linear-gradient(145deg,#9ca56c,#465444 58%,#10150f)"]]},"anime":{"title":"Anime","description":"Explore series and films from the world of anime.","filters":["All","Action","Adventure","Fantasy","Drama","Sci-Fi"],"items":[["Solo Leveling","2024–","Action","Fantasy action","linear-gradient(145deg,#647da6,#252e4d 58%,#090b13)"],["Jujutsu Kaisen","2020–","Action","Supernatural action","linear-gradient(145deg,#9b7db5,#3b3156 58%,#100d18)"],["Demon Slayer","2019–","Action","Fantasy adventure","linear-gradient(145deg,#b85f4c,#3b5262 58%,#0e1118)"],["One Piece","1999–","Adventure","Pirate adventure","linear-gradient(145deg,#5d9bb1,#34566c 58%,#0c1119)"],["Naruto Shippuden","2007–2017","Adventure","Ninja adventure","linear-gradient(145deg,#d78c4c,#67402d 58%,#15100e)"],["Attack on Titan","2013–2023","Drama","Dark fantasy drama","linear-gradient(145deg,#a58b70,#4a4944 58%,#101112)"],["Frieren: Beyond Journey's End","2023–","Fantasy","Fantasy adventure","linear-gradient(145deg,#a6b9b0,#536e75 58%,#11171a)"],["Chainsaw Man","2022–","Action","Dark action","linear-gradient(145deg,#c45e4e,#4b2e32 58%,#100d10)"],["My Hero Academia","2016–","Action","Superhero adventure","linear-gradient(145deg,#83a36e,#3d5948 58%,#0d130f)"],["Bleach: Thousand-Year Blood War","2022–","Action","Supernatural action","linear-gradient(145deg,#9b8cb6,#48405f 58%,#100e17)"],["Spy x Family","2022–","Comedy","Spy comedy","linear-gradient(145deg,#c8a17c,#5a514b 58%,#141311)"],["Death Note","2006–2007","Drama","Psychological thriller","linear-gradient(145deg,#9a9aa4,#393945 58%,#0c0c12)"]]}};
 
-    const marvelMovies = [["Iron Man","2008",1],["The Incredible Hulk","2008",1],["Iron Man 2","2010",1],["Thor","2011",1],["Captain America: The First Avenger","2011",1],["The Avengers","2012",1],["Iron Man 3","2013",2],["Thor: The Dark World","2013",2],["Captain America: The Winter Soldier","2014",2],["Guardians of the Galaxy","2014",2],["Avengers: Age of Ultron","2015",2],["Ant-Man","2015",2],["Captain America: Civil War","2016",3],["Doctor Strange","2016",3],["Guardians of the Galaxy Vol. 2","2017",3],["Spider-Man: Homecoming","2017",3],["Thor: Ragnarok","2017",3],["Black Panther","2018",3],["Avengers: Infinity War","2018",3],["Ant-Man and the Wasp","2018",3],["Captain Marvel","2019",3],["Avengers: Endgame","2019",3],["Spider-Man: Far From Home","2019",3],["Black Widow","2021",4],["Shang-Chi and the Legend of the Ten Rings","2021",4],["Eternals","2021",4],["Spider-Man: No Way Home","2021",4],["Doctor Strange in the Multiverse of Madness","2022",4],["Thor: Love and Thunder","2022",4],["Black Panther: Wakanda Forever","2022",4],["Ant-Man and the Wasp: Quantumania","2023",5],["Guardians of the Galaxy Vol. 3","2023",5],["The Marvels","2023",5],["Deadpool & Wolverine","2024",5],["Captain America: Brave New World","2025",5],["Thunderbolts*","2025",5],["The Fantastic Four: First Steps","2025",6],["Spider-Man: Brand New Day","2026",6],["Avengers: Doomsday","2026",6]];
-    const posterPages = {"Iron Man":"Iron Man (2008 film)","The Incredible Hulk":"The Incredible Hulk (film)","Iron Man 2":"Iron Man 2","Thor":"Thor (film)","Captain America: The First Avenger":"Captain America: The First Avenger","The Avengers":"The Avengers (2012 film)","Iron Man 3":"Iron Man 3","Thor: The Dark World":"Thor: The Dark World","Captain America: The Winter Soldier":"Captain America: The Winter Soldier","Guardians of the Galaxy":"Guardians of the Galaxy (film)","Avengers: Age of Ultron":"Avengers: Age of Ultron","Ant-Man":"Ant-Man (film)","Captain America: Civil War":"Captain America: Civil War","Doctor Strange":"Doctor Strange (2016 film)","Guardians of the Galaxy Vol. 2":"Guardians of the Galaxy Vol. 2","Spider-Man: Homecoming":"Spider-Man: Homecoming","Thor: Ragnarok":"Thor: Ragnarok","Black Panther":"Black Panther (film)","Avengers: Infinity War":"Avengers: Infinity War","Ant-Man and the Wasp":"Ant-Man and the Wasp","Captain Marvel":"Captain Marvel (film)","Avengers: Endgame":"Avengers: Endgame","Spider-Man: Far From Home":"Spider-Man: Far From Home","Black Widow":"Black Widow (2021 film)","Shang-Chi and the Legend of the Ten Rings":"Shang-Chi and the Legend of the Ten Rings (film)","Eternals":"Eternals (film)","Spider-Man: No Way Home":"Spider-Man: No Way Home","Doctor Strange in the Multiverse of Madness":"Doctor Strange in the Multiverse of Madness","Thor: Love and Thunder":"Thor: Love and Thunder","Black Panther: Wakanda Forever":"Black Panther: Wakanda Forever","Ant-Man and the Wasp: Quantumania":"Ant-Man and the Wasp: Quantumania","Guardians of the Galaxy Vol. 3":"Guardians of the Galaxy Vol. 3","The Marvels":"The Marvels (film)","Deadpool & Wolverine":"Deadpool & Wolverine","Captain America: Brave New World":"Captain America: Brave New World","Thunderbolts*":"Thunderbolts* (film)","The Fantastic Four: First Steps":"The Fantastic Four: First Steps","Spider-Man: Brand New Day":"Spider-Man: Brand New Day","Avengers: Doomsday":"Avengers: Doomsday"};
+    const mcuTimeline = [
+      ["Eyes of Wakanda","2025","tv",202421,1,"EARLIEST STORIES",[4]],
+      ["Captain America: The First Avenger","1943","movie",1771,1,"",[]],
+      ["Agent Carter","1946","tv",61550,1,"",[8,10]],
+      ["The Fantastic Four: First Steps","1960s","movie",617126,1,"",[]],
+      ["Captain Marvel","1995","movie",299537,1,"",[]],
+      ["Iron Man","2010","movie",1726,1,"THE AVENGERS ERA",[]],
+      ["Iron Man 2","2011","movie",10138,1,"",[]],
+      ["The Incredible Hulk","2011","movie",1724,1,"",[]],
+      ["Thor","2011","movie",10195,1,"",[]],
+      ["The Avengers","2012","movie",24428,1,"",[]],
+      ["Thor: The Dark World","2013","movie",76338,1,"",[]],
+      ["Iron Man 3","2013","movie",68721,1,"",[]],
+      ["Captain America: The Winter Soldier","2014","movie",100402,1,"",[]],
+      ["Guardians of the Galaxy","2014","movie",118340,1,"",[]],
+      ["Guardians of the Galaxy Vol. 2","2014","movie",283995,1,"",[]],
+      ["Daredevil","2015","tv",61852,1,"DEFENDERS & CIVIL WAR",[13,13,13]],
+      ["Jessica Jones","2015","tv",38472,1,"",[13,13,13]],
+      ["Avengers: Age of Ultron","2015","movie",99861,1,"",[]],
+      ["Ant-Man","2015","movie",102899,1,"",[]],
+      ["Daredevil","2016","tv",61852,2,"",[13,13,13]],
+      ["Luke Cage","2016","tv",62127,1,"",[13,13]],
+      ["Iron Fist","2017","tv",65930,1,"",[13,10]],
+      ["The Defenders","2017","tv",68421,1,"",[8]],
+      ["Captain America: Civil War","2016","movie",271110,1,"",[]],
+      ["Your Friendly Neighborhood Spider-Man","Alternate timeline","tv",202879,1,"",[10]],
+      ["Black Widow","2016","movie",497698,1,"",[]],
+      ["Black Panther","2016","movie",284054,1,"",[]],
+      ["Spider-Man: Homecoming","2016","movie",315635,1,"",[]],
+      ["The Punisher","2017","tv",67178,1,"",[13,13]],
+      ["Doctor Strange","2016–2017","movie",284052,1,"",[]],
+      ["Jessica Jones","2018","tv",38472,2,"",[13,13,13]],
+      ["Luke Cage","2018","tv",62127,2,"",[13,13]],
+      ["Iron Fist","2018","tv",65930,2,"",[13,10]],
+      ["Daredevil","2018","tv",61852,3,"",[13,13,13]],
+      ["Thor: Ragnarok","2017","movie",284053,1,"",[]],
+      ["The Punisher","2019","tv",67178,2,"",[13,13]],
+      ["Jessica Jones","2019","tv",38472,3,"",[13,13,13]],
+      ["Ant-Man and the Wasp","2018","movie",363088,1,"",[]],
+      ["Avengers: Infinity War","2018","movie",299536,1,"INFINITY SAGA FINALE",[]],
+      ["Avengers: Endgame","2023","movie",299534,1,"",[]],
+      ["Marvel Zombies","Alternate timeline","tv",138505,1,"AFTER THE BLIP",[4]],
+      ["WandaVision","2023","tv",85271,1,"",[9]],
+      ["Loki","Outside time","tv",84958,1,"",[6,6]],
+      ["Deadpool & Wolverine","Multiverse","movie",533535,1,"",[]],
+      ["Shang-Chi and the Legend of the Ten Rings","2024","movie",566525,1,"",[]],
+      ["The Falcon and the Winter Soldier","2024","tv",88396,1,"",[6]],
+      ["Spider-Man: Far From Home","2024","movie",429617,1,"",[]],
+      ["Eternals","2024","movie",524434,1,"",[]],
+      ["Spider-Man: No Way Home","2024","movie",634649,1,"",[]],
+      ["Doctor Strange in the Multiverse of Madness","2024","movie",453395,1,"",[]],
+      ["Hawkeye","2024","tv",88329,1,"",[6]],
+      ["What If...?","Alternate timelines","tv",91363,1,"MULTIVERSE SAGA",[9,9,8]],
+      ["Moon Knight","2025","tv",92749,1,"",[6]],
+      ["Black Panther: Wakanda Forever","2025","movie",505642,1,"",[]],
+      ["Echo","2025","tv",122226,1,"",[5]],
+      ["She-Hulk: Attorney at Law","2025","tv",92783,1,"",[9]],
+      ["Ms. Marvel","2025","tv",92782,1,"",[6]],
+      ["Thor: Love and Thunder","2025","movie",616037,1,"",[]],
+      ["Ironheart","2025","tv",114472,1,"",[6]],
+      ["Wonder Man","2026","tv",138502,1,"",[8]],
+      ["Ant-Man and the Wasp: Quantumania","2026","movie",640146,1,"",[]],
+      ["Guardians of the Galaxy Vol. 3","2026","movie",447365,1,"",[]],
+      ["Secret Invasion","2026","tv",114461,1,"",[6]],
+      ["The Marvels","2026","movie",609681,1,"",[]],
+      ["Loki","Outside time","tv",84958,2,"",[6,6]],
+      ["What If...?","Alternate timelines","tv",91363,2,"",[9,9,8]],
+      ["Agatha All Along","2026","tv",138501,1,"",[9]],
+      ["What If...?","Alternate timelines","tv",91363,3,"",[9,9,8]],
+      ["Daredevil: Born Again","2026","tv",202555,1,"ROAD TO DOOMSDAY",[9,8]],
+      ["Captain America: Brave New World","2026","movie",822119,1,"",[]],
+      ["Thunderbolts*","2026","movie",986056,1,"",[]],
+      ["Daredevil: Born Again","2026","tv",202555,2,"",[9,8]],
+      ["VisionQuest","2026","tv",213375,1,"",[8]],
+      ["Spider-Man: Brand New Day","2026","movie",969681,1,"",[]],
+      ["Avengers: Doomsday","2026","movie",1003596,1,"",[]]
+    ];
+    let mcuCatalog = null;
+    const posterPages = {
+      "The Avengers":"The Avengers (2012 film)",
+      "The Incredible Hulk":"The Incredible Hulk (film)",
+      "Captain America: The First Avenger":"Captain America: The First Avenger",
+      "The Fantastic Four: First Steps":"The Fantastic Four: First Steps",
+      "Agent Carter":"Agent Carter (TV series)",
+      "Daredevil":"Daredevil (TV series)",
+      "Jessica Jones":"Jessica Jones (TV series)",
+      "Luke Cage":"Luke Cage (TV series)",
+      "Iron Fist":"Iron Fist (TV series)",
+      "The Defenders":"The Defenders (miniseries)",
+      "The Punisher":"The Punisher (TV series)",
+      "Your Friendly Neighborhood Spider-Man":"Your Friendly Neighborhood Spider-Man",
+      "The Falcon and the Winter Soldier":"The Falcon and the Winter Soldier (TV series)",
+      "What If...?":"What If...? (TV series)",
+      "Marvel Zombies":"Marvel Zombies (TV series)",
+      "WandaVision":"WandaVision",
+      "Loki":"Loki (TV series)",
+      "Hawkeye":"Hawkeye (miniseries)",
+      "Moon Knight":"Moon Knight (TV series)",
+      "Ms. Marvel":"Ms. Marvel (miniseries)",
+      "She-Hulk: Attorney at Law":"She-Hulk: Attorney at Law",
+      "Echo":"Echo (miniseries)",
+      "Ironheart":"Ironheart (TV series)",
+      "Agatha All Along":"Agatha All Along",
+      "Wonder Man":"Wonder Man (miniseries)",
+      "Daredevil: Born Again":"Daredevil: Born Again",
+      "VisionQuest":"VisionQuest (TV series)",
+      "Spider-Man: Brand New Day":"Spider-Man: Brand New Day"
+    };
     let marvelPostersPromise;
     function loadMarvelPosters() {
       if (marvelPostersPromise) return marvelPostersPromise;
       marvelPostersPromise = (async () => {
-        const entries = Object.entries(posterPages);
+        const titles = [...new Set(mcuTimeline.map(entry => entry[0]))];
+        const entries = titles.map(title => [title, posterPages[title] || title]);
         const map = {};
         const summaryUrl = title =>
           "https://en.wikipedia.org/api/rest_v1/page/summary/" +
@@ -59,24 +166,22 @@
         let cursor = 0;
         const workers = Array.from({length: 6}, async () => {
           while (cursor < entries.length) {
-            const [movieTitle, wikiTitle] = entries[cursor++];
+            const [entryTitle, wikiTitle] = entries[cursor++];
             try {
-              const response = await fetch(summaryUrl(wikiTitle), {
-                headers: {"Accept": "application/json"}
-              });
+              const response = await fetch(summaryUrl(wikiTitle), {headers: {"Accept":"application/json"}});
               if (!response.ok) continue;
               const page = await response.json();
               const image = page.originalimage?.source || page.thumbnail?.source;
-              if (image) map[movieTitle.toLowerCase()] = image;
+              if (image) map[entryTitle.toLowerCase()] = image;
             } catch (error) {
-              console.warn("Cinematic: poster unavailable for " + movieTitle, error);
+              console.warn("Cinematic: MCU artwork unavailable for " + entryTitle, error);
             }
           }
         });
         await Promise.all(workers);
         return map;
       })().catch(error => {
-        console.warn("Cinematic: poster artwork could not be loaded.", error);
+        console.warn("Cinematic: MCU poster artwork could not be loaded.", error);
         return {};
       });
       return marvelPostersPromise;
@@ -86,33 +191,37 @@
       section.className = "marvel-collection";
       const heading = document.createElement("div");
       heading.className = "marvel-heading";
-      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL Cinematic UNIVERSE</p><h2>Marvel Collection</h2><p>Every MCU movie in theatrical release order — from the beginning to Doomsday.</p></div><span class="marvel-count">39 FILMS</span>';
+      heading.innerHTML = '<div><p class="section-kicker">THE MARVEL CINEMATIC UNIVERSE</p><h2>MCU Timeline</h2><p>Movies and series in in-universe chronological order — through Avengers: Doomsday.</p></div><span class="marvel-count">75 ENTRIES</span>';
       const track = document.createElement("div");
       track.className = "marvel-track";
-      let lastPhase = 0;
-      marvelMovies.forEach((movie, index) => {
-        const [title, year, phase] = movie;
-        if (phase !== lastPhase) {
+      let lastEra = "";
+      mcuTimeline.forEach((entry, index) => {
+        const [title, year, type, id, season, era, episodeCounts] = entry;
+        if (era && era !== lastEra) {
           const divider = document.createElement("div");
           divider.className = "marvel-phase";
-          divider.innerHTML = '<span>PHASE</span><strong>' + phase + '</strong>';
+          divider.innerHTML = '<span>STORY ERA</span><strong>' + era + '</strong>';
           track.appendChild(divider);
-          lastPhase = phase;
+          lastEra = era;
         }
         const card = document.createElement("article");
         card.className = "marvel-card";
+        card.tabIndex = 0;
+        card.setAttribute("role","link");
+        card.setAttribute("aria-label","Watch " + title + (type === "tv" ? " season " + season : ""));
+        card.title = "Watch " + title;
         const poster = document.createElement("div");
         poster.className = "marvel-poster";
         poster.style.background = "linear-gradient(145deg,#4a3b30,#171923 65%,#090a0e)";
         const img = document.createElement("img");
-        img.alt = title + " official poster";
+        img.alt = title + " poster";
         img.loading = "lazy";
         img.decoding = "async";
         img.className = "marvel-poster-image";
         const fallback = document.createElement("div");
         fallback.className = "marvel-poster-fallback";
         fallback.textContent = title;
-        img.addEventListener("error", () => { img.remove(); poster.appendChild(fallback); }, {once:true});
+        img.addEventListener("error", () => { img.remove(); if (!poster.contains(fallback)) poster.appendChild(fallback); }, {once:true});
         poster.appendChild(img);
         const meta = document.createElement("div");
         meta.className = "marvel-card-meta";
@@ -122,18 +231,40 @@
         const name = document.createElement("h3");
         name.textContent = title;
         const date = document.createElement("p");
-        date.textContent = year;
+        date.textContent = type === "tv" ? "SEASON " + season + " · " + year : year;
         meta.append(number,name,date);
         card.append(poster,meta);
+        const watch = () => {
+          const params = new URLSearchParams({
+            type,
+            id:String(id),
+            title,
+            year:String(year),
+            genre:"Marvel",
+            season:String(season || 1),
+            episode:"1",
+            episodeCounts:(episodeCounts || []).join(",")
+          });
+          window.location.href = "./player.html?build=55&" + params.toString();
+        };
+        card.addEventListener("click",watch);
+        card.addEventListener("keydown",event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); watch(); }
+        });
         track.appendChild(card);
       });
       section.append(heading,track);
       grid.appendChild(section);
       loadMarvelPosters().then(posters => {
         section.querySelectorAll(".marvel-card").forEach((card,index) => {
-          const title = marvelMovies[index][0];
+          const [title,,type,id] = mcuTimeline[index];
+          const category = type === "movie" ? "movies" : "series";
+          const catalogItem = (mcuCatalog?.[category] || []).find(item => String(item.id) === String(id));
           const image = card.querySelector("img");
-          const src = posters[title.toLowerCase()];
+          const posterPath = catalogItem?.poster;
+          const src = posterPath
+            ? "https://image.tmdb.org/t/p/w342" + posterPath
+            : posters[title.toLowerCase()];
           if (src && image && image.isConnected) image.src = src;
           else if (image && image.isConnected) {
             image.remove();
@@ -239,7 +370,7 @@
       meta.textContent=entry.type==="movie"?(compact?"Movie · Resume from start":"MOVIE"):(entry.type==="anime"?"ANIME":"TV SHOW")+" · S"+(entry.season||1)+" E"+(entry.episode||1);
       const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent="▶  RESUME"; if(compact) resume.style.marginTop="10px";
       const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
-      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=54&"+params.toString();};
+      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=55&"+params.toString();};
       resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
       remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();removeContinueWatching(entry.type+"-"+entry.id);});
       card.append(name,meta,resume,remove);
@@ -294,7 +425,7 @@
           card.append(name, meta);
           const watch = () => {
             const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
-            window.location.href = "./player.html?build=54&" + params.toString();
+            window.location.href = "./player.html?build=55&" + params.toString();
           };
           card.addEventListener("click", watch);
           card.addEventListener("keydown", event => {
@@ -307,9 +438,10 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?v=build54", {cache:"force-cache"});
+        const response = await fetch("./catalog.json?v=build55", {cache:"force-cache"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
+        mcuCatalog = data;
         renderFeaturedHero(data);
         renderHomeTracks(data);
         const toItems = items => (items || []).map(item => [
@@ -402,7 +534,7 @@
       play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
       play.addEventListener("click", () => {
         const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-        window.location.href = "./player.html?build=54&" + params.toString();
+        window.location.href = "./player.html?build=55&" + params.toString();
       });
       const save = document.createElement("button");
       save.className = "detail-list";
