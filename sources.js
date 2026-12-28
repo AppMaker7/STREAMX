@@ -24,11 +24,11 @@
 
     const itemId = String(item.id || "");
 
-    // User-provided AniZone mapping: Jujutsu Kaisen S1E1.
+    // User-authorized Nepu mapping: Jujutsu Kaisen S1E1.
     const normalizedTitle = String(item.title || item.name || "").trim().toLowerCase();
     const isJujutsuKaisen = itemId === "95479" || normalizedTitle === "jujutsu kaisen";
     if (item.type === "anime" && isJujutsuKaisen && season === 1 && episode === 1) {
-      return safeUrl("https://anizone.to/anime/tcqul04r/1");
+      return safeUrl("https://nepu.io/show/OTEuOTIuMzUuNjI-a035d09f2fcb6cceda198d7db4deae98-313739383434353236317c6a756a757473752d6b616973656e2d323032302d6475622d323032302d3232373231312f736561736f6e2f312f657069736f64652f31");
     }
 
     // Dulo uses TMDB movie IDs in its /watch/movie/{id} route.
