@@ -177,11 +177,54 @@
       return moviePostersPromise;
     }
 
+    function renderHomeTracks(data) {
+      const definitions = [
+        ["movie-track", data.movies || [], "movie", "FILM"],
+        ["series-track", data.series || [], "tv", "SERIES"],
+        ["anime-track", data.anime || [], "anime", "ANIME"]
+      ];
+      definitions.forEach(([trackId, items, playerType, label]) => {
+        const track = document.getElementById(trackId);
+        if (!track) return;
+        track.replaceChildren();
+        items.slice(0, 12).forEach(item => {
+          const title = item.title || item.name || "Untitled";
+          const card = document.createElement("article");
+          card.className = "poster home-poster";
+          card.tabIndex = 0;
+          card.setAttribute("role", "link");
+          card.setAttribute("aria-label", "Watch " + title);
+          card.title = "Watch " + title;
+          if (item.poster) {
+            card.style.backgroundImage = "linear-gradient(0deg,rgba(8,9,13,.96),rgba(8,9,13,0) 72%),url(https://image.tmdb.org/t/p/w500" + item.poster + ")";
+          } else {
+            card.style.backgroundImage = "linear-gradient(145deg,#4a4b55,#171923 65%,#090a0e)";
+          }
+          const name = document.createElement("strong");
+          name.className = "poster-title";
+          name.textContent = title;
+          const meta = document.createElement("small");
+          meta.textContent = [item.year || "", label].filter(Boolean).join("  ·  ");
+          card.append(name, meta);
+          const watch = () => {
+            const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
+            window.location.href = "./player.html?" + params.toString();
+          };
+          card.addEventListener("click", watch);
+          card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); watch(); }
+          });
+          track.appendChild(card);
+        });
+      });
+    }
+
     async function loadTmdbCatalog() {
       try {
         const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
+        renderHomeTracks(data);
         const toItems = items => (items || []).map(item => [
           item.title || item.name || "Untitled",
           item.year || "",
