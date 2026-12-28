@@ -109,21 +109,28 @@
 @media(max-width:640px){.poster-mosaic-hero{height:290px;margin-bottom:31px;border-radius:5px}.poster-mosaic{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:5px;inset:-8px}.mosaic-poster{opacity:.72}.mosaic-shade{background:linear-gradient(90deg,#08090df2 0%,#08090dd9 38%,#08090d8a 100%),linear-gradient(0deg,#08090dc4,transparent 65%)}.mosaic-copy{left:21px;right:18px;bottom:25px}.mosaic-copy h1{font-size:clamp(39px,10vw,48px)}.mosaic-copy>p:not(.section-kicker){font-size:11px;margin:12px 0 16px}.mosaic-label{right:12px;top:13px;font-size:7px}}
 .continue-section .poster{flex-basis:190px;height:125px;justify-content:center;padding:12px;background-position:center 35%;}.continue-section .poster:after{background:linear-gradient(90deg,#08090df0,#08090d55 85%),linear-gradient(0deg,#08090d88,transparent)}.continue-section .poster-title{font-size:14px}.continue-section .resume-label{font-size:8px;letter-spacing:.14em;color:#fff;margin-top:8px;position:relative;z-index:1}.continue-section .resume-progress{height:3px;background:#ffffff40;position:absolute;left:0;right:0;bottom:0}.continue-section .resume-progress span{display:block;height:100%;width:100%;background:#fff}@media(max-width:640px){.continue-section .poster{flex-basis:165px;height:112px}}\n
 .continue-remove{position:absolute;top:7px;right:7px;z-index:5;width:30px;height:30px;border:1px solid #ffffff70;border-radius:50%;background:#08090dcc;color:#fff;font-size:21px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}.continue-remove:hover{background:#fff;color:#111}.continue-home-card,.continue-history-card{position:relative}.continue-history-card .continue-remove{top:10px;right:10px}
- .mosaic-poster img{display:block;width:100%;height:100%;object-fit:cover}</style><script src="app.js?v=20261227-33" defer></script>
+ .mosaic-poster img{display:block;width:100%;height:100%;object-fit:cover}
+/* Build 24: consistent monoline bottom navigation icons */
+.nav-icon{width:44px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;flex:0 0 44px;font-size:0;transition:background-color .2s ease,color .2s ease}
+.nav-icon svg{display:block;width:22px;height:22px}
+.nav-link.active .nav-icon{background:rgba(198,163,106,.16);color:#e4b473}
+.nav-text{line-height:1.15;text-align:center}
+@media(max-width:640px){.sidebar{height:auto;min-height:68px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));}.side-nav{align-items:flex-start;justify-content:space-between;gap:0}.nav-link{height:52px;min-height:52px;gap:5px;padding:0 1px;align-items:center;justify-content:flex-start;font-size:10px;font-weight:500;color:#8e8e9a;}.nav-icon{width:44px;height:28px;flex-basis:44px}.nav-icon svg{width:22px;height:22px}.nav-link.active{color:#e4b473;font-weight:600}.nav-link.active:before{top:-8px;width:24px;height:2px}.nav-text{max-width:100%;white-space:normal}.main-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+</style><script src="app.js?v=20261227-34" defer></script>
 </head>
 <body>
 <div class="app-shell">
 <aside class="sidebar" aria-label="Main navigation">
 <a class="brand" href="#" aria-label="CINEMATIC home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><path d="M20 2.8 24.2 6.1 29.5 5.8 31.2 10.8 35.8 13.5 34.7 18.7 37.2 23.4 33.6 27.3 32.8 32.5 27.6 33.5 23.8 37.2 19 35.1 14 37 10.7 33 5.5 31.7 5 26.4 2 22.3 4.1 17.5 3.4 12.3 8.1 9.6 10.2 4.8 15.5 5.1 20 2.8Z" fill="none" stroke="#d9dde5" stroke-width="1.15" stroke-linejoin="round"/><circle cx="20" cy="20" r="10.8" fill="none" stroke="#c5a978" stroke-width="1.15" stroke-dasharray="24 5 9 5"/><path d="M20 9.1 22.5 17.5 30.9 20 22.5 22.5 20 30.9 17.5 22.5 9.1 20 17.5 17.5Z" fill="#f1f2f4"/><circle cx="20" cy="20" r="2.2" fill="#c5a978"/><circle cx="20" cy="3.2" r="1.1" fill="#c5a978"/><circle cx="36.8" cy="20" r="1.1" fill="#c5a978"/><circle cx="20" cy="36.8" r="1.1" fill="#c5a978"/><circle cx="3.2" cy="20" r="1.1" fill="#c5a978"/></svg></span><span>CINEMATIC</span></a>
-<nav class="side-nav">
+<nav class="side-nav" aria-label="Main Navigation">
 <p class="nav-label">MENU</p>
-<button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-<button class="nav-link" data-view="movies"><span class="nav-icon">▣</span><span>Movies</span></button>
-<button class="nav-link" data-view="series"><span class="nav-icon">▤</span><span>TV Shows</span></button>
-<button class="nav-link" data-view="anime"><span class="nav-icon">✧</span><span>Anime</span></button>
+<button class="nav-link active" data-view="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg></span><span class="nav-text">Home</span></button>
+<button class="nav-link" data-view="movies"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/></svg></span><span class="nav-text">Movies</span></button>
+<button class="nav-link" data-view="series"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="nav-text">TV Shows</span></button>
+<button class="nav-link" data-view="anime"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg></span><span class="nav-text">Anime</span></button>
 <div class="nav-rule"></div><p class="nav-label">YOUR SPACE</p>
-<button class="nav-link" data-view="my-list"><span class="nav-icon">＋</span><span>My List</span></button>
-<button class="nav-link" data-view="history"><span class="nav-icon">◷</span><span>Continue Watching</span></button>
+<button class="nav-link" data-view="my-list"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><path d="M12 8v6M9 11h6"/></svg></span><span class="nav-text">My List</span></button>
+<button class="nav-link" data-view="history"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-text">Continue Watching</span></button>
 </nav>
 <div class="sidebar-bottom"><span class="status-dot"></span><span>YOUR STREAMING SPACE</span></div>
 </aside>
@@ -136,6 +143,6 @@
 <section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">THE BIG SCREEN</p><h2>Popular Movies</h2></div><button class="see-all" data-view="movies">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="movie-track"></div></section>
 <section class="catalog-section"><div class="section-heading"><div><p class="section-kicker">YOUR NEXT BINGE</p><h2>Popular TV Shows</h2></div><button class="see-all" data-view="series">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="series-track"></div></section>
 <section class="catalog-section last-section"><div class="section-heading"><div><p class="section-kicker">ANIMATION SPOTLIGHT</p><h2>Popular Anime</h2></div><button class="see-all" data-view="anime">VIEW ALL <span>↗</span></button></div><div class="poster-track" id="anime-track"></div></section>
-<footer class="footer">CINEMATIC <span>BUILD 23 · DESIGNED FOR YOUR NEXT WATCH</span></footer>
+<footer class="footer">CINEMATIC <span>BUILD 24 · DESIGNED FOR YOUR NEXT WATCH</span></footer>
 </main></div>
 </body></html>
