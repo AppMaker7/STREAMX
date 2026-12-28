@@ -150,7 +150,7 @@
     function loadMoviePosters() {
       if (moviePostersPromise) return moviePostersPromise;
       moviePostersPromise = (async () => {
-        const entries = catalogs.movies.items.filter(item => item[5]).map(item => [item[0], item[5]]);
+        const entries = catalogs.movies.items.filter(item => item[5]).slice(0, 24).map(item => [item[0], item[5]]);
         const map = {};
         let cursor = 0;
         const workers = Array.from({length: 6}, async () => {
@@ -301,7 +301,7 @@
 
     async function loadTmdbCatalog() {
       try {
-        const response = await fetch("./catalog.json?refresh=" + Date.now(), {cache:"no-store"});
+        const response = await fetch("./catalog.json", {cache:"default"});
         if (!response.ok) throw new Error("Catalog not generated yet");
         const data = await response.json();
         renderFeaturedHero(data);
