@@ -1,6 +1,6 @@
 {
-  "name": "CINEMATIC",
-  "short_name": "CINEMATIC",
+  "name": "Cinematic",
+  "short_name": "Cinematic",
   "description": "Movies, series, and anime in one place.",
   "start_url": "./",
   "scope": "./",
