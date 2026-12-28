@@ -22,6 +22,15 @@
     const episode = Number(settings.episode || 1);
     if (!item) return null;
 
+    // Explicitly tested Dulo embeds. Keep mappings limited to verified title IDs.
+    const itemId = String(item.id || "");
+    if (item.type === "movie" && itemId === "1003596") {
+      return safeUrl("https://dulo.foo/watch/movie/" + itemId);
+    }
+    if (item.type !== "movie" && itemId === "224377") {
+      return safeUrl("https://dulo.foo/watch/tv/" + itemId + "?s=" + season + "&e=" + episode);
+    }
+
     const episodic = item.streamUrls;
     if (episodic && typeof episodic === "object") {
       const key = season + ":" + episode;
