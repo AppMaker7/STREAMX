@@ -239,7 +239,7 @@
       meta.textContent=entry.type==="movie"?(compact?"Movie · Resume from start":"MOVIE"):(entry.type==="anime"?"ANIME":"TV SHOW")+" · S"+(entry.season||1)+" E"+(entry.episode||1);
       const resume=document.createElement("button"); resume.type="button"; resume.className=compact?"detail-play":"resume-label"; resume.textContent="▶  RESUME"; if(compact) resume.style.marginTop="10px";
       const remove=document.createElement("button"); remove.type="button"; remove.className="continue-remove"; remove.textContent="×"; remove.setAttribute("aria-label","Remove "+(entry.title||"title")+" from Continue Watching");
-      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=41&"+params.toString();};
+      const go=()=>{const params=new URLSearchParams({type:entry.type,id:String(entry.id)});if(entry.type!=="movie"){params.set("season",String(entry.season||1));params.set("episode",String(entry.episode||1));}window.location.href="./player.html?build=42&"+params.toString();};
       resume.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();go();});
       remove.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();removeContinueWatching(entry.type+"-"+entry.id);});
       card.append(name,meta,resume,remove);
@@ -294,7 +294,7 @@
           card.append(name, meta);
           const watch = () => {
             const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
-            window.location.href = "./player.html?build=41&" + params.toString();
+            window.location.href = "./player.html?build=42&" + params.toString();
           };
           card.addEventListener("click", watch);
           card.addEventListener("keydown", event => {
@@ -402,7 +402,7 @@
       play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
       play.addEventListener("click", () => {
         const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-        window.location.href = "./player.html?build=41&" + params.toString();
+        window.location.href = "./player.html?build=42&" + params.toString();
       });
       const save = document.createElement("button");
       save.className = "detail-list";
