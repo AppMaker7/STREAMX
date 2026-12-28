@@ -37,7 +37,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   </div>
 
 </main>
-<script src="./sources.js?v=11"></script>
+<script src="./sources.js?v=12"></script>
 <script>
 (async function(){
   const params=new URLSearchParams(location.search);
@@ -62,7 +62,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   };
   if(!category||!id){notice("Invalid player link","Return to the catalog and choose a title.");return;}
   try{
-    const response=await fetch("./catalog.json?v=build30",{cache:"force-cache"});
+    const response=await fetch("./catalog.json?v=build39",{cache:"force-cache"});
     if(!response.ok)throw new Error("Catalog unavailable");
     const catalog=await response.json();
     const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
