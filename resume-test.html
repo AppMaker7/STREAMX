@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>CINEMATIC · Resume Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08090d;color:#f6f4ef;font:15px system-ui,sans-serif;padding:18px}
+main{max-width:900px;margin:auto}h1{font-size:24px;margin:8px 0}p{color:#aeb1bb;line-height:1.5}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+button{min-height:48px;background:#1a1d25;border:1px solid #ffffff25;color:#f6f4ef;border-radius:6px;padding:10px;font-weight:650}
+button.active{border-color:#c6a36a;background:#c6a36a20}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #ffffff22;border-radius:6px;overflow:hidden}
+iframe{width:100%;height:100%;border:0}
+#current{font-size:12px;color:#c6a36a;overflow-wrap:anywhere}
+@media(max-width:520px){body{padding:13px}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<p>CINEMATIC / PLAYER DIAGNOSTIC</p>
+<h1>Iron Man · Resume parameter test</h1>
+<p>Each button reloads the same movie with a different timestamp format. The test position is 2:00. Check whether the player actually starts near 2:00, not just whether the page loads.</p>
+<div class="controls">
+<button data-mode="base" class="active">Baseline · 0:00</button>
+<button data-mode="t">Test ?t=120</button>
+<button data-mode="start">Test ?start=120</button>
+<button data-mode="hash">Test #t=120</button>
+</div>
+<p id="current">Current test: Baseline (no timestamp)</p>
+<div class="screen"><iframe id="player" title="Iron Man resume parameter test" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p>Tell me which test, if any, starts at 2:00. If none work, Dulo needs a different supported resume method.</p>
+</main>
+<script>
+const base="https://dulo.foo/watch/movie/1726";
+const frame=document.getElementById("player");
+const status=document.getElementById("current");
+const labels={base:"Baseline (no timestamp)",t:"?t=120",start:"?start=120",hash:"#t=120"};
+function select(mode){
+ const url=new URL(base);
+ if(mode==="t")url.searchParams.set("t","120");
+ if(mode==="start")url.searchParams.set("start","120");
+ if(mode==="hash")url.hash="t=120";
+ frame.src=url.href;
+ status.textContent="Current test: "+labels[mode];
+ document.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+}
+document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.mode)));
+select("base");
+</script>
+</body></html>
