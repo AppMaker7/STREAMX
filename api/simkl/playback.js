@@ -41,8 +41,18 @@ module.exports = async function handler(req, res) {
       });
       if (!detailResponse.ok) continue;
       const detail = await detailResponse.json().catch(() => ({}));
-      const runtime = Number(detail?.runtime);
+      const runtime = Number(detail?.runtime || detail?.movie?.runtime || detail?.data?.runtime);
       if (Number.isFinite(runtime) && runtime > 0) media.runtime = runtime;
+    }
+    // Normalize every movie pause point to seconds so the browser does not
+    // need to infer units or depend on an optional field in the media object.
+    for (const playback of items) {
+      if (playback?.type !== "movie" || !playback.movie) continue;
+      const progress = Number(playback.progress);
+      const runtimeMinutes = Number(playback.movie.runtime);
+      if (Number.isFinite(progress) && progress > 0 && Number.isFinite(runtimeMinutes) && runtimeMinutes > 0) {
+        playback.resume_seconds = Math.round((progress / 100) * runtimeMinutes * 60);
+      }
     }
     return res.status(200).json({ changed: true, fingerprint, playbacks: items });
   } catch (error) {
