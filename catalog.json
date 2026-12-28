@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "generated_at": "2026-12-28T16:57:12.363Z",
+  "generated_at": "2026-12-28T17:00:00.000Z",
   "movies": [
     {
       "id": 1003596,
@@ -53184,6 +53184,51 @@
           "season_number": 7,
           "episode_count": 2,
           "name": "Season 7"
+        }
+      ]
+    },
+    {
+      "id": 125935,
+      "title": "Abbott Elementary",
+      "year": "2021",
+      "genre": "Comedy",
+      "overview": "A group of dedicated, passionate teachers and a slightly tone-deaf principal work together at an underfunded public school in Philadelphia, determined to help their students succeed.",
+      "poster": "/ivP97G91DqVk484CFCOcOeSzNcp.jpg",
+      "rating": 7.5,
+      "popularity": 80,
+      "genres": [
+        "Comedy"
+      ],
+      "seasons": [
+        {
+          "season_number": 1,
+          "episode_count": 13,
+          "name": "Season 1"
+        },
+        {
+          "season_number": 2,
+          "episode_count": 22,
+          "name": "Season 2"
+        },
+        {
+          "season_number": 3,
+          "episode_count": 13,
+          "name": "Season 3"
+        },
+        {
+          "season_number": 4,
+          "episode_count": 22,
+          "name": "Season 4"
+        },
+        {
+          "season_number": 5,
+          "episode_count": 22,
+          "name": "Season 5"
+        },
+        {
+          "season_number": 6,
+          "episode_count": 9,
+          "name": "Season 6"
         }
       ]
     }
