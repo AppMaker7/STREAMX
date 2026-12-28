@@ -63,10 +63,24 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   };
   if(!category||!id){notice("Invalid player link","Return to the catalog and choose a title.");return;}
   try{
-    const response=await fetch("./catalog.json?v=build54",{cache:"force-cache"});
+    const response=await fetch("./catalog.json?v=build55",{cache:"force-cache"});
     if(!response.ok)throw new Error("Catalog unavailable");
     const catalog=await response.json();
-    const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
+    const catalogItem=(catalog[category]||[]).find(entry=>String(entry.id)===id);
+    const fallbackTitle=params.get("title")||"";
+    const fallbackYear=params.get("year")||"";
+    const fallbackCounts=(params.get("episodeCounts")||"").split(",").map(Number).filter(n=>Number.isFinite(n)&&n>=0);
+    const fallbackSeasons=fallbackCounts.map((count,index)=>({season_number:index+1,episode_count:count,name:"Season "+(index+1)}));
+    const item=catalogItem||(fallbackTitle?{
+      id,
+      title:fallbackTitle,
+      year:fallbackYear,
+      genre:params.get("genre")||"Marvel",
+      overview:"",
+      poster:params.get("poster")||"",
+      backdrop:"",
+      seasons:fallbackSeasons
+    }:null);
     if(!item){notice("Title not found","This title is not present in the current catalog.");return;}
     const title=item.title||item.name||"Untitled";
     const CONTINUE_KEY="relics-continue-watching";
