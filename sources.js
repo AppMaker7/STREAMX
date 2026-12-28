@@ -24,13 +24,6 @@
 
     const itemId = String(item.id || "");
 
-    // User-provided AniZone mapping: Jujutsu Kaisen S1E1.
-    const normalizedTitle = String(item.title || item.name || "").trim().toLowerCase();
-    const isJujutsuKaisen = itemId === "95479" || normalizedTitle === "jujutsu kaisen";
-    if (item.type === "anime" && isJujutsuKaisen && season === 1 && episode === 1) {
-      return safeUrl("https://anizone.to/anime/tcqul04r/1");
-    }
-
     // Dulo uses TMDB movie IDs in its /watch/movie/{id} route.
     // All 646 CINEMATIC movie catalog entries use numeric TMDB IDs.
     if (item.type === "movie" && /^\d+$/.test(itemId)) {
