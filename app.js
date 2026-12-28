@@ -268,17 +268,15 @@
       if(!statusResponse.ok)return;
       const status=await statusResponse.json();
       if(!status.connected)return;
-      const activityKey="cinematic-simkl-playback-activity-v3";
-      let previous="";
-      try{previous=localStorage.getItem(activityKey)||"";}catch{}
       try{
-        const response=await fetch("/api/simkl/playback?since="+encodeURIComponent(previous),{
+        // Re-read paused playback on every sync. A prior fingerprint could have
+        // been saved even when a catalog match failed, blocking future imports.
+        const response=await fetch("/api/simkl/playback",{
           credentials:"same-origin",cache:"no-store"
         });
         if(!response.ok)return;
         const result=await response.json();
-        if(!result.changed)return;
-        const catalogResponse=await fetch("./catalog.json?v=build57",{cache:"force-cache"});
+        const catalogResponse=await fetch("./catalog.json?v=build57",{cache:"no-store"});
         const catalog=catalogResponse.ok?await catalogResponse.json():{};
         const imported=[];
         (Array.isArray(result.playbacks)?result.playbacks:[]).forEach(playback=>{
@@ -301,12 +299,24 @@
             simklId:media.ids?.simkl||media.ids?.simkl_id||null,source:"simkl"
           });
         });
-        const existing=readContinueWatching().filter(entry=>entry.source!=="simkl");
-        const merged=[...existing,...imported]
+        // Enrich an existing local card (such as Iron Man) with SIMKL data
+        // rather than leaving it as an unlabelled duplicate.
+        const byKey=new Map();
+        readContinueWatching().forEach(entry=>byKey.set(entry.type+"-"+entry.id,entry));
+        imported.forEach(entry=>{
+          const key=entry.type+"-"+entry.id;
+          const prior=byKey.get(key)||{};
+          byKey.set(key,{
+            ...prior,...entry,
+            poster:entry.poster||prior.poster||"",
+            backdrop:entry.backdrop||prior.backdrop||"",
+            title:entry.title||prior.title||"Untitled"
+          });
+        });
+        const merged=[...byKey.values()]
           .sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
         try{
           localStorage.setItem(CONTINUE_KEY,JSON.stringify(merged));
-          if(typeof result.fingerprint==="string")localStorage.setItem(activityKey,result.fingerprint);
         }catch(error){console.warn("Cinematic: could not save SIMKL playback sync.",error);}
         refreshContinueWatchingViews();
       }catch(error){console.warn("Cinematic: SIMKL playback sync unavailable.",error);}
