@@ -93,6 +93,20 @@
         const [title, year] = movie;
         const card = document.createElement("article");
         card.className = "marvel-card";
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-label","Play " + title);
+        card.title = "Play " + title;
+        const movieId = {"Iron Man":1726,"The Incredible Hulk":1724,"Iron Man 2":10138,"Thor":10195,"Captain America: The First Avenger":1771,"The Avengers":24428,"Iron Man 3":68721,"Thor: The Dark World":76338,"Captain America: The Winter Soldier":100402,"Guardians of the Galaxy":118340,"Avengers: Age of Ultron":99861,"Ant-Man":102899,"Captain America: Civil War":271110,"Doctor Strange":284052,"Guardians of the Galaxy Vol. 2":283995,"Thor: Ragnarok":284053,"Black Panther":284054,"Avengers: Infinity War":299536,"Ant-Man and the Wasp":363088,"Captain Marvel":299537,"Avengers: Endgame":299534,"Black Widow":497698,"Shang-Chi and the Legend of the Ten Rings":566525,"Eternals":524434,"Doctor Strange in the Multiverse of Madness":453395,"Thor: Love and Thunder":616037,"Black Panther: Wakanda Forever":505642,"Ant-Man and the Wasp: Quantumania":640146,"Guardians of the Galaxy Vol. 3":447365,"The Marvels":609681,"Deadpool & Wolverine":533535,"Captain America: Brave New World":822119,"Thunderbolts*":986056,"The Fantastic Four: First Steps":617126,"Avengers: Doomsday":1003596,"Avengers: Secret Wars":1003598}[title];
+        const openMovie = () => {
+          if (!movieId) return;
+          const params = new URLSearchParams({type:"movie",id:String(movieId),title,year});
+          window.location.href = "./player.html?build=55&" + params.toString();
+        };
+        card.addEventListener("click",openMovie);
+        card.addEventListener("keydown",event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openMovie(); }
+        });
         const poster = document.createElement("div");
         poster.className = "marvel-poster";
         poster.style.background = "linear-gradient(145deg,#4a3b30,#171923 65%,#090a0e)";
