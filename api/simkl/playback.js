@@ -10,11 +10,25 @@ module.exports = async function handler(req, res) {
     if (!session) return res.status(401).json({ error: "not_connected" });
     session = await refreshIfNeeded(session, res);
     if (!session) return res.status(401).json({ error: "not_connected" });
+    const activitiesResponse = await fetch(apiUrl("/sync/activities", settings.clientId), {
+      headers: simklHeaders(session, settings.clientId)
+    });
+    const activities = await activitiesResponse.json().catch(() => ({}));
+    if (!activitiesResponse.ok) return res.status(activitiesResponse.status).json(activities);
+    const fingerprint = [
+      activities?.movies?.playback || "",
+      activities?.tv_shows?.playback || "",
+      activities?.anime?.playback || ""
+    ].join("|");
+    if (String(req.query?.since || "") === fingerprint) {
+      return res.status(200).json({ changed: false, fingerprint, playbacks: [] });
+    }
     const response = await fetch(apiUrl("/sync/playback", settings.clientId), {
       headers: simklHeaders(session, settings.clientId)
     });
-    const data = await response.json().catch(() => ({}));
-    return res.status(response.status).json(data);
+    const playbacks = await response.json().catch(() => []);
+    if (!response.ok) return res.status(response.status).json(playbacks);
+    return res.status(200).json({ changed: true, fingerprint, playbacks: Array.isArray(playbacks) ? playbacks : [] });
   } catch (error) {
     console.error("SIMKL playback sync error:", error.message);
     return res.status(500).json({ error: "playback_sync_failed" });
