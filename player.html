@@ -66,9 +66,9 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
     const response=await fetch("./catalog.json?v=build54",{cache:"force-cache"});
     if(!response.ok)throw new Error("Catalog unavailable");
     const catalog=await response.json();
-    const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
-    if(!item){notice("Title not found","This title is not present in the current catalog.");return;}
-    const title=item.title||item.name||"Untitled";
+    const catalogItem=(catalog[category]||[]).find(entry=>String(entry.id)===id);
+    const item=catalogItem||{id:Number(id),title:params.get("title")||"Untitled",year:params.get("year")||"",genre:"",overview:"",poster:"",backdrop:"",seasons:[]};
+    const title=item.title||item.name||params.get("title")||"Untitled";
     const CONTINUE_KEY="relics-continue-watching";
     function readContinueWatching(){
       try{const entries=JSON.parse(localStorage.getItem(CONTINUE_KEY)||"[]");return(Array.isArray(entries)?entries:[]).filter(entry=>entry&&entry.id&&entry.type).sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);}catch{return[];}
@@ -78,7 +78,10 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       const next=[entry,...readContinueWatching().filter(saved=>saved.type+"-"+saved.id!==key)].sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,30);
       try{localStorage.setItem(CONTINUE_KEY,JSON.stringify(next));}catch(error){console.warn("Cinematic: could not save Continue Watching.",error);}
     }
+    let activeMedia=null;
+    let lastProgressWrite=0;
     function saveContinueWatching(savedSeconds){
+      if(savedSeconds===undefined && activeMedia?.tagName==="VIDEO") savedSeconds=activeMedia.currentTime;
       const previous=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
       const entry={id:String(item.id),type:requestedType,title,year:item.year||"",genre:item.genre||"",poster:item.poster||"",backdrop:item.backdrop||"",season:currentSeason,episode:currentEpisode,updatedAt:Date.now()};
       const seconds=Number(savedSeconds);
@@ -127,9 +130,22 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       panel.hidden=isDacifyShowEmbed;
       screen.replaceChildren();
       const media=document.createElement(url.pathname.match(/\.(mp4|webm|ogg|m3u8)(\?|$)/i)?"video":"iframe");
-      if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true;media.src=url.href;}
-      else{media.title=title+" player";media.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";media.allowFullscreen=true;media.referrerPolicy="strict-origin-when-cross-origin";media.src=url.href;}
-      screen.append(media);
+      activeMedia=media;
+      if(media.tagName==="VIDEO"){
+        media.controls=true;media.playsInline=true;media.src=url.href;
+        const saved=readContinueWatching().find(entry=>entry.type===requestedType&&String(entry.id)===String(item.id));
+        media.addEventListener("loadedmetadata",()=>{
+          const resumeAt=Number(saved?.savedSeconds)||0;
+          if(resumeAt>0&&Number.isFinite(media.duration)&&resumeAt<media.duration-3) media.currentTime=resumeAt;
+        },{once:true});
+        media.addEventListener("timeupdate",()=>{
+          const now=Date.now();
+          if(now-lastProgressWrite>8000){lastProgressWrite=now;saveContinueWatching(media.currentTime);}
+        });
+      }else{
+        media.title=title+" player";media.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+        media.allowFullscreen=true;media.referrerPolicy="strict-origin-when-cross-origin";media.src=url.href;
+      }      screen.append(media);
       const qs=new URLSearchParams({type:requestedType,id});
       if(requestedType!=="movie"){
         qs.set("season",String(currentSeason));
