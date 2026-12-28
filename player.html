@@ -93,7 +93,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
   };
   if(!category||!id){notice("Invalid player link","Return to the catalog and choose a title.");return;}
   try{
-    const response=await fetch("./catalog.json",{cache:"default"});
+    const response=await fetch("./catalog.json?refresh="+Date.now(),{cache:"no-store"});
     if(!response.ok)throw new Error("Catalog unavailable");
     const catalog=await response.json();
     const item=(catalog[category]||[]).find(entry=>String(entry.id)===id);
