@@ -101,7 +101,7 @@
         const openMovie = () => {
           if (!movieId) return;
           const params = new URLSearchParams({type:"movie",id:String(movieId),title,year});
-          window.location.href = "./player.html?build=56&" + params.toString();
+          window.location.href = "./player.html?build=57&" + params.toString();
         };
         card.addEventListener("click",openMovie);
         card.addEventListener("keydown",event => {
