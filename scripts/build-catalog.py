@@ -106,6 +106,14 @@ for index, (show_id, item) in enumerate(tv_by_id.items(), start=1):
     ]
     if index % 25 == 0:
         print("Added season metadata for " + str(index) + "/" + str(len(tv_by_id)) + " shows.")
+    # TMDB stores Jujutsu Kaisen's full run as one absolute-order season.
+    # CINEMATIC presents the aired seasons separately for the episode selector.
+    if show_id == 95479:
+        item["seasons"] = [
+            {"season_number": 1, "episode_count": 24, "name": "Season 1"},
+            {"season_number": 2, "episode_count": 23, "name": "Season 2"},
+            {"season_number": 3, "episode_count": 12, "name": "Season 3"},
+        ]
     time.sleep(0.12)
 
 catalog = {
