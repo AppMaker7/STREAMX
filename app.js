@@ -177,7 +177,33 @@
       return moviePostersPromise;
     }
 
+    let featuredMovie = null;
+
+    function renderFeaturedHero(data) {
+      const hero = document.querySelector(".hero");
+      const title = hero?.querySelector("h1");
+      const overline = hero?.querySelector(".hero-overline");
+      const description = hero?.querySelector(".hero-description");
+      const playButton = document.getElementById("featured-play");
+      const item = (data.movies || []).find(movie => movie && movie.id && (movie.backdrop || movie.poster));
+      if (!hero || !title || !item) return;
+      featuredMovie = item;
+      hero.classList.add("has-featured-art");
+      const art = item.backdrop || item.poster;
+      const artSize = item.backdrop ? "w1280" : "w780";
+      const artUrl = "https://image.tmdb.org/t/p/" + artSize + art;
+      hero.querySelector(".hero-art").style.backgroundImage =
+        "linear-gradient(90deg,rgba(8,9,13,.25),rgba(8,9,13,.05)),url('" + artUrl + "')";
+      title.textContent = item.title || item.name || "Featured";
+      overline.textContent = [item.year || "", item.genre || "FEATURED FILM"].filter(Boolean).join("  ·  ");
+      description.textContent = item.overview || "Your next watch starts here.";
+      const caption = hero.querySelector(".hero-caption");
+      if (caption) caption.lastElementChild.textContent = "NOW FEATURED";
+      if (playButton) playButton.setAttribute("aria-label", "Play " + (item.title || "featured movie"));
+    }
+
     function renderHomeTracks(data) {
+      renderFeaturedHero(data);
       const definitions = [
         ["movie-track", data.movies || [], "movie", "FILM"],
         ["series-track", data.series || [], "tv", "SERIES"],
@@ -491,7 +517,11 @@
       event.preventDefault();
       showView(control.dataset.view);
     });
-    document.getElementById("explore-button")?.addEventListener("click", () => showView("movies"));
+    document.getElementById("featured-play")?.addEventListener("click", () => {
+      if (!featuredMovie?.id) return;
+      const params = new URLSearchParams({type:"movie",id:String(featuredMovie.id)});
+      window.location.href = "./player.html?" + params.toString();
+    });
     searchInput.addEventListener("input", event => {
       activeQuery = event.target.value.trim().toLowerCase();
       if (catalogs[activeView]) renderCards();
