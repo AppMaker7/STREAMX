@@ -137,6 +137,7 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       panel.hidden=true;
     }
     function loadSelected(){
+      if(messageDiagnosticController){messageDiagnosticController.abort();messageDiagnosticController=null;}
       saveContinueWatching();
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
       const url=source?new URL(source,location.href):null;
