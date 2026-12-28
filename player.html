@@ -149,6 +149,12 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
         qs.set("season",String(currentSeason));
         qs.set("episode",String(currentEpisode));
       }
+      if(!catalogItem){
+        qs.set("title",title);
+        qs.set("year",item.year||"");
+        qs.set("genre",item.genre||"Marvel");
+        if(seasons.length)qs.set("episodeCounts",seasons.map(s=>Number(s.episode_count)||0).join(","));
+      }
       history.replaceState(null,"","?"+qs.toString());
     }
     function renderEpisodes(){
