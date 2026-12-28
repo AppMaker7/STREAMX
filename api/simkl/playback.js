@@ -28,7 +28,23 @@ module.exports = async function handler(req, res) {
     });
     const playbacks = await response.json().catch(() => []);
     if (!response.ok) return res.status(response.status).json(playbacks);
-    return res.status(200).json({ changed: true, fingerprint, playbacks: Array.isArray(playbacks) ? playbacks : [] });
+    const items = Array.isArray(playbacks) ? playbacks : [];
+    // Enrich paused movie records with Simkl's canonical runtime (minutes).
+    // The detail endpoint is edge-cached and does not count against the API quota.
+    for (const playback of items) {
+      if (playback?.type !== "movie" || !playback.movie) continue;
+      const media = playback.movie;
+      const simklId = media.ids?.simkl || media.ids?.simkl_id;
+      if (!simklId || Number(media.runtime) > 0) continue;
+      const detailResponse = await fetch(apiUrl("/movies/" + encodeURIComponent(String(simklId)), settings.clientId), {
+        headers: simklHeaders(session, settings.clientId)
+      });
+      if (!detailResponse.ok) continue;
+      const detail = await detailResponse.json().catch(() => ({}));
+      const runtime = Number(detail?.runtime);
+      if (Number.isFinite(runtime) && runtime > 0) media.runtime = runtime;
+    }
+    return res.status(200).json({ changed: true, fingerprint, playbacks: items });
   } catch (error) {
     console.error("SIMKL playback sync error:", error.message);
     return res.status(500).json({ error: "playback_sync_failed" });
