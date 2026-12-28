@@ -1,6 +1,6 @@
 {
   "source": "TMDB",
-  "generated_at": "2026-12-27T15:28:43.703418+00:00",
+  "generated_at": "2026-12-28T16:57:12.363Z",
   "movies": [
     {
       "id": 1003596,
@@ -53189,6 +53189,29 @@
     }
   ],
   "anime": [
+    {
+      "id": 279702,
+      "title": "World's Best Martial Artist",
+      "year": "2024",
+      "genre": "Animation",
+      "overview": "Fang Ping is reborn in a parallel world and develops a martial arts system that drives his growth.",
+      "poster": "/ih4f690wAzLLKr24sTHUutJ1zXl.jpg",
+      "backdrop": "/osC8D7VbBluYx5sJxEgV8O189Wp.jpg",
+      "rating": 0,
+      "popularity": 0,
+      "genres": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "seasons": [
+        {
+          "season_number": 1,
+          "episode_count": 16,
+          "name": "Season 1"
+        }
+      ]
+    },
     {
       "id": 95479,
       "title": "JUJUTSU KAISEN",
