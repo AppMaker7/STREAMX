@@ -101,7 +101,7 @@
         const openMovie = () => {
           if (!movieId) return;
           const params = new URLSearchParams({type:"movie",id:String(movieId),title,year});
-          window.location.href = "./player.html?build=62&" + params.toString();
+          window.location.href = "./player.html?build=63&" + params.toString();
         };
         card.addEventListener("click",openMovie);
         card.addEventListener("keydown",event => {
@@ -365,7 +365,7 @@
           card.append(name, meta);
           const watch = () => {
             const params = new URLSearchParams({type: playerType, id: String(item.id || "")});
-            window.location.href = "./player.html?build=62&" + params.toString();
+            window.location.href = "./player.html?build=63&" + params.toString();
           };
           card.addEventListener("click", watch);
           card.addEventListener("keydown", event => {
@@ -473,7 +473,7 @@
       play.textContent = type === "movies" ? "▶  PLAY MOVIE" : "▶  PLAY";
       play.addEventListener("click", () => {
         const params = new URLSearchParams({type:type === "movies" ? "movie" : type === "anime" ? "anime" : "tv",id:String(tmdbId || "")});
-        window.location.href = "./player.html?build=62&" + params.toString();
+        window.location.href = "./player.html?build=63&" + params.toString();
       });
       const save = document.createElement("button");
       save.className = "detail-list";
