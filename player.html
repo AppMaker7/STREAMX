@@ -206,7 +206,6 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       if(media.tagName==="VIDEO"){
         media.controls=true;media.playsInline=true;media.src=url.href;
         media.addEventListener("loadedmetadata",()=>{
-          const resumeAt=getSavedSeconds();
           if(resumeAt>0&&Number.isFinite(media.duration)&&resumeAt<media.duration-3) media.currentTime=resumeAt;
         },{once:true});
         media.addEventListener("timeupdate",()=>{
