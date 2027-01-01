@@ -193,7 +193,9 @@ iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;backgroun
       activePlaybackContext={season:currentSeason,episode:currentEpisode};
       const source=window.CinematicSources?.resolveStreamUrl({...item,type:requestedType},{season:currentSeason,episode:currentEpisode});
       const url=source?new URL(source,location.href):null;
-      const resumeAt=Math.max(0,Math.floor(getSavedSeconds()||Number(params.get("t"))||0));
+      // An explicit Continue Watching timestamp is authoritative; only fall
+      // back to local progress when this player was opened without one.
+      const resumeAt=Math.max(0,Math.floor(Number(params.get("t"))||getSavedSeconds()||0));
       if(url&&resumeAt>0&&url.hostname==="dulo.foo")url.searchParams.set("t",String(resumeAt));
       if(!url){notice("Source not connected","No authorized stream URL is mapped to this title or episode yet. Add a streamUrl to this catalog entry, or configure your authorized media host in sources.js.");return;}
       const isDacifyShowEmbed=requestedType!=="movie"&&url.hostname.toLowerCase()==="dacify.net"&&/^\/tv\.html$/i.test(url.pathname);
