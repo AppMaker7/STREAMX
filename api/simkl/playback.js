@@ -44,12 +44,18 @@ module.exports = async function handler(req, res) {
       const runtime = Number(detail?.runtime || detail?.movie?.runtime || detail?.data?.runtime);
       if (Number.isFinite(runtime) && runtime > 0) media.runtime = runtime;
     }
-    // Normalize every movie pause point to seconds so the browser does not
-    // need to infer units or depend on an optional field in the media object.
+    // Prefer the provider's exact playhead position when available. SIMKL's
+    // percentage is rounded on read, so use it only when an exact position is
+    // absent and a runtime is known.
     for (const playback of items) {
+      const exactPosition = Number(playback?.current_position ?? playback?.resume_seconds);
+      if (Number.isFinite(exactPosition) && exactPosition > 0) {
+        playback.resume_seconds = Math.floor(exactPosition);
+        continue;
+      }
       if (playback?.type !== "movie" || !playback.movie) continue;
       const progress = Number(playback.progress);
-      const runtimeMinutes = Number(playback.movie.runtime);
+      const runtimeMinutes = Number(playback.movie.runtime || playback.runtime);
       if (Number.isFinite(progress) && progress > 0 && Number.isFinite(runtimeMinutes) && runtimeMinutes > 0) {
         playback.resume_seconds = Math.round((progress / 100) * runtimeMinutes * 60);
       }
